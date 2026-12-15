@@ -20,6 +20,7 @@ class AgentLoop:
         self.last_observation = None
         self.last_verification = None
         self.execution_history = []
+        self.planning_history = []
         self.repair_prompt_builder = RepairPromptBuilder()
         self.max_plan_repairs = 2
         self.verifier = SimulationVerifier()
@@ -106,6 +107,12 @@ class AgentLoop:
                     response
                 )
 
+                self.record_planning_attempt(
+                    attempt=attempt + 1,
+                    response=response,
+                    success=True
+                )
+
                 return {
                     "task": task,
                     "status": "pending",
@@ -115,6 +122,13 @@ class AgentLoop:
             except ValueError as error:
 
                 print(f"Planning error: {error}")
+
+                self.record_planning_attempt(
+                    attempt=attempt + 1,
+                    response=response,
+                    success=False,
+                    error=str(error)
+                )
 
                 if attempt >= self.max_plan_repairs:
 
@@ -220,12 +234,26 @@ class AgentLoop:
 
         self.execution_history.append(record)
 
+    def record_planning_attempt(
+        self, attempt, response, success, error=None
+    ):
+
+        record = {
+            "attempt": attempt,
+            "response": response,
+            "success": success,
+            "error": error
+        }
+
+        self.planning_history.append(record)
+
     def run(self, task):
 
         self.iteration = 0
         self.last_observation = None
         self.last_verification = None
         self.execution_history = []
+        self.planning_history = []
         self.simulation_state.reset()
 
         print(f"Starting task: {task}")
@@ -324,7 +352,8 @@ class AgentLoop:
             "iterations": self.iteration,
             "observation": deepcopy(self.last_observation),
             "verification": deepcopy(self.last_verification),
-            "history": deepcopy(self.execution_history)
+            "history": deepcopy(self.execution_history),
+            "planning_history": deepcopy(self.planning_history)
         }
 
     def is_action_successful(self, observation, verification):

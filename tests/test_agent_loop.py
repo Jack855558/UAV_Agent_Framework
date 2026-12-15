@@ -700,3 +700,81 @@ def test_agent_respects_plan_repair_limit():
     assert adapter.calls == 3
 
     assert agent.simulation_state.world_name is None
+
+def test_agent_records_planning_repair_history():
+
+    adapter = RepairableLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    result = agent.run(
+        "Create a world called repair_world."
+    )
+
+    history = result["planning_history"]
+
+    assert len(history) == 2
+
+    assert history[0]["attempt"] == 1
+    assert history[0]["success"] is False
+    assert history[0]["error"] == (
+        "Action must be a dictionary."
+    )
+
+    assert history[1]["attempt"] == 2
+    assert history[1]["success"] is True
+    assert history[1]["error"] is None
+
+def test_agent_records_failed_planning_history():
+
+    adapter = AlwaysInvalidLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    result = agent.run("Create a Gazebo world.")
+
+    history = result["planning_history"]
+
+    assert result["success"] is False
+    assert len(history) == 3
+
+    assert all(
+        entry["success"] is False
+        for entry in history
+    )
+
+    assert result["history"] == []
+
+def test_planning_history_resets_between_runs():
+
+    adapter = RepairableLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    first_result = agent.run(
+        "Create a world called repair_world."
+    )
+
+    second_result = agent.run(
+        "Create a world called repair_world."
+    )
+
+    assert len(first_result["planning_history"]) == 2
+
+    assert len(second_result["planning_history"]) == 1
+
+    assert len(agent.planning_history) == 1
+
+def test_planning_history_is_independent():
+
+    adapter = RepairableLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    result = agent.run(
+        "Create a world called repair_world."
+    )
+
+    result["planning_history"][0]["success"] = True
+
+    assert agent.planning_history[0]["success"] is False
