@@ -612,3 +612,91 @@ def test_agent_rejects_invalid_llm_plan():
     assert result["observation"]["message"] == "Invalid JSON response."
 
     assert agent.simulation_state.world_name is None
+
+class RepairableLLMAdapter:
+
+    def __init__(self):
+
+        self.calls = 0
+        self.received_messages = []
+
+    def generate(self, messages):
+
+        self.calls += 1
+        self.received_messages.append(messages)
+
+        if self.calls == 1:
+
+            return '{"actions": ["invalid_action"]}'
+
+        return (
+            '{"actions": ['
+            '{"tool": "create_gazebo_world", '
+            '"inputs": {"world_name": "repair_world"}}'
+            ']}'
+        )
+
+def test_agent_repairs_invalid_plan():
+
+    adapter = RepairableLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    result = agent.run(
+        "Create a world called repair_world."
+    )
+
+    assert result["success"] is True
+    assert adapter.calls == 2
+    assert result["iterations"] == 1
+
+    assert (
+        result["verification"]["actual"]
+        == "repair_world"
+    )
+
+def test_agent_provides_planning_feedback():
+
+    adapter = RepairableLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    agent.run("Create a world called repair_world.")
+
+    repair_messages = adapter.received_messages[1]
+
+    repair_content = repair_messages[1]["content"]
+
+    assert "Action must be a dictionary." in repair_content
+
+    assert "invalid_action" in repair_content
+
+    assert "Create a world called repair_world." in repair_content
+
+class AlwaysInvalidLLMAdapter:
+
+    def __init__(self):
+
+        self.calls = 0
+
+    def generate(self, messages):
+
+        self.calls += 1
+
+        return "Invalid JSON."
+
+def test_agent_respects_plan_repair_limit():
+
+    adapter = AlwaysInvalidLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    result = agent.run("Create a Gazebo world.")
+
+    assert result["success"] is False
+    assert result["status"] == "failed"
+    assert result["iterations"] == 0
+
+    assert adapter.calls == 3
+
+    assert agent.simulation_state.world_name is None

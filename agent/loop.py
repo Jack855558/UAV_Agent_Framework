@@ -2,6 +2,7 @@ from agent.tools import ToolRegistry, GazeboWorldTool
 from verification.verifier import SimulationVerifier
 from simulation.state import SimulationState
 from agent.planner import PlanParser, PlanValidator
+from agent.repair import RepairPromptBuilder
 from copy import deepcopy
 
 
@@ -19,6 +20,8 @@ class AgentLoop:
         self.last_observation = None
         self.last_verification = None
         self.execution_history = []
+        self.repair_prompt_builder = RepairPromptBuilder()
+        self.max_plan_repairs = 2
         self.verifier = SimulationVerifier()
         self.simulation_state = SimulationState()
 
@@ -91,22 +94,41 @@ class AgentLoop:
             }
         ]
 
-        response = self.llm_adapter.generate(messages)
+        for attempt in range(self.max_plan_repairs + 1):
 
-        print(f"Raw LLM response: {response}")
+            response = self.llm_adapter.generate(messages)
 
-        generated_plan = self.plan_parser.parse(response)
+            print(f"Raw LLM response: {response}")
 
-        self.plan_validator.validate(
-            generated_plan,
-            self.tool_registry.tools.keys()
-        )
+            try:
 
-        return {
-            "task": task,
-            "status": "pending",
-            "actions": generated_plan["actions"]
-        }
+                generated_plan = self.validate_plan_response(
+                    response
+                )
+
+                return {
+                    "task": task,
+                    "status": "pending",
+                    "actions": generated_plan["actions"]
+                }
+
+            except ValueError as error:
+
+                print(f"Planning error: {error}")
+
+                if attempt >= self.max_plan_repairs:
+
+                    raise
+
+                messages = self.repair_prompt_builder.build(
+                    task=task,
+                    previous_response=response,
+                    error=str(error)
+                )
+
+                print(
+                    f"Attempting plan repair {attempt + 1}"
+                )
 
     def observe(self, tool_result):
         """
@@ -131,6 +153,17 @@ class AgentLoop:
         self.last_verification = result
 
         return result
+
+    def validate_plan_response(self, response):
+
+        generated_plan = self.plan_parser.parse(response)
+
+        self.plan_validator.validate(
+            generated_plan,
+            self.tool_registry.tools.keys()
+        )
+
+        return generated_plan
 
     def can_retry(self):
         return self.iteration < self.max_iterations
