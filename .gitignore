@@ -1,0 +1,30 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+
+# Generated logs
+logs/*
+!logs/.gitkeep
+
+# Generated simulation files
+*.ulg
+*.bag
+*.pcap
+*.pcapng

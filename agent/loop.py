@@ -1,0 +1,307 @@
+from agent.tools import ToolRegistry, GazeboWorldTool
+from verification.verifier import SimulationVerifier
+from simulation.state import SimulationState
+from agent.planner import PlanParser, PlanValidator
+from copy import deepcopy
+
+
+class AgentLoop:
+
+    def __init__(
+        self,
+        max_iterations=5,
+        tool_registry=None,
+        llm_adapter=None
+    ):
+        self.max_iterations = max_iterations
+        self.iteration = 0
+        self.current_plan = None
+        self.last_observation = None
+        self.last_verification = None
+        self.execution_history = []
+        self.verifier = SimulationVerifier()
+        self.simulation_state = SimulationState()
+
+        self.llm_adapter = llm_adapter
+        self.plan_parser = PlanParser()
+        self.plan_validator = PlanValidator()
+
+        self.tool_registry = tool_registry or ToolRegistry()
+
+        if tool_registry is None:
+            self.tool_registry.register(
+                GazeboWorldTool(self.simulation_state)
+            )
+
+    def act(self, action):
+
+        tool_name = action["tool"]
+        inputs = action["inputs"]
+
+        result = self.tool_registry.execute(tool_name, inputs)
+
+        return result
+
+    def plan(self, task):
+
+        if self.llm_adapter is None:
+
+            return {
+                "task": task,
+                "status": "pending",
+                "actions": [
+                    {
+                        "tool": "create_gazebo_world",
+                        "inputs": {
+                            "world_name": "test_world"
+                        }
+                    }
+                ]
+            }
+
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    "You are a UAV simulation planning agent.\n"
+                    "Convert the user's request into a structured "
+                    "simulation plan.\n"
+                    "Return only valid JSON.\n"
+                    "Generate exactly one action.\n"
+                    "Each action must be a JSON object, not a string.\n"
+                    "The only supported tool is create_gazebo_world.\n"
+                    "Each action must contain a tool field and an "
+                    "inputs object.\n"
+                    "The inputs object must contain a world_name string.\n"
+                    "\n"
+                    "Example user request:\n"
+                    "Create a Gazebo world called example_world.\n"
+                    "\n"
+                    "Example correct response:\n"
+                    '{"actions": [{"tool": "create_gazebo_world", '
+                    '"inputs": {"world_name": "example_world"}}]}\n'
+                    "\n"
+                    "Use the world name requested by the user, "
+                    "not the example world name."
+                )
+            },
+            {
+                "role": "user",
+                "content": task
+            }
+        ]
+
+        response = self.llm_adapter.generate(messages)
+
+        print(f"Raw LLM response: {response}")
+
+        generated_plan = self.plan_parser.parse(response)
+
+        self.plan_validator.validate(
+            generated_plan,
+            self.tool_registry.tools.keys()
+        )
+
+        return {
+            "task": task,
+            "status": "pending",
+            "actions": generated_plan["actions"]
+        }
+
+    def observe(self, tool_result):
+        """
+        Store the result returned by a tool.
+        """
+
+        self.last_observation = tool_result
+
+        return tool_result
+
+
+    def verify(self, simulation_state, expected_vehicle_count):
+        """
+        Independently verify the simulator's actual state.
+        """
+
+        result = self.verifier.verify_vehicle_count(
+            simulation_state,
+            expected_vehicle_count
+        )
+
+        self.last_verification = result
+
+        return result
+
+    def can_retry(self):
+        return self.iteration < self.max_iterations
+
+    def repair(self, verification_result):
+
+        if verification_result["success"]:
+            return {
+                "status": "success",
+                "message": "No repair needed."
+            }
+
+        if not self.can_retry():
+            return {
+                "status": "failed",
+                "message": "Maximum iterations reached."
+            }
+
+        
+
+        return {
+            "status": "retry",
+            "message": "Verification failed. Another attempt is allowed."
+        }
+
+    def verify_world(self, expected_name):
+
+        simulation_state = self.simulation_state.get_state()
+
+        result = self.verifier.verify_world_name(
+            simulation_state,
+            expected_name
+        )
+
+        self.last_verification = result
+
+        return result
+
+    def record_iteration(
+        self,
+        action,
+        observation,
+        verification,
+        repair_result
+    ):
+
+        record = {
+            "iteration": self.iteration,
+            "action": deepcopy(action),
+            "observation": deepcopy(observation),
+            "verification": deepcopy(verification),
+            "repair": deepcopy(repair_result)
+        }
+
+        self.execution_history.append(record)
+
+    def run(self, task):
+
+        self.iteration = 0
+        self.last_observation = None
+        self.last_verification = None
+        self.execution_history = []
+        self.simulation_state.reset()
+
+        print(f"Starting task: {task}")
+
+        try:
+
+            self.current_plan = self.plan(task)
+
+        except ValueError as error:
+
+            self.current_plan = {
+                "task": task,
+                "status": "failed",
+                "actions": []
+            }
+
+            self.last_observation = {
+                "success": False,
+                "message": str(error)
+            }
+
+            return self.build_result()
+
+        print(f"Plan created: {self.current_plan}")
+
+        while self.can_retry():
+
+            self.iteration += 1
+
+            print(f"Iteration: {self.iteration}")
+
+            for action in self.current_plan["actions"]:
+
+                result = self.act(action)
+
+                observation = self.observe(result)
+
+                print(f"Observation: {observation}")
+
+                if action["tool"] == "create_gazebo_world":
+
+                    expected_name = action["inputs"]["world_name"]
+
+                    verification = self.verify_world(expected_name)
+
+                    print(f"Verification: {verification}")
+
+            if self.last_verification is None:
+
+                self.current_plan["status"] = "failed"
+
+                return self.build_result()
+
+            action_success = self.is_action_successful(
+                self.last_observation,
+                self.last_verification
+            )
+
+            repair_result = self.repair({
+                "success": action_success
+            })
+
+            print(f"Repair decision: {repair_result}")
+
+            self.record_iteration(
+                action,
+                self.last_observation,
+                self.last_verification,
+                repair_result
+            )
+
+            if repair_result["status"] == "success":
+
+                self.current_plan["status"] = "success"
+
+                return self.build_result()
+
+            if repair_result["status"] == "failed":
+
+                self.current_plan["status"] = "failed"
+
+                return self.build_result()
+
+        self.current_plan["status"] = "failed"
+
+        return self.build_result()
+
+    def build_result(self):
+
+        status = self.current_plan["status"]
+
+        return {
+            "task": self.current_plan["task"],
+            "success": status == "success",
+            "status": status,
+            "iterations": self.iteration,
+            "observation": deepcopy(self.last_observation),
+            "verification": deepcopy(self.last_verification),
+            "history": deepcopy(self.execution_history)
+        }
+
+    def is_action_successful(self, observation, verification):
+
+        if observation is None or verification is None:
+            return False
+
+        return (
+            observation.get("success", False) is True
+            and verification.get("success", False) is True
+        )
+    
+
