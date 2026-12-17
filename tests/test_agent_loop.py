@@ -778,3 +778,146 @@ def test_planning_history_is_independent():
     result["planning_history"][0]["success"] = True
 
     assert agent.planning_history[0]["success"] is False
+
+def test_agent_can_disable_planning_repair():
+
+    adapter = RepairableLLMAdapter()
+
+    agent = AgentLoop(
+        llm_adapter=adapter,
+        max_plan_repairs=0
+    )
+
+    result = agent.run(
+        "Create a world called repair_world."
+    )
+
+    assert result["success"] is False
+    assert adapter.calls == 1
+    assert result["iterations"] == 0
+    assert len(result["planning_history"]) == 1
+
+def test_agent_allows_one_planning_repair():
+
+    adapter = RepairableLLMAdapter()
+
+    agent = AgentLoop(
+        llm_adapter=adapter,
+        max_plan_repairs=1
+    )
+
+    result = agent.run(
+        "Create a world called repair_world."
+    )
+
+    assert result["success"] is True
+    assert adapter.calls == 2
+    assert len(result["planning_history"]) == 2
+
+def test_agent_rejects_negative_repair_budget():
+
+    with pytest.raises(ValueError):
+
+        AgentLoop(max_plan_repairs=-1)
+
+class RestrictedWorldTool(GazeboWorldTool):
+
+    def execute(self, inputs):
+
+        if inputs.get("world_name") == "invalid_world":
+
+            return {
+                "success": False,
+                "message": (
+                    "The world name invalid_world "
+                    "is not permitted."
+                )
+            }
+
+        return super().execute(inputs)
+
+class ExecutionRepairLLMAdapter:
+
+    def __init__(self):
+
+        self.calls = 0
+        self.received_messages = []
+
+    def generate(self, messages):
+
+        self.calls += 1
+
+        self.received_messages.append(messages)
+
+        if self.calls == 1:
+
+            return (
+                '{"actions": ['
+                '{"tool": "create_gazebo_world", '
+                '"inputs": {"world_name": "invalid_world"}}'
+                ']}'
+            )
+
+        return (
+            '{"actions": ['
+            '{"tool": "create_gazebo_world", '
+            '"inputs": {"world_name": "research_world"}}'
+            ']}'
+        )
+
+def test_agent_repairs_execution_failure():
+
+    adapter = ExecutionRepairLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    agent.tool_registry.register(
+        RestrictedWorldTool(agent.simulation_state)
+    )
+
+    result = agent.run(
+        "Create a world called research_world."
+    )
+
+    assert result["success"] is True
+
+    assert result["iterations"] == 2
+
+    assert adapter.calls == 2
+
+    assert (
+        agent.simulation_state.world_name
+        == "research_world"
+    )
+
+def test_agent_provides_execution_failure_feedback():
+
+    adapter = ExecutionRepairLLMAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    agent.tool_registry.register(
+        RestrictedWorldTool(agent.simulation_state)
+    )
+
+    agent.run(
+        "Create a world called research_world."
+    )
+
+    repair_content = (
+        adapter.received_messages[1][1]["content"]
+    )
+
+    assert "invalid_world" in repair_content
+
+    assert "is not permitted" in repair_content
+
+    assert "Verification result:" in repair_content
+
+    assert "Current simulation state:" in repair_content
+
+    assert (
+        "Create a world called research_world."
+        in repair_content
+    )
+

@@ -2,7 +2,7 @@ from agent.tools import ToolRegistry, GazeboWorldTool
 from verification.verifier import SimulationVerifier
 from simulation.state import SimulationState
 from agent.planner import PlanParser, PlanValidator
-from agent.repair import RepairPromptBuilder
+from agent.repair import RepairPromptBuilder, ExecutionRepairPromptBuilder
 from copy import deepcopy
 
 
@@ -12,7 +12,9 @@ class AgentLoop:
         self,
         max_iterations=5,
         tool_registry=None,
-        llm_adapter=None
+        llm_adapter=None,
+        max_plan_repairs=2, 
+        enable_execution_repair=True
     ):
         self.max_iterations = max_iterations
         self.iteration = 0
@@ -22,9 +24,17 @@ class AgentLoop:
         self.execution_history = []
         self.planning_history = []
         self.repair_prompt_builder = RepairPromptBuilder()
-        self.max_plan_repairs = 2
+        self.enable_execution_repair = enable_execution_repair
+        self.execution_repair_prompt_builder = ExecutionRepairPromptBuilder()
         self.verifier = SimulationVerifier()
         self.simulation_state = SimulationState()
+
+        if type(max_plan_repairs) is not int or max_plan_repairs < 0:
+            raise ValueError(
+                "max_plan_repairs must be a non-negative integer."
+            )
+
+        self.max_plan_repairs = max_plan_repairs
 
         self.llm_adapter = llm_adapter
         self.plan_parser = PlanParser()
@@ -202,6 +212,26 @@ class AgentLoop:
             "status": "retry",
             "message": "Verification failed. Another attempt is allowed."
         }
+    
+    def replan_execution(self, task, previous_action):
+
+        messages = self.execution_repair_prompt_builder.build(
+            task=task,
+            previous_action=previous_action,
+            observation=self.last_observation,
+            verification=self.last_verification,
+            simulation_state=self.simulation_state.get_state()
+        )
+
+        response = self.llm_adapter.generate(messages)
+
+        print(f"Execution repair response: {response}")
+
+        generated_plan = self.validate_plan_response(
+            response
+        )
+
+        return generated_plan["actions"]
 
     def verify_world(self, expected_name):
 
@@ -336,6 +366,35 @@ class AgentLoop:
                 self.current_plan["status"] = "failed"
 
                 return self.build_result()
+            
+            if (
+                repair_result["status"] == "retry"
+                and self.enable_execution_repair
+                and self.llm_adapter is not None
+            ):
+
+                try:
+
+                    revised_actions = self.replan_execution(
+                        task=task,
+                        previous_action=action
+                    )
+
+                    self.current_plan["actions"] = (
+                        revised_actions
+                    )
+
+                    print(
+                        f"Revised actions: {revised_actions}"
+                    )
+
+                except ValueError as error:
+
+                    print(f"Execution repair failed: {error}")
+
+                    self.current_plan["status"] = "failed"
+
+                    return self.build_result()
 
         self.current_plan["status"] = "failed"
 
