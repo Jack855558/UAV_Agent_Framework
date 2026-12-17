@@ -921,3 +921,146 @@ def test_agent_provides_execution_failure_feedback():
         in repair_content
     )
 
+def test_agent_can_disable_execution_repair():
+
+    adapter = ExecutionRepairLLMAdapter()
+
+    agent = AgentLoop(
+        llm_adapter=adapter,
+        max_iterations=3,
+        enable_execution_repair=False
+    )
+
+    agent.tool_registry.register(
+        RestrictedWorldTool(agent.simulation_state)
+    )
+
+    result = agent.run(
+        "Create a world called research_world."
+    )
+
+    assert result["success"] is False
+
+    assert result["iterations"] == 3
+
+    assert adapter.calls == 1
+
+class InvalidExecutionRepairAdapter:
+
+    def __init__(self):
+
+        self.calls = 0
+
+    def generate(self, messages):
+
+        self.calls += 1
+
+        if self.calls == 1:
+
+            return (
+                '{"actions": ['
+                '{"tool": "create_gazebo_world", '
+                '"inputs": {"world_name": "invalid_world"}}'
+                ']}'
+            )
+
+        return "This is not valid JSON."
+
+def test_agent_rejects_invalid_execution_repair():
+
+    adapter = InvalidExecutionRepairAdapter()
+
+    agent = AgentLoop(llm_adapter=adapter)
+
+    agent.tool_registry.register(
+        RestrictedWorldTool(agent.simulation_state)
+    )
+
+    result = agent.run(
+        "Create a world called research_world."
+    )
+
+    assert result["success"] is False
+
+    assert result["status"] == "failed"
+
+    assert result["iterations"] == 1
+
+    assert adapter.calls == 2
+
+    assert agent.simulation_state.world_name is None
+
+class UnsuccessfulExecutionRepairAdapter:
+
+    def __init__(self):
+
+        self.calls = 0
+
+    def generate(self, messages):
+
+        self.calls += 1
+
+        return (
+            '{"actions": ['
+            '{"tool": "create_gazebo_world", '
+            '"inputs": {"world_name": "invalid_world"}}'
+            ']}'
+        )
+
+def test_agent_respects_execution_repair_limit():
+
+    adapter = UnsuccessfulExecutionRepairAdapter()
+
+    agent = AgentLoop(
+        llm_adapter=adapter,
+        max_iterations=3
+    )
+
+    agent.tool_registry.register(
+        RestrictedWorldTool(agent.simulation_state)
+    )
+
+    result = agent.run(
+        "Create a world called research_world."
+    )
+
+    assert result["success"] is False
+
+    assert result["iterations"] == 3
+
+    assert adapter.calls == 3
+
+    assert len(result["history"]) == 3
+
+class CountingSuccessfulAdapter(MockLLMAdapter):
+
+    def __init__(self):
+
+        self.calls = 0
+
+    def generate(self, messages):
+
+        self.calls += 1
+
+        return super().generate(messages)
+
+def test_agent_avoids_unnecessary_execution_repair():
+
+    adapter = CountingSuccessfulAdapter()
+
+    agent = AgentLoop(
+        llm_adapter=adapter,
+        enable_execution_repair=True
+    )
+
+    result = agent.run(
+        "Create a world called research_world."
+    )
+
+    assert result["success"] is True
+
+    assert result["iterations"] == 1
+
+    assert adapter.calls == 1
+
+
