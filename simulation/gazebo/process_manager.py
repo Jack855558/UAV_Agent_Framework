@@ -1,15 +1,23 @@
 import os
 import signal
 import subprocess
+from uuid import uuid4
 
 from pathlib import Path
 
 
 class GazeboProcessManager:
 
-    def __init__(self):
+    def __init__(self, partition=None):
 
         self.process = None
+
+        self.partition = (
+            partition
+            if partition is not None
+            else f"uav_agent_{uuid4().hex}"
+        )
+
 
     def is_running(self):
 
@@ -45,9 +53,14 @@ class GazeboProcessManager:
             str(world_file)
         ])
 
+        environment = os.environ.copy()
+
+        environment["GZ_PARTITION"] = self.partition
+
         self.process = subprocess.Popen(
             command,
-            start_new_session=True
+            start_new_session=True,
+            env=environment
         )
 
         return self.process.pid

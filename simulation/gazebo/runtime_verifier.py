@@ -1,21 +1,36 @@
+import os
 import subprocess
 import time
 
 
 class GazeboRuntimeVerifier:
 
-    def __init__(self, command_timeout=5):
+    def __init__(
+        self,
+        command_timeout=5,
+        partition=None
+    ):
 
         self.command_timeout = command_timeout
 
+        self.partition = partition
+
+    
     def get_services(self):
+
+        environment = os.environ.copy()
+
+        if self.partition is not None:
+
+            environment["GZ_PARTITION"] = self.partition
 
         result = subprocess.run(
             ["gz", "service", "-l"],
             capture_output=True,
             text=True,
             timeout=self.command_timeout,
-            check=True
+            check=True,
+            env=environment
         )
 
         services = [
@@ -25,6 +40,7 @@ class GazeboRuntimeVerifier:
         ]
 
         return services
+
 
     def verify_world(self, expected_world):
 

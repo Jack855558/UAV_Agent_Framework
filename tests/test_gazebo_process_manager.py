@@ -1,6 +1,5 @@
 import pytest
-
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch, MagicMock, ANY
 
 from simulation.gazebo.process_manager import (
     GazeboProcessManager
@@ -58,7 +57,15 @@ def test_gazebo_process_starts_simulator(tmp_path):
                 "-r",
                 str(world_file.resolve())
             ],
-            start_new_session=True
+            start_new_session=True,
+            env=ANY
+        )
+
+        environment = mock_popen.call_args.kwargs["env"]
+
+        assert (
+            environment["GZ_PARTITION"]
+            == manager.partition
         )
 
 def test_gazebo_process_prevents_duplicate_start(tmp_path):

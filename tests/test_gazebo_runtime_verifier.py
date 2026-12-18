@@ -1,6 +1,5 @@
 import subprocess
-
-from unittest.mock import patch
+from unittest.mock import patch, ANY
 
 from simulation.gazebo.runtime_verifier import (
     GazeboRuntimeVerifier
@@ -31,7 +30,8 @@ def test_runtime_verifier_gets_services():
             capture_output=True,
             text=True,
             timeout=5,
-            check=True
+            check=True,
+            env=ANY
         )
 
 def test_runtime_verifier_confirms_world():
