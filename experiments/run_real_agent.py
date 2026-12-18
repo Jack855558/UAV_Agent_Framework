@@ -30,6 +30,15 @@ def main():
 
         print(json.dumps(result, indent=4))
 
+        print("\nSimulation state:")
+
+        print(
+            json.dumps(
+                agent.simulation_state.get_state(),
+                indent=4
+            )
+        )
+
         if result["success"]:
 
             print("\nSimulation successfully verified.")

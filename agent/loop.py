@@ -265,6 +265,7 @@ class AgentLoop:
         return generated_plan["actions"]
 
     
+    
     def verify_world(self, expected_name):
 
         if self.simulation_mode == "real":
@@ -272,6 +273,18 @@ class AgentLoop:
             result = self.real_gazebo_tool.verify(
                 expected_name
             )
+
+            if result["success"]:
+
+                self.simulation_state.create_world(
+                    result["actual"]
+                )
+
+                self.simulation_state.mark_running()
+
+            else:
+
+                self.simulation_state.reset()
 
         else:
 
@@ -288,11 +301,14 @@ class AgentLoop:
 
         return result
 
+
     def cleanup_simulation(self):
 
         if self.real_gazebo_tool is not None:
 
             self.real_gazebo_tool.stop()
+
+            self.simulation_state.mark_stopped()
 
     def can_retry(self):
             return self.iteration < self.max_iterations
