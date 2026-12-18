@@ -3,6 +3,7 @@ from verification.verifier import SimulationVerifier
 from simulation.state import SimulationState
 from agent.planner import PlanParser, PlanValidator
 from agent.repair import RepairPromptBuilder, ExecutionRepairPromptBuilder
+from simulation.gazebo.world_tool import RealGazeboWorldTool
 from copy import deepcopy
 
 
@@ -14,7 +15,8 @@ class AgentLoop:
         tool_registry=None,
         llm_adapter=None,
         max_plan_repairs=2, 
-        enable_execution_repair=True
+        enable_execution_repair=True, 
+        simulation_mode="mock"
     ):
         self.max_iterations = max_iterations
         self.iteration = 0
@@ -40,12 +42,44 @@ class AgentLoop:
         self.plan_parser = PlanParser()
         self.plan_validator = PlanValidator()
 
-        self.tool_registry = tool_registry or ToolRegistry()
+        
+        if simulation_mode not in ("mock", "real"):
 
-        if tool_registry is None:
+            raise ValueError(
+                "Simulation mode must be mock or real."
+            )
+
+        self.simulation_mode = simulation_mode
+
+        self.real_gazebo_tool = None
+
+        self.tool_registry = (
+            tool_registry
+            if tool_registry is not None
+            else ToolRegistry()
+        )
+
+        if self.simulation_mode == "real":
+
+            if tool_registry is not None:
+
+                raise ValueError(
+                    "Custom tool registries are not yet "
+                    "supported in real mode."
+                )
+
+            self.real_gazebo_tool = RealGazeboWorldTool()
+
+            self.tool_registry.register(
+                self.real_gazebo_tool
+            )
+
+        elif tool_registry is None:
+
             self.tool_registry.register(
                 GazeboWorldTool(self.simulation_state)
             )
+
 
     def act(self, action):
 
@@ -189,9 +223,6 @@ class AgentLoop:
 
         return generated_plan
 
-    def can_retry(self):
-        return self.iteration < self.max_iterations
-
     def repair(self, verification_result):
 
         if verification_result["success"]:
@@ -233,18 +264,38 @@ class AgentLoop:
 
         return generated_plan["actions"]
 
+    
     def verify_world(self, expected_name):
 
-        simulation_state = self.simulation_state.get_state()
+        if self.simulation_mode == "real":
 
-        result = self.verifier.verify_world_name(
-            simulation_state,
-            expected_name
-        )
+            result = self.real_gazebo_tool.verify(
+                expected_name
+            )
+
+        else:
+
+            simulation_state = (
+                self.simulation_state.get_state()
+            )
+
+            result = self.verifier.verify_world_name(
+                simulation_state,
+                expected_name
+            )
 
         self.last_verification = result
 
         return result
+
+    def cleanup_simulation(self):
+
+        if self.real_gazebo_tool is not None:
+
+            self.real_gazebo_tool.stop()
+
+    def can_retry(self):
+            return self.iteration < self.max_iterations
 
     def record_iteration(
         self,
@@ -278,6 +329,8 @@ class AgentLoop:
         self.planning_history.append(record)
 
     def run(self, task):
+
+        self.cleanup_simulation()
 
         self.iteration = 0
         self.last_observation = None
@@ -335,6 +388,8 @@ class AgentLoop:
 
                 self.current_plan["status"] = "failed"
 
+                self.cleanup_simulation()
+
                 return self.build_result()
 
             action_success = self.is_action_successful(
@@ -360,6 +415,9 @@ class AgentLoop:
                 self.current_plan["status"] = "success"
 
                 return self.build_result()
+
+            #stop a unsucessful simulation
+            self.cleanup_simulation()
 
             if repair_result["status"] == "failed":
 
