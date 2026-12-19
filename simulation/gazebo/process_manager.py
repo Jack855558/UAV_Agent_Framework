@@ -8,7 +8,25 @@ from pathlib import Path
 
 class GazeboProcessManager:
 
-    def __init__(self, partition=None):
+    
+    def __init__(
+        self,
+        partition=None,
+        shutdown_timeout=10,
+        kill_timeout=5
+    ):
+
+        if shutdown_timeout <= 0:
+
+            raise ValueError(
+                "Shutdown timeout must be positive."
+            )
+
+        if kill_timeout <= 0:
+
+            raise ValueError(
+                "Kill timeout must be positive."
+            )
 
         self.process = None
 
@@ -18,6 +36,11 @@ class GazeboProcessManager:
             else f"uav_agent_{uuid4().hex}"
         )
 
+        self.shutdown_timeout = shutdown_timeout
+
+        self.kill_timeout = kill_timeout
+
+
 
     def is_running(self):
 
@@ -25,6 +48,14 @@ class GazeboProcessManager:
             self.process is not None
             and self.process.poll() is None
         )
+
+    def get_exit_code(self):
+
+        if self.process is None:
+
+            return None
+
+        return self.process.poll()
     
     def start(self, world_file, headless=True):
 
@@ -65,6 +96,7 @@ class GazeboProcessManager:
 
         return self.process.pid
 
+    
     def stop(self):
 
         if self.process is None:
@@ -86,7 +118,9 @@ class GazeboProcessManager:
 
             try:
 
-                self.process.wait(timeout=10)
+                self.process.wait(
+                    timeout=self.shutdown_timeout
+                )
 
             except subprocess.TimeoutExpired:
 
@@ -101,6 +135,16 @@ class GazeboProcessManager:
 
                     pass
 
-                self.process.wait(timeout=5)
+                try:
+
+                    self.process.wait(
+                        timeout=self.kill_timeout
+                    )
+
+                except subprocess.TimeoutExpired as error:
+
+                    raise RuntimeError(
+                        "Gazebo failed to terminate."
+                    ) from error
 
         self.process = None
