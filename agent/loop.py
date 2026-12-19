@@ -310,6 +310,40 @@ class AgentLoop:
 
             self.simulation_state.mark_stopped()
 
+    
+    def refresh_simulation_status(self):
+
+        if self.simulation_mode == "mock":
+
+            return {
+                "status": "mock",
+                "running": False,
+                "pid": None,
+                "exit_code": None,
+                "unexpected_termination": False
+            }
+
+        was_running = self.simulation_state.running
+
+        status = self.real_gazebo_tool.get_status()
+
+        unexpected_termination = (
+            was_running
+            and not status["running"]
+        )
+
+        if not status["running"]:
+
+            self.simulation_state.mark_stopped()
+
+        return {
+            **status,
+            "unexpected_termination": (
+                unexpected_termination
+            )
+        }
+
+
     def can_retry(self):
             return self.iteration < self.max_iterations
 

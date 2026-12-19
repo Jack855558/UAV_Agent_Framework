@@ -56,6 +56,32 @@ class GazeboProcessManager:
             return None
 
         return self.process.poll()
+
+    
+    def get_status(self):
+
+        if self.process is None:
+
+            return {
+                "status": "not_started",
+                "running": False,
+                "pid": None,
+                "exit_code": None
+            }
+
+        exit_code = self.get_exit_code()
+
+        return {
+            "status": (
+                "running"
+                if exit_code is None
+                else "exited"
+            ),
+            "running": exit_code is None,
+            "pid": self.process.pid,
+            "exit_code": exit_code
+        }
+
     
     def start(self, world_file, headless=True):
 

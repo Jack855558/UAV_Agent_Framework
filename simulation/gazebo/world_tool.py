@@ -116,6 +116,10 @@ class RealGazeboWorldTool(Tool):
 
         return result
 
+    def get_status(self):
+
+        return self.process_manager.get_status()
+
     def stop(self):
 
         self.process_manager.stop()
