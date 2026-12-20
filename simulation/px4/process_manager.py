@@ -1,13 +1,32 @@
 from pathlib import Path
 import os
 import subprocess
+import signal
+import time
 
 class PX4ProcessManager:
 
     def __init__(
         self,
-        px4_directory=None
+        px4_directory=None,
+        shutdown_timeout=10,
+        kill_timeout=5
     ):
+        if shutdown_timeout <= 0:
+
+            raise ValueError(
+                "Shutdown timeout must be positive."
+            )
+
+        if kill_timeout <= 0:
+
+            raise ValueError(
+                "Kill timeout must be positive."
+            )
+
+        self.shutdown_timeout = shutdown_timeout
+
+        self.kill_timeout = kill_timeout
 
         if px4_directory is None:
 
@@ -107,9 +126,44 @@ class PX4ProcessManager:
         }
 
 
+    def build_environment(self):
+
+        environment = os.environ.copy()
+
+        virtual_env = environment.pop(
+            "VIRTUAL_ENV",
+            None
+        )
+
+        if virtual_env:
+
+            virtual_bin = str(
+                Path(virtual_env) / "bin"
+            )
+
+            path_entries = environment.get(
+                "PATH", ""
+            ).split(os.pathsep)
+
+            environment["PATH"] = os.pathsep.join(
+                entry
+                for entry in path_entries
+                if entry != virtual_bin
+            )
+
+        environment.pop("PYTHONHOME", None)
+
+        environment.pop("PYTHONPATH", None)
+
+        return environment
+
+
     def start(self, headless=True):
 
-        if self.is_running():
+        if (
+            self.is_running()
+            or self.is_process_group_running()
+        ):
 
             raise RuntimeError(
                 "PX4 is already running."
@@ -123,7 +177,7 @@ class PX4ProcessManager:
             "gz_x500"
         ]
 
-        environment = os.environ.copy()
+        environment = self.build_environment()
 
         if headless:
 
@@ -143,3 +197,92 @@ class PX4ProcessManager:
 
         return self.process.pid
 
+
+    def is_process_group_running(self):
+
+        if self.process is None:
+
+            return False
+
+        self.process.poll()
+
+        try:
+
+            os.killpg(
+                self.process.pid,
+                0
+            )
+
+        except ProcessLookupError:
+
+            return False
+
+        return True
+
+
+    def wait_for_shutdown(self, timeout):
+
+        deadline = (
+            time.monotonic() + timeout
+        )
+
+        while self.is_process_group_running():
+
+            remaining = (
+                deadline - time.monotonic()
+            )
+
+            if remaining <= 0:
+
+                return False
+
+            time.sleep(
+                min(0.1, remaining)
+            )
+
+        return True
+
+
+    def stop(self):
+
+        if self.process is None:
+
+            return
+
+        if self.is_process_group_running():
+
+            try:
+
+                os.killpg(
+                    self.process.pid,
+                    signal.SIGTERM
+                )
+
+            except ProcessLookupError:
+
+                pass
+
+            if not self.wait_for_shutdown(
+                self.shutdown_timeout
+            ):
+
+                try:
+
+                    os.killpg(
+                        self.process.pid,
+                        signal.SIGKILL
+                    )
+
+                except ProcessLookupError:
+
+                    pass
+
+                if not self.wait_for_shutdown(
+                    self.kill_timeout
+                ):
+
+                    raise RuntimeError(
+                        "PX4 failed to terminate."
+                    )
+
+        self.process = None

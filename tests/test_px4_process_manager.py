@@ -1,6 +1,7 @@
 import pytest
 from pathlib import Path
 import os
+import signal
 from unittest.mock import patch, MagicMock
 from simulation.px4.process_manager import (
     PX4ProcessManager
@@ -318,3 +319,323 @@ def test_px4_start_invalid_installation(tmp_path):
 
     mock_popen.assert_not_called()
 
+def test_px4_invalid_shutdown_timeout():
+
+    with pytest.raises(
+        ValueError,
+        match="Shutdown timeout must be positive"
+    ):
+
+        PX4ProcessManager(
+            shutdown_timeout=0
+        )
+
+def test_px4_invalid_kill_timeout():
+
+    with pytest.raises(
+        ValueError,
+        match="Kill timeout must be positive"
+    ):
+
+        PX4ProcessManager(
+            kill_timeout=0
+        )
+
+def test_px4_no_process_group():
+
+    manager = PX4ProcessManager()
+
+    assert (
+        manager.is_process_group_running()
+        is False
+    )
+
+def test_px4_existing_process_group():
+
+    manager = PX4ProcessManager()
+
+    manager.process = MagicMock()
+
+    manager.process.pid = 12345
+
+    with patch(
+        "simulation.px4.process_manager.os.killpg"
+    ) as mock_killpg:
+
+        assert (
+            manager.is_process_group_running()
+            is True
+        )
+
+    mock_killpg.assert_called_once_with(
+        12345,
+        0
+    )
+
+def test_px4_terminated_process_group():
+
+    manager = PX4ProcessManager()
+
+    manager.process = MagicMock()
+
+    manager.process.pid = 12345
+
+    with patch(
+        "simulation.px4.process_manager.os.killpg",
+        side_effect=ProcessLookupError
+    ):
+
+        assert (
+            manager.is_process_group_running()
+            is False
+        )
+
+def test_px4_stop_without_process():
+
+    manager = PX4ProcessManager()
+
+    with patch(
+        "simulation.px4.process_manager.os.killpg"
+    ) as mock_killpg:
+
+        manager.stop()
+
+    mock_killpg.assert_not_called()
+
+    assert manager.process is None
+
+
+def test_px4_graceful_shutdown():
+
+    manager = PX4ProcessManager()
+
+    manager.process = MagicMock()
+
+    manager.process.pid = 12345
+
+    with patch.object(
+        manager,
+        "is_process_group_running",
+        return_value=True
+    ):
+
+        with patch.object(
+            manager,
+            "wait_for_shutdown",
+            return_value=True
+        ) as mock_wait:
+
+            with patch(
+                "simulation.px4.process_manager.os.killpg"
+            ) as mock_killpg:
+
+                manager.stop()
+
+    mock_killpg.assert_called_once_with(
+        12345,
+        signal.SIGTERM
+    )
+
+    mock_wait.assert_called_once_with(
+        manager.shutdown_timeout
+    )
+
+    assert manager.process is None
+
+
+def test_px4_forced_shutdown():
+
+    manager = PX4ProcessManager()
+
+    manager.process = MagicMock()
+
+    manager.process.pid = 12345
+
+    with patch.object(
+        manager,
+        "is_process_group_running",
+        return_value=True
+    ):
+
+        with patch.object(
+            manager,
+            "wait_for_shutdown",
+            side_effect=[False, True]
+        ):
+
+            with patch(
+                "simulation.px4.process_manager.os.killpg"
+            ) as mock_killpg:
+
+                manager.stop()
+
+    assert mock_killpg.call_count == 2
+
+    mock_killpg.assert_any_call(
+        12345,
+        signal.SIGTERM
+    )
+
+    mock_killpg.assert_any_call(
+        12345,
+        signal.SIGKILL
+    )
+
+    assert manager.process is None
+
+def test_px4_failed_termination():
+
+    manager = PX4ProcessManager()
+
+    mock_process = MagicMock()
+
+    mock_process.pid = 12345
+
+    manager.process = mock_process
+
+    with patch.object(
+        manager,
+        "is_process_group_running",
+        return_value=True
+    ):
+
+        with patch.object(
+            manager,
+            "wait_for_shutdown",
+            return_value=False
+        ):
+
+            with patch(
+                "simulation.px4.process_manager.os.killpg"
+            ):
+
+                with pytest.raises(
+                    RuntimeError,
+                    match="PX4 failed to terminate"
+                ):
+
+                    manager.stop()
+
+    assert manager.process is mock_process
+
+def test_px4_rejects_remaining_process_group():
+
+    manager = PX4ProcessManager()
+
+    manager.process = MagicMock()
+
+    manager.process.poll.return_value = 0
+
+    with patch.object(
+        manager,
+        "is_process_group_running",
+        return_value=True
+    ):
+
+        with pytest.raises(
+            RuntimeError,
+            match="PX4 is already running"
+        ):
+
+            manager.start()
+
+def test_px4_wait_for_shutdown_success():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "is_process_group_running",
+        return_value=False
+    ):
+
+        assert manager.wait_for_shutdown(10) is True
+
+def test_px4_wait_for_shutdown_timeout():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "is_process_group_running",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.time.monotonic",
+            side_effect=[0, 11]
+        ):
+
+            assert (
+                manager.wait_for_shutdown(10)
+                is False
+            )
+
+def test_px4_environment_removes_virtual_env():
+
+    manager = PX4ProcessManager()
+
+    with patch.dict(
+        os.environ,
+        {"VIRTUAL_ENV": "/example/.venv"}
+    ):
+
+        environment = manager.build_environment()
+
+    assert "VIRTUAL_ENV" not in environment
+
+def test_px4_environment_removes_virtual_path():
+
+    manager = PX4ProcessManager()
+
+    with patch.dict(
+        os.environ,
+        {
+            "VIRTUAL_ENV": "/example/.venv",
+            "PATH": "/example/.venv/bin:/usr/bin:/bin"
+        }
+    ):
+
+        environment = manager.build_environment()
+
+    assert environment["PATH"] == "/usr/bin:/bin"
+
+def test_px4_preserves_parent_environment():
+
+    manager = PX4ProcessManager()
+
+    with patch.dict(
+        os.environ,
+        {
+            "VIRTUAL_ENV": "/example/.venv",
+            "PATH": "/example/.venv/bin:/usr/bin"
+        }
+    ):
+
+        manager.build_environment()
+
+        assert os.environ["VIRTUAL_ENV"] == (
+            "/example/.venv"
+        )
+
+        assert os.environ["PATH"] == (
+            "/example/.venv/bin:/usr/bin"
+        )
+
+def test_px4_environment_removes_python_overrides():
+
+    manager = PX4ProcessManager()
+
+    with patch.dict(
+        os.environ,
+        {
+            "PYTHONHOME": "/example/python",
+            "PYTHONPATH": "/example/modules"
+        }
+    ):
+
+        environment = manager.build_environment()
+
+    assert "PYTHONHOME" not in environment
+
+    assert "PYTHONPATH" not in environment
