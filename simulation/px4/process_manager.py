@@ -1,6 +1,6 @@
 from pathlib import Path
 import os
-
+import subprocess
 
 class PX4ProcessManager:
 
@@ -65,4 +65,81 @@ class PX4ProcessManager:
             )
 
         return True
+
+    def is_running(self):
+
+        return (
+            self.process is not None
+            and self.process.poll() is None
+        )
+
+    def get_exit_code(self):
+
+        if self.process is None:
+
+            return None
+
+        return self.process.poll()
+
+
+    def get_status(self):
+
+        if self.process is None:
+
+            return {
+                "status": "not_started",
+                "running": False,
+                "pid": None,
+                "exit_code": None
+            }
+
+        exit_code = self.get_exit_code()
+
+        return {
+            "status": (
+                "running"
+                if exit_code is None
+                else "exited"
+            ),
+            "running": exit_code is None,
+            "pid": self.process.pid,
+            "exit_code": exit_code
+        }
+
+
+    def start(self, headless=True):
+
+        if self.is_running():
+
+            raise RuntimeError(
+                "PX4 is already running."
+            )
+
+        self.validate_installation()
+
+        command = [
+            "make",
+            "px4_sitl",
+            "gz_x500"
+        ]
+
+        environment = os.environ.copy()
+
+        if headless:
+
+            environment["HEADLESS"] = "1"
+
+        else:
+
+            environment.pop("HEADLESS", None)
+
+        self.process = subprocess.Popen(
+            command,
+            cwd=self.px4_directory,
+            env=environment,
+            start_new_session=True,
+            stdin=subprocess.DEVNULL
+        )
+
+        return self.process.pid
 
