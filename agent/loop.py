@@ -378,7 +378,29 @@ class AgentLoop:
 
         self.planning_history.append(record)
 
+    
     def run(self, task):
+
+        try:
+
+            return self._run_task(task)
+
+        except (Exception, KeyboardInterrupt) as error:
+
+            try:
+
+                self.cleanup_simulation()
+
+            except Exception as cleanup_error:
+
+                error.add_note(
+                    f"Simulator cleanup also failed: "
+                    f"{cleanup_error}"
+                )
+
+            raise
+
+    def _run_task(self, task):
 
         self.cleanup_simulation()
 
@@ -418,6 +440,7 @@ class AgentLoop:
 
             print(f"Iteration: {self.iteration}")
 
+            
             for action in self.current_plan["actions"]:
 
                 result = self.act(action)
@@ -430,9 +453,28 @@ class AgentLoop:
 
                     expected_name = action["inputs"]["world_name"]
 
-                    verification = self.verify_world(expected_name)
+                    if observation.get("success") is True:
+
+                        verification = self.verify_world(
+                            expected_name
+                        )
+
+                    else:
+
+                        verification = {
+                            "success": False,
+                            "expected": expected_name,
+                            "actual": None,
+                            "message": (
+                                "Verification skipped because "
+                                "tool execution failed."
+                            )
+                        }
+
+                        self.last_verification = verification
 
                     print(f"Verification: {verification}")
+
 
             if self.last_verification is None:
 

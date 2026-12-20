@@ -109,18 +109,20 @@ def test_agent_cleans_up_failed_execution():
                 "actual": None,
                 "message": "World not found."
             }
-        ),
+        )as mock_verify,
         patch.object(
             agent.real_gazebo_tool,
             "stop"
         ) as mock_stop
     ):
-
+        
         result = agent.run("Create a Gazebo world.")
 
     assert result["success"] is False
 
     assert mock_stop.call_count == 2
+
+    mock_verify.assert_not_called()
 
 def test_agent_preserves_successful_simulation():
 
