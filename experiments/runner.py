@@ -6,13 +6,14 @@ from experiments.metrics import ExperimentMetrics
 
 
 class ExperimentRunner:
-
     
     def __init__(
         self,
         llm_adapter,
         max_plan_repairs=2,
-        simulation_mode="mock"
+        simulation_mode="mock",
+        max_iterations=5,
+        enable_execution_repair=True
     ):
 
         if simulation_mode not in ("mock", "real"):
@@ -27,7 +28,14 @@ class ExperimentRunner:
 
         self.simulation_mode = simulation_mode
 
+        self.max_iterations = max_iterations
+
+        self.enable_execution_repair = (
+            enable_execution_repair
+        )
+
         self.evaluator = TaskEvaluator()
+
         self.metrics = ExperimentMetrics()
 
     
@@ -37,7 +45,11 @@ class ExperimentRunner:
         agent = AgentLoop(
             llm_adapter=self.llm_adapter,
             max_plan_repairs=self.max_plan_repairs,
-            simulation_mode=self.simulation_mode
+            simulation_mode=self.simulation_mode,
+            max_iterations=self.max_iterations,
+            enable_execution_repair=(
+                self.enable_execution_repair
+            )
         )
 
         start_time = perf_counter()
@@ -104,6 +116,11 @@ class ExperimentRunner:
             "category": task["category"],
             "simulation_mode": self.simulation_mode,
             "max_plan_repairs": self.max_plan_repairs,
+            "max_iterations": self.max_iterations,
+
+            "enable_execution_repair": (
+                self.enable_execution_repair
+            ),
             "runtime_seconds": elapsed_time,
             "planning_attempts": len(
                 agent_result["planning_history"]

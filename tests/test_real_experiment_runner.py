@@ -92,7 +92,9 @@ def test_real_experiment_runner_cleans_up():
     mock_agent_class.assert_called_once_with(
         llm_adapter=adapter,
         max_plan_repairs=2,
-        simulation_mode="real"
+        simulation_mode="real",
+        max_iterations=5,
+        enable_execution_repair=True
     )
 
     assert result["simulation_mode"] == "real"
