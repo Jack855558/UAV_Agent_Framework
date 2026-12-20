@@ -2,6 +2,7 @@ from time import perf_counter
 
 from agent.loop import AgentLoop
 from experiments.evaluator import TaskEvaluator
+from experiments.metrics import ExperimentMetrics
 
 
 class ExperimentRunner:
@@ -27,7 +28,9 @@ class ExperimentRunner:
         self.simulation_mode = simulation_mode
 
         self.evaluator = TaskEvaluator()
+        self.metrics = ExperimentMetrics()
 
+    
     
     def run_task(self, task):
 
@@ -49,6 +52,8 @@ class ExperimentRunner:
                 perf_counter() - start_time
             )
 
+            evaluation_start = perf_counter()
+
             simulation_state = (
                 agent.simulation_state.get_state()
             )
@@ -59,27 +64,64 @@ class ExperimentRunner:
                 agent_result
             )
 
-            return {
-                "task_id": task["id"],
-                "task": task["task"],
-                "category": task["category"],
-                "simulation_mode": self.simulation_mode,
-                "max_plan_repairs": self.max_plan_repairs,
-                "runtime_seconds": elapsed_time,
-                "planning_attempts": len(
-                    agent_result["planning_history"]
-                ),
-                "execution_iterations": (
-                    agent_result["iterations"]
-                ),
-                "simulation_state": simulation_state,
-                "evaluation": evaluation,
-                "agent_result": agent_result
-            }
+            metrics = self.metrics.calculate(
+                agent_result,
+                evaluation
+            )
 
-        finally:
+            evaluation_time = (
+                perf_counter() - evaluation_start
+            )
 
-            agent.cleanup_simulation()
+        except (Exception, KeyboardInterrupt) as error:
+
+            try:
+
+                agent.cleanup_simulation()
+
+            except Exception as cleanup_error:
+
+                error.add_note(
+                    f"Simulator cleanup also failed: "
+                    f"{cleanup_error}"
+                )
+
+            raise
+
+        cleanup_start = perf_counter()
+
+        agent.cleanup_simulation()
+
+        cleanup_time = (
+            perf_counter() - cleanup_start
+        )
+
+        total_time = perf_counter() - start_time
+
+        return {
+            "task_id": task["id"],
+            "task": task["task"],
+            "category": task["category"],
+            "simulation_mode": self.simulation_mode,
+            "max_plan_repairs": self.max_plan_repairs,
+            "runtime_seconds": elapsed_time,
+            "planning_attempts": len(
+                agent_result["planning_history"]
+            ),
+            "execution_iterations": (
+                agent_result["iterations"]
+            ),
+            "simulation_state": simulation_state,
+            "evaluation": evaluation,
+            "metrics": metrics,
+            "timing": {
+                "agent_seconds": elapsed_time,
+                "evaluation_seconds": evaluation_time,
+                "cleanup_seconds": cleanup_time,
+                "total_seconds": total_time
+            },
+            "agent_result": agent_result
+        }
 
 
     def run_all(self, tasks):
