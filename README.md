@@ -1,46 +1,61 @@
 # UAV Agent Framework
 
-A modular framework for automating UAV swarm simulations using large language models.
+A modular agentic AI framework for generating, executing, and verifying UAV simulations from natural language instructions.
 
-## About
+The project aims to simplify UAV simulation and testing by connecting large language models with Gazebo, PX4, and eventually ns-3. The framework is designed to support UAV swarm research, automated simulation testing, and cybersecurity experimentation.
 
-Setting up UAV swarm simulations often requires manual configuration across multiple simulation tools. This project explores how an AI agent can automate that process by translating natural-language instructions into simulation configurations, executing them, and correcting errors based on simulation feedback.
+## Current Features
 
-The project focuses on simulation automation, reliability, reproducibility, and UAV swarm cybersecurity research.
-
-## Features
-
-- Natural-language simulation planning
-- Modular LLM support
-- Automated tool execution
-- Plan validation and simulation verification
-- Feedback-based error correction
-- Structured execution logging
+- Modular agent architecture with support for different language models.
+- Local LLM integration through Ollama.
+- Structured planning and tool execution.
+- Feedback-based planning and execution repair.
+- Automated Gazebo world generation.
+- PX4 software-in-the-loop (SITL) integration.
+- Combined Gazebo and PX4 simulation management.
+- Runtime verification of world identity, vehicle identity, and vehicle count.
+- Gazebo communication topic verification.
+- PX4 sensor availability and freshness verification.
+- Automated experiment execution and structured result collection.
 
 ## Architecture
 
-The framework follows a closed-loop approach:
+The framework follows a closed-loop agent architecture:
 
-**Plan > Act > Observe > Verify > Repair**
+**Plan → Act → Observe → Verify → Repair**
 
-Each component is designed to be modular, allowing different language models, simulation tools, and verification methods to be integrated independently.
+The agent converts natural language instructions into structured actions, executes available tools, and evaluates the results. Verification feedback can be used to identify failures and guide subsequent repair attempts.
+
+The simulation and verification components are kept separate from the language model to provide independent runtime evidence.
 
 ## Technologies
 
-- Python
-- Ollama
-- Qwen2.5
-- pytest
+| Technology | Purpose |
+|---|---|
+| Python | Framework development |
+| Gazebo | Physical simulation |
+| PX4 | UAV flight control and SITL |
+| Ollama | Local language model execution |
+| pytest | Automated testing |
+| ns-3 | Planned network simulation |
 
-## Future Development
+## Testing and Validation
 
-- Gazebo and PX4 integration
-- Multi-UAV swarm simulations
-- ns-3 network simulation
-- UAV swarm cybersecurity testing
-- MCP, RAG, skills, and memory
-- Interactive simulation interface
+The framework currently has 426 passing automated tests.
 
-## Project Status
+Live simulation testing includes:
 
-This project is currently under active development. The existing prototype supports LLM-based planning, validation, execution, and error correction within a mock simulation environment. Full simulator integration and experimental evaluation are ongoing research objectives.
+- Repeated Gazebo and PX4 simulation launches.
+- Verification of six required PX4 sensor topics.
+- Detection of incorrect world and vehicle configurations.
+- Detection of missing communication topics and sensor data.
+- Verification of stopped simulations.
+- Simulation shutdown and process cleanup.
+
+All seven combined live verification experiments have passed. Experiment results are recorded in JSON format for analysis and reproducibility.
+
+## Research Direction
+
+This project investigates how agentic AI can improve the generation, execution, verification, and repair of UAV simulation scenarios.
+
+Future experiments will evaluate whether
