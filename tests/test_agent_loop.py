@@ -491,7 +491,7 @@ def test_agent_rejects_failed_execution():
 
     assert result["observation"]["success"] is False
 
-    assert result["verification"]["success"] is True
+    assert result["verification"]["success"] is False
 
     assert result["success"] is False
 

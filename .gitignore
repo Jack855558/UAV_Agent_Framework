@@ -28,3 +28,6 @@ logs/*
 *.bag
 *.pcap
 *.pcapng
+
+# Generated simulation worlds
+simulation/worlds/

@@ -2,6 +2,7 @@ from pathlib import Path
 import os
 import subprocess
 import signal
+import re
 import time
 
 class PX4ProcessManager:
@@ -10,7 +11,8 @@ class PX4ProcessManager:
         self,
         px4_directory=None,
         shutdown_timeout=10,
-        kill_timeout=5
+        kill_timeout=5, 
+        environment_loader=None
     ):
         if shutdown_timeout <= 0:
 
@@ -27,6 +29,8 @@ class PX4ProcessManager:
         self.shutdown_timeout = shutdown_timeout
 
         self.kill_timeout = kill_timeout
+
+        self.environment_loader = environment_loader
 
         if px4_directory is None:
 
@@ -84,6 +88,53 @@ class PX4ProcessManager:
             )
 
         return True
+
+    
+    
+    def build_standalone_environment(
+        self,
+        world_name,
+        partition
+    ):
+
+        self.validate_standalone_configuration(
+            world_name,
+            partition
+        )
+
+        environment = self.build_environment()
+
+        if self.environment_loader is not None:
+
+            environment = (
+                self.environment_loader.build_environment(
+                    partition=partition,
+                    base_environment=environment
+                )
+            )
+
+        environment["PX4_GZ_STANDALONE"] = "1"
+
+        environment["PX4_SYS_AUTOSTART"] = "4001"
+
+        environment["PX4_SIM_MODEL"] = "gz_x500"
+
+        environment["PX4_GZ_WORLD"] = world_name
+
+        environment["GZ_PARTITION"] = partition
+
+        environment.pop(
+            "PX4_GZ_MODEL_NAME",
+            None
+        )
+
+        environment.pop(
+            "PX4_GZ_MODEL_POSE",
+            None
+        )
+
+        return environment
+
 
     def is_running(self):
 
@@ -158,6 +209,39 @@ class PX4ProcessManager:
         return environment
 
 
+    def validate_standalone_configuration(
+        self,
+        world_name,
+        partition
+    ):
+
+        if not isinstance(world_name, str):
+
+            raise ValueError(
+                "World name must be a string."
+            )
+
+        if not re.fullmatch(
+            r"[A-Za-z0-9_]+",
+            world_name
+        ):
+
+            raise ValueError(
+                "Invalid world name."
+            )
+
+        if (
+            not isinstance(partition, str)
+            or not partition.strip()
+        ):
+
+            raise ValueError(
+                "Gazebo partition is required."
+            )
+
+        return True
+
+
     def start(self, headless=True):
 
         if (
@@ -190,6 +274,46 @@ class PX4ProcessManager:
         self.process = subprocess.Popen(
             command,
             cwd=self.px4_directory,
+            env=environment,
+            start_new_session=True,
+            stdin=subprocess.DEVNULL, 
+        )
+
+        return self.process.pid
+
+    
+    def start_standalone(
+        self,
+        world_name,
+        partition
+    ):
+
+        if (
+            self.is_running()
+            or self.is_process_group_running()
+        ):
+
+            raise RuntimeError(
+                "PX4 is already running."
+            )
+
+        self.validate_installation()
+
+        environment = (
+            self.build_standalone_environment(
+                world_name,
+                partition
+            )
+        )
+
+        command = [
+            str(self.executable),
+            "-d"
+        ]
+
+        self.process = subprocess.Popen(
+            command,
+            cwd=self.build_directory,
             env=environment,
             start_new_session=True,
             stdin=subprocess.DEVNULL

@@ -2,6 +2,7 @@ import pytest
 from pathlib import Path
 import os
 import signal
+import subprocess
 from unittest.mock import patch, MagicMock
 from simulation.px4.process_manager import (
     PX4ProcessManager
@@ -639,3 +640,607 @@ def test_px4_environment_removes_python_overrides():
     assert "PYTHONHOME" not in environment
 
     assert "PYTHONPATH" not in environment
+
+def test_px4_valid_standalone_configuration():
+
+    manager = PX4ProcessManager()
+
+    assert manager.validate_standalone_configuration(
+        "security_lab",
+        "experiment_001"
+    ) is True
+
+def test_px4_invalid_standalone_world():
+
+    manager = PX4ProcessManager()
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid world name"
+    ):
+
+        manager.validate_standalone_configuration(
+            "../invalid",
+            "experiment_001"
+        )
+
+def test_px4_invalid_standalone_world_type():
+
+    manager = PX4ProcessManager()
+
+    with pytest.raises(
+        ValueError,
+        match="World name must be a string"
+    ):
+
+        manager.validate_standalone_configuration(
+            None,
+            "experiment_001"
+        )
+
+def test_px4_missing_standalone_partition():
+
+    manager = PX4ProcessManager()
+
+    with pytest.raises(
+        ValueError,
+        match="Gazebo partition is required"
+    ):
+
+        manager.validate_standalone_configuration(
+            "security_lab",
+            ""
+        )
+
+def test_px4_standalone_environment():
+
+    manager = PX4ProcessManager()
+
+    environment = (
+        manager.build_standalone_environment(
+            "security_lab",
+            "experiment_001"
+        )
+    )
+
+    assert environment["PX4_GZ_STANDALONE"] == "1"
+
+    assert environment["PX4_SYS_AUTOSTART"] == "4001"
+
+    assert environment["PX4_SIM_MODEL"] == "gz_x500"
+
+    assert environment["PX4_GZ_WORLD"] == "security_lab"
+
+    assert environment["GZ_PARTITION"] == "experiment_001"
+
+def test_px4_standalone_removes_existing_model():
+
+    manager = PX4ProcessManager()
+
+    with patch.dict(
+        os.environ,
+        {
+            "PX4_GZ_MODEL_NAME": "old_model",
+            "PX4_GZ_MODEL_POSE": "1,2,3"
+        }
+    ):
+
+        environment = (
+            manager.build_standalone_environment(
+                "security_lab",
+                "experiment_001"
+            )
+        )
+
+    assert "PX4_GZ_MODEL_NAME" not in environment
+
+    assert "PX4_GZ_MODEL_POSE" not in environment
+
+def test_px4_standalone_preserves_parent_environment():
+
+    manager = PX4ProcessManager()
+
+    with patch.dict(
+        os.environ,
+        {"PX4_GZ_WORLD": "default"}
+    ):
+
+        environment = (
+            manager.build_standalone_environment(
+                "security_lab",
+                "experiment_001"
+            )
+        )
+
+        assert os.environ["PX4_GZ_WORLD"] == "default"
+
+        assert environment["PX4_GZ_WORLD"] == "security_lab"
+
+
+def test_px4_start_standalone():
+
+    manager = PX4ProcessManager()
+
+    mock_process = MagicMock()
+
+    mock_process.pid = 12345
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen",
+            return_value=mock_process
+        ) as mock_popen:
+
+            pid = manager.start_standalone(
+                world_name="security_lab",
+                partition="experiment_001"
+            )
+
+    assert pid == 12345
+
+    assert manager.process is mock_process
+
+    mock_popen.assert_called_once()
+
+
+def test_px4_standalone_launch_command():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            manager.start_standalone(
+                "security_lab",
+                "experiment_001"
+            )
+
+    command = mock_popen.call_args.args[0]
+
+    assert command == [
+        str(manager.executable),
+        "-d"
+    ]
+
+
+def test_px4_standalone_working_directory():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            manager.start_standalone(
+                "security_lab",
+                "experiment_001"
+            )
+
+    arguments = mock_popen.call_args.kwargs
+
+    assert arguments["cwd"] == (
+        manager.build_directory
+    )
+
+
+def test_px4_standalone_launch_environment():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            manager.start_standalone(
+                "security_lab",
+                "experiment_001"
+            )
+
+    environment = mock_popen.call_args.kwargs["env"]
+
+    assert environment["PX4_GZ_STANDALONE"] == "1"
+
+    assert environment["PX4_SYS_AUTOSTART"] == "4001"
+
+    assert environment["PX4_SIM_MODEL"] == "gz_x500"
+
+    assert environment["PX4_GZ_WORLD"] == "security_lab"
+
+    assert environment["GZ_PARTITION"] == "experiment_001"
+
+
+def test_px4_standalone_process_isolation():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            manager.start_standalone(
+                "security_lab",
+                "experiment_001"
+            )
+
+    arguments = mock_popen.call_args.kwargs
+
+    assert arguments["start_new_session"] is True
+
+    assert arguments["stdin"] == subprocess.DEVNULL
+
+
+def test_px4_standalone_rejects_duplicate_launch():
+
+    manager = PX4ProcessManager()
+
+    manager.process = MagicMock()
+
+    manager.process.poll.return_value = None
+
+    with patch(
+        "simulation.px4.process_manager.subprocess.Popen"
+    ) as mock_popen:
+
+        with pytest.raises(
+            RuntimeError,
+            match="PX4 is already running"
+        ):
+
+            manager.start_standalone(
+                "security_lab",
+                "experiment_001"
+            )
+
+    mock_popen.assert_not_called()
+
+
+def test_px4_standalone_invalid_installation():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        side_effect=FileNotFoundError(
+            "PX4 executable not found."
+        )
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            with pytest.raises(FileNotFoundError):
+
+                manager.start_standalone(
+                    "security_lab",
+                    "experiment_001"
+                )
+
+    mock_popen.assert_not_called()
+
+    assert manager.process is None
+
+
+def test_px4_standalone_subprocess_failure():
+
+    manager = PX4ProcessManager()
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen",
+            side_effect=OSError("Launch failed.")
+        ):
+
+            with pytest.raises(
+                OSError,
+                match="Launch failed"
+            ):
+
+                manager.start_standalone(
+                    "security_lab",
+                    "experiment_001"
+                )
+
+    assert manager.process is None
+
+def test_px4_default_environment_loader():
+
+    manager = PX4ProcessManager()
+
+    assert manager.environment_loader is None
+
+def test_px4_custom_environment_loader():
+
+    loader = MagicMock()
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    assert manager.environment_loader is loader
+
+def test_px4_standalone_uses_environment_loader():
+
+    loader = MagicMock()
+
+    loader.build_environment.return_value = {
+        "GZ_SIM_RESOURCE_PATH": "/test/models",
+        "GZ_SIM_SYSTEM_PLUGIN_PATH": "/test/plugins"
+    }
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    environment = (
+        manager.build_standalone_environment(
+            "security_lab",
+            "experiment_001"
+        )
+    )
+
+    loader.build_environment.assert_called_once()
+
+    assert environment["GZ_SIM_RESOURCE_PATH"] == (
+        "/test/models"
+    )
+
+    assert environment["GZ_SIM_SYSTEM_PLUGIN_PATH"] == (
+        "/test/plugins"
+    )
+
+
+def test_px4_environment_loader_receives_partition():
+
+    loader = MagicMock()
+
+    loader.build_environment.return_value = {}
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    manager.build_standalone_environment(
+        "security_lab",
+        "experiment_001"
+    )
+
+    arguments = (
+        loader.build_environment.call_args.kwargs
+    )
+
+    assert arguments["partition"] == (
+        "experiment_001"
+    )
+
+def test_px4_loader_receives_clean_environment():
+
+    loader = MagicMock()
+
+    loader.build_environment.return_value = {}
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    with patch.dict(
+        os.environ,
+        {
+            "VIRTUAL_ENV": "/test/venv",
+            "PATH": "/test/venv/bin:/usr/bin",
+            "PYTHONPATH": "/test/python"
+        }
+    ):
+
+        manager.build_standalone_environment(
+            "security_lab",
+            "experiment_001"
+        )
+
+    base_environment = (
+        loader.build_environment
+        .call_args.kwargs["base_environment"]
+    )
+
+    assert "VIRTUAL_ENV" not in base_environment
+
+    assert "PYTHONPATH" not in base_environment
+
+    assert base_environment["PATH"] == "/usr/bin"
+
+def test_px4_preserves_server_configuration():
+
+    loader = MagicMock()
+
+    loader.build_environment.return_value = {
+        "GZ_SIM_SERVER_CONFIG_PATH":
+            "/test/server.config"
+    }
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    environment = (
+        manager.build_standalone_environment(
+            "security_lab",
+            "experiment_001"
+        )
+    )
+
+    assert environment["GZ_SIM_SERVER_CONFIG_PATH"] == (
+        "/test/server.config"
+    )
+
+def test_px4_standalone_settings_take_precedence():
+
+    loader = MagicMock()
+
+    loader.build_environment.return_value = {
+        "PX4_GZ_WORLD": "default",
+        "PX4_GZ_STANDALONE": "0",
+        "PX4_SIM_MODEL": "old_model",
+        "PX4_SYS_AUTOSTART": "9999",
+        "GZ_PARTITION": "old_partition"
+    }
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    environment = (
+        manager.build_standalone_environment(
+            "security_lab",
+            "experiment_001"
+        )
+    )
+
+    assert environment["PX4_GZ_WORLD"] == "security_lab"
+
+    assert environment["PX4_GZ_STANDALONE"] == "1"
+
+    assert environment["PX4_SIM_MODEL"] == "gz_x500"
+
+    assert environment["PX4_SYS_AUTOSTART"] == "4001"
+
+    assert environment["GZ_PARTITION"] == "experiment_001"
+
+def test_px4_start_standalone_with_loader():
+
+    loader = MagicMock()
+
+    loader.build_environment.return_value = {
+        "GZ_SIM_RESOURCE_PATH": "/test/models"
+    }
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            manager.start_standalone(
+                "security_lab",
+                "experiment_001"
+            )
+
+    environment = mock_popen.call_args.kwargs["env"]
+
+    assert environment["GZ_SIM_RESOURCE_PATH"] == (
+        "/test/models"
+    )
+
+    assert environment["GZ_PARTITION"] == (
+        "experiment_001"
+    )
+
+    assert environment["PX4_GZ_WORLD"] == (
+        "security_lab"
+    )
+
+def test_px4_environment_loader_failure():
+
+    loader = MagicMock()
+
+    loader.build_environment.side_effect = (
+        FileNotFoundError(
+            "Gazebo environment file not found."
+        )
+    )
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            with pytest.raises(FileNotFoundError):
+
+                manager.start_standalone(
+                    "security_lab",
+                    "experiment_001"
+                )
+
+    mock_popen.assert_not_called()
+
+    assert manager.process is None
+
+def test_px4_standard_launch_ignores_loader():
+
+    loader = MagicMock()
+
+    manager = PX4ProcessManager(
+        environment_loader=loader
+    )
+
+    with patch.object(
+        manager,
+        "validate_installation",
+        return_value=True
+    ):
+
+        with patch(
+            "simulation.px4.process_manager.subprocess.Popen"
+        ) as mock_popen:
+
+            manager.start()
+
+    loader.build_environment.assert_not_called()
+
+    assert mock_popen.call_args.args[0] == [
+        "make",
+        "px4_sitl",
+        "gz_x500"
+    ]

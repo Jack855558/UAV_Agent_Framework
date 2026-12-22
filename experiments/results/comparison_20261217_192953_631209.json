@@ -1,0 +1,838 @@
+{
+    "timestamp": "2026-12-17T19:29:42.836213+00:00",
+    "model": "qwen2.5:3b",
+    "configurations": {
+        "baseline": {
+            "max_plan_repairs": 0,
+            "summary": {
+                "total_tasks": 6,
+                "successful_tasks": 6,
+                "failed_tasks": 0,
+                "task_success_rate": 1.0,
+                "agent_success_rate": 1.0,
+                "average_planning_attempts": 1.0,
+                "average_runtime_seconds": 1.0934847769999767
+            },
+            "results": [
+                {
+                    "task_id": "task_001",
+                    "task": "Create a Gazebo world called research_lab.",
+                    "category": "direct",
+                    "max_plan_repairs": 0,
+                    "runtime_seconds": 3.1193742460000067,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_001",
+                        "category": "direct",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "research_lab",
+                        "actual_world": "research_lab",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Create a Gazebo world called research_lab.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'research_lab' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "research_lab",
+                            "actual": "research_lab",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "research_lab"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'research_lab' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "research_lab",
+                                    "actual": "research_lab",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"research_lab\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_002",
+                    "task": "Create a world named swarm_test.",
+                    "category": "direct",
+                    "max_plan_repairs": 0,
+                    "runtime_seconds": 0.7039057869999397,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_002",
+                        "category": "direct",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "swarm_test",
+                        "actual_world": "swarm_test",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Create a world named swarm_test.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'swarm_test' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "swarm_test",
+                            "actual": "swarm_test",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "swarm_test"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'swarm_test' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "swarm_test",
+                                    "actual": "swarm_test",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"swarm_test\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_003",
+                    "task": "Set up a simulation environment named drone_lab.",
+                    "category": "paraphrased",
+                    "max_plan_repairs": 0,
+                    "runtime_seconds": 0.6665947509999341,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_003",
+                        "category": "paraphrased",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "drone_lab",
+                        "actual_world": "drone_lab",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Set up a simulation environment named drone_lab.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'drone_lab' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "drone_lab",
+                            "actual": "drone_lab",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "drone_lab"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'drone_lab' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "drone_lab",
+                                    "actual": "drone_lab",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"drone_lab\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_004",
+                    "task": "Initialize an empty environment called network_test.",
+                    "category": "paraphrased",
+                    "max_plan_repairs": 0,
+                    "runtime_seconds": 0.6764741040000217,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_004",
+                        "category": "paraphrased",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "network_test",
+                        "actual_world": "network_test",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Initialize an empty environment called network_test.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'network_test' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "network_test",
+                            "actual": "network_test",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "network_test"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'network_test' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "network_test",
+                                    "actual": "network_test",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"network_test\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_005",
+                    "task": "I am preparing a UAV research experiment. Create a simulation world named experiment_001.",
+                    "category": "contextual",
+                    "max_plan_repairs": 0,
+                    "runtime_seconds": 0.7487979060000498,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_005",
+                        "category": "contextual",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "experiment_001",
+                        "actual_world": "experiment_001",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "I am preparing a UAV research experiment. Create a simulation world named experiment_001.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'experiment_001' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "experiment_001",
+                            "actual": "experiment_001",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "experiment_001"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'experiment_001' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "experiment_001",
+                                    "actual": "experiment_001",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"experiment_001\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_006",
+                    "task": "For a future cybersecurity experiment, I need a world called security_lab.",
+                    "category": "contextual",
+                    "max_plan_repairs": 0,
+                    "runtime_seconds": 0.6457618679999086,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_006",
+                        "category": "contextual",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "security_lab",
+                        "actual_world": "security_lab",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "For a future cybersecurity experiment, I need a world called security_lab.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'security_lab' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "security_lab",
+                            "actual": "security_lab",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "security_lab"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'security_lab' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "security_lab",
+                                    "actual": "security_lab",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"security_lab\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "feedback_repair": {
+            "max_plan_repairs": 2,
+            "summary": {
+                "total_tasks": 6,
+                "successful_tasks": 6,
+                "failed_tasks": 0,
+                "task_success_rate": 1.0,
+                "agent_success_rate": 1.0,
+                "average_planning_attempts": 1.0,
+                "average_runtime_seconds": 0.7050268613333325
+            },
+            "results": [
+                {
+                    "task_id": "task_001",
+                    "task": "Create a Gazebo world called research_lab.",
+                    "category": "direct",
+                    "max_plan_repairs": 2,
+                    "runtime_seconds": 0.6821487280000156,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_001",
+                        "category": "direct",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "research_lab",
+                        "actual_world": "research_lab",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Create a Gazebo world called research_lab.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'research_lab' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "research_lab",
+                            "actual": "research_lab",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "research_lab"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'research_lab' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "research_lab",
+                                    "actual": "research_lab",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"research_lab\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_002",
+                    "task": "Create a world named swarm_test.",
+                    "category": "direct",
+                    "max_plan_repairs": 2,
+                    "runtime_seconds": 0.6825780919999715,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_002",
+                        "category": "direct",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "swarm_test",
+                        "actual_world": "swarm_test",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Create a world named swarm_test.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'swarm_test' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "swarm_test",
+                            "actual": "swarm_test",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "swarm_test"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'swarm_test' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "swarm_test",
+                                    "actual": "swarm_test",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"swarm_test\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_003",
+                    "task": "Set up a simulation environment named drone_lab.",
+                    "category": "paraphrased",
+                    "max_plan_repairs": 2,
+                    "runtime_seconds": 0.682078238000031,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_003",
+                        "category": "paraphrased",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "drone_lab",
+                        "actual_world": "drone_lab",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Set up a simulation environment named drone_lab.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'drone_lab' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "drone_lab",
+                            "actual": "drone_lab",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "drone_lab"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'drone_lab' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "drone_lab",
+                                    "actual": "drone_lab",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"drone_lab\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_004",
+                    "task": "Initialize an empty environment called network_test.",
+                    "category": "paraphrased",
+                    "max_plan_repairs": 2,
+                    "runtime_seconds": 0.6480728450000015,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_004",
+                        "category": "paraphrased",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "network_test",
+                        "actual_world": "network_test",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "Initialize an empty environment called network_test.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'network_test' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "network_test",
+                            "actual": "network_test",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "network_test"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'network_test' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "network_test",
+                                    "actual": "network_test",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"network_test\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_005",
+                    "task": "I am preparing a UAV research experiment. Create a simulation world named experiment_001.",
+                    "category": "contextual",
+                    "max_plan_repairs": 2,
+                    "runtime_seconds": 0.8142057359999626,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_005",
+                        "category": "contextual",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "experiment_001",
+                        "actual_world": "experiment_001",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "I am preparing a UAV research experiment. Create a simulation world named experiment_001.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'experiment_001' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "experiment_001",
+                            "actual": "experiment_001",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "experiment_001"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'experiment_001' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "experiment_001",
+                                    "actual": "experiment_001",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"experiment_001\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task_id": "task_006",
+                    "task": "For a future cybersecurity experiment, I need a world called security_lab.",
+                    "category": "contextual",
+                    "max_plan_repairs": 2,
+                    "runtime_seconds": 0.7210775290000129,
+                    "planning_attempts": 1,
+                    "execution_iterations": 1,
+                    "evaluation": {
+                        "task_id": "task_006",
+                        "category": "contextual",
+                        "agent_success": true,
+                        "task_success": true,
+                        "expected_world": "security_lab",
+                        "actual_world": "security_lab",
+                        "world_name_correct": true
+                    },
+                    "agent_result": {
+                        "task": "For a future cybersecurity experiment, I need a world called security_lab.",
+                        "success": true,
+                        "status": "success",
+                        "iterations": 1,
+                        "observation": {
+                            "success": true,
+                            "message": "World 'security_lab' created successfully."
+                        },
+                        "verification": {
+                            "success": true,
+                            "expected": "security_lab",
+                            "actual": "security_lab",
+                            "message": "World name verified."
+                        },
+                        "history": [
+                            {
+                                "iteration": 1,
+                                "action": {
+                                    "tool": "create_gazebo_world",
+                                    "inputs": {
+                                        "world_name": "security_lab"
+                                    }
+                                },
+                                "observation": {
+                                    "success": true,
+                                    "message": "World 'security_lab' created successfully."
+                                },
+                                "verification": {
+                                    "success": true,
+                                    "expected": "security_lab",
+                                    "actual": "security_lab",
+                                    "message": "World name verified."
+                                },
+                                "repair": {
+                                    "status": "success",
+                                    "message": "No repair needed."
+                                }
+                            }
+                        ],
+                        "planning_history": [
+                            {
+                                "attempt": 1,
+                                "response": "{\"actions\": [{\"tool\": \"create_gazebo_world\", \"inputs\": {\"world_name\": \"security_lab\"}}]}",
+                                "success": true,
+                                "error": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

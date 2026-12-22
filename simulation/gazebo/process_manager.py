@@ -13,7 +13,8 @@ class GazeboProcessManager:
         self,
         partition=None,
         shutdown_timeout=10,
-        kill_timeout=5
+        kill_timeout=5,
+        environment_loader=None
     ):
 
         if shutdown_timeout <= 0:
@@ -39,6 +40,8 @@ class GazeboProcessManager:
         self.shutdown_timeout = shutdown_timeout
 
         self.kill_timeout = kill_timeout
+
+        self.environment_loader = environment_loader
 
 
 
@@ -83,6 +86,21 @@ class GazeboProcessManager:
         }
 
     
+    def build_environment(self):
+
+        if self.environment_loader is not None:
+
+            return self.environment_loader.build_environment(
+                partition=self.partition
+            )
+
+        environment = os.environ.copy()
+
+        environment["GZ_PARTITION"] = self.partition
+
+        return environment
+
+    
     def start(self, world_file, headless=True):
 
         if self.is_running():
@@ -110,9 +128,7 @@ class GazeboProcessManager:
             str(world_file)
         ])
 
-        environment = os.environ.copy()
-
-        environment["GZ_PARTITION"] = self.partition
+        environment = self.build_environment()
 
         self.process = subprocess.Popen(
             command,
