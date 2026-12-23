@@ -1,0 +1,35 @@
+{
+    "experiment": "larger_model_repair",
+    "model": "qwen2.5:7b",
+    "success": false,
+    "results": [
+        {
+            "id": 7,
+            "name": "controlled_planning_failure",
+            "task": "Create a UAV simulation called repair_lab with a graphical interface.",
+            "expected": {
+                "world_name": "repair_lab",
+                "headless": false,
+                "readiness_timeout": 30
+            },
+            "controlled_failure": true,
+            "success": false,
+            "plan": null,
+            "evaluation": null,
+            "error": "404 Client Error: Not Found for url: http://192.168.64.1:11434/api/chat",
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"repair_lab\", \"headless\": \"false\"}}]}",
+                    "success": false,
+                    "error": "Headless must be a boolean. Use the JSON literals true or false without quotation marks. For example, \"headless\": false is valid, but \"headless\": \"false\" is invalid."
+                }
+            ],
+            "planning_attempts": 1,
+            "planning_repairs": 0,
+            "duration_seconds": 0.040989283000271826,
+            "simulation_running": false,
+            "model": "qwen2.5:7b"
+        }
+    ]
+}

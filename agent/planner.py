@@ -1,5 +1,6 @@
 import json
-
+import re
+import math
 
 class PlanParser:
 
@@ -48,5 +49,72 @@ class PlanValidator:
 
                 if not isinstance(world_name, str) or not world_name.strip():
                     raise ValueError("Valid world name is required.")
+                
+            elif tool == "create_uav_simulation":
+
+                self.validate_uav_inputs(inputs)
+
 
         return True
+
+    
+    def validate_uav_inputs(self, inputs):
+
+        allowed_inputs = {
+            "world_name",
+            "headless",
+            "readiness_timeout"
+        }
+
+        if set(inputs) - allowed_inputs:
+
+            raise ValueError(
+                "Unsupported UAV simulation inputs."
+            )
+
+        world_name = inputs.get("world_name")
+
+        if (
+            not isinstance(world_name, str)
+            or not re.fullmatch(
+                r"[A-Za-z0-9_]+",
+                world_name
+            )
+        ):
+
+            raise ValueError(
+                "Invalid simulation world name."
+            )
+
+        headless = inputs.get("headless", True)
+
+        
+        if not isinstance(headless, bool):
+
+            raise ValueError(
+                "Headless must be a boolean. "
+                "Use the JSON literals true or false "
+                "without quotation marks. "
+                'For example, "headless": false is valid, '
+                'but "headless": "false" is invalid.'
+            )
+
+        readiness_timeout = inputs.get(
+            "readiness_timeout",
+            30
+        )
+
+        if (
+            isinstance(readiness_timeout, bool)
+            or not isinstance(
+                readiness_timeout,
+                (int, float)
+            )
+            or not 0 < readiness_timeout <= 120
+            or not math.isfinite(readiness_timeout)
+        ):
+
+            raise ValueError(
+                "Readiness timeout must be positive "
+                "and no greater than 120 seconds."
+            )

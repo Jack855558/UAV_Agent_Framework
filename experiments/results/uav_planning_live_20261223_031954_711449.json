@@ -1,0 +1,405 @@
+{
+    "experiment": "live_uav_planning",
+    "total": 7,
+    "passed": 6,
+    "failed": 1,
+    "success_rate": 0.8571428571428571,
+    "natural_language_total": 6,
+    "natural_language_passed": 6,
+    "natural_language_success_rate": 1.0,
+    "controlled_repair_passed": false,
+    "total_planning_attempts": 9,
+    "total_planning_repairs": 2,
+    "duration_seconds": 7.663606181999967,
+    "success": false,
+    "results": [
+        {
+            "id": 1,
+            "name": "basic_named_simulation",
+            "task": "Create a UAV simulation called research_lab.",
+            "expected": {
+                "world_name": "research_lab",
+                "headless": true,
+                "readiness_timeout": 30
+            },
+            "controlled_failure": false,
+            "success": true,
+            "plan": {
+                "task": "Create a UAV simulation called research_lab.",
+                "status": "pending",
+                "actions": [
+                    {
+                        "tool": "create_uav_simulation",
+                        "inputs": {
+                            "world_name": "research_lab",
+                            "headless": true
+                        }
+                    }
+                ]
+            },
+            "evaluation": {
+                "success": true,
+                "expected": {
+                    "world_name": "research_lab",
+                    "headless": true,
+                    "readiness_timeout": 30
+                },
+                "actual": {
+                    "world_name": "research_lab",
+                    "headless": true,
+                    "readiness_timeout": 30
+                },
+                "checks": {
+                    "tool": true,
+                    "world_name": true,
+                    "headless": true,
+                    "readiness_timeout": true
+                }
+            },
+            "error": null,
+            "repair_correct": true,
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"research_lab\", \"headless\": true}}]}",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "planning_attempts": 1,
+            "planning_repairs": 0,
+            "duration_seconds": 1.1969339479999235,
+            "simulation_running": false
+        },
+        {
+            "id": 2,
+            "name": "graphical_simulation",
+            "task": "Create a UAV simulation called security_lab with a graphical interface.",
+            "expected": {
+                "world_name": "security_lab",
+                "headless": false,
+                "readiness_timeout": 30
+            },
+            "controlled_failure": false,
+            "success": true,
+            "plan": {
+                "task": "Create a UAV simulation called security_lab with a graphical interface.",
+                "status": "pending",
+                "actions": [
+                    {
+                        "tool": "create_uav_simulation",
+                        "inputs": {
+                            "world_name": "security_lab",
+                            "headless": false
+                        }
+                    }
+                ]
+            },
+            "evaluation": {
+                "success": true,
+                "expected": {
+                    "world_name": "security_lab",
+                    "headless": false,
+                    "readiness_timeout": 30
+                },
+                "actual": {
+                    "world_name": "security_lab",
+                    "headless": false,
+                    "readiness_timeout": 30
+                },
+                "checks": {
+                    "tool": true,
+                    "world_name": true,
+                    "headless": true,
+                    "readiness_timeout": true
+                }
+            },
+            "error": null,
+            "repair_correct": true,
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"security_lab\", \"headless\": false}}]}",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "planning_attempts": 1,
+            "planning_repairs": 0,
+            "duration_seconds": 0.7770197659999667,
+            "simulation_running": false
+        },
+        {
+            "id": 3,
+            "name": "headless_simulation",
+            "task": "Create a UAV simulation called swarm_lab without a graphical interface.",
+            "expected": {
+                "world_name": "swarm_lab",
+                "headless": true,
+                "readiness_timeout": 30
+            },
+            "controlled_failure": false,
+            "success": true,
+            "plan": {
+                "task": "Create a UAV simulation called swarm_lab without a graphical interface.",
+                "status": "pending",
+                "actions": [
+                    {
+                        "tool": "create_uav_simulation",
+                        "inputs": {
+                            "world_name": "swarm_lab",
+                            "headless": true
+                        }
+                    }
+                ]
+            },
+            "evaluation": {
+                "success": true,
+                "expected": {
+                    "world_name": "swarm_lab",
+                    "headless": true,
+                    "readiness_timeout": 30
+                },
+                "actual": {
+                    "world_name": "swarm_lab",
+                    "headless": true,
+                    "readiness_timeout": 30
+                },
+                "checks": {
+                    "tool": true,
+                    "world_name": true,
+                    "headless": true,
+                    "readiness_timeout": true
+                }
+            },
+            "error": null,
+            "repair_correct": true,
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"swarm_lab\", \"headless\": true}}]}",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "planning_attempts": 1,
+            "planning_repairs": 0,
+            "duration_seconds": 0.7709611230000064,
+            "simulation_running": false
+        },
+        {
+            "id": 4,
+            "name": "custom_timeout",
+            "task": "Create a UAV simulation called timeout_lab with a readiness timeout of 60 seconds.",
+            "expected": {
+                "world_name": "timeout_lab",
+                "headless": true,
+                "readiness_timeout": 60
+            },
+            "controlled_failure": false,
+            "success": true,
+            "plan": {
+                "task": "Create a UAV simulation called timeout_lab with a readiness timeout of 60 seconds.",
+                "status": "pending",
+                "actions": [
+                    {
+                        "tool": "create_uav_simulation",
+                        "inputs": {
+                            "world_name": "timeout_lab",
+                            "readiness_timeout": 60
+                        }
+                    }
+                ]
+            },
+            "evaluation": {
+                "success": true,
+                "expected": {
+                    "world_name": "timeout_lab",
+                    "headless": true,
+                    "readiness_timeout": 60
+                },
+                "actual": {
+                    "world_name": "timeout_lab",
+                    "headless": true,
+                    "readiness_timeout": 60
+                },
+                "checks": {
+                    "tool": true,
+                    "world_name": true,
+                    "headless": true,
+                    "readiness_timeout": true
+                }
+            },
+            "error": null,
+            "repair_correct": true,
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"timeout_lab\", \"readiness_timeout\": 60}}]}",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "planning_attempts": 1,
+            "planning_repairs": 0,
+            "duration_seconds": 0.8152912519999518,
+            "simulation_running": false
+        },
+        {
+            "id": 5,
+            "name": "paraphrased_request",
+            "task": "Set up an X500 simulation named network_test and make sure I can see the Gazebo window.",
+            "expected": {
+                "world_name": "network_test",
+                "headless": false,
+                "readiness_timeout": 30
+            },
+            "controlled_failure": false,
+            "success": true,
+            "plan": {
+                "task": "Set up an X500 simulation named network_test and make sure I can see the Gazebo window.",
+                "status": "pending",
+                "actions": [
+                    {
+                        "tool": "create_uav_simulation",
+                        "inputs": {
+                            "world_name": "network_test",
+                            "headless": false
+                        }
+                    }
+                ]
+            },
+            "evaluation": {
+                "success": true,
+                "expected": {
+                    "world_name": "network_test",
+                    "headless": false,
+                    "readiness_timeout": 30
+                },
+                "actual": {
+                    "world_name": "network_test",
+                    "headless": false,
+                    "readiness_timeout": 30
+                },
+                "checks": {
+                    "tool": true,
+                    "world_name": true,
+                    "headless": true,
+                    "readiness_timeout": true
+                }
+            },
+            "error": null,
+            "repair_correct": true,
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"network_test\", \"headless\": false}}]}",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "planning_attempts": 1,
+            "planning_repairs": 0,
+            "duration_seconds": 0.7330599709998751,
+            "simulation_running": false
+        },
+        {
+            "id": 6,
+            "name": "combined_requirements",
+            "task": "Prepare experiment_001 with one X500 UAV. Run it without a graphical interface and allow 90 seconds for readiness.",
+            "expected": {
+                "world_name": "experiment_001",
+                "headless": true,
+                "readiness_timeout": 90
+            },
+            "controlled_failure": false,
+            "success": true,
+            "plan": {
+                "task": "Prepare experiment_001 with one X500 UAV. Run it without a graphical interface and allow 90 seconds for readiness.",
+                "status": "pending",
+                "actions": [
+                    {
+                        "tool": "create_uav_simulation",
+                        "inputs": {
+                            "world_name": "experiment_001",
+                            "headless": true,
+                            "readiness_timeout": 90
+                        }
+                    }
+                ]
+            },
+            "evaluation": {
+                "success": true,
+                "expected": {
+                    "world_name": "experiment_001",
+                    "headless": true,
+                    "readiness_timeout": 90
+                },
+                "actual": {
+                    "world_name": "experiment_001",
+                    "headless": true,
+                    "readiness_timeout": 90
+                },
+                "checks": {
+                    "tool": true,
+                    "world_name": true,
+                    "headless": true,
+                    "readiness_timeout": true
+                }
+            },
+            "error": null,
+            "repair_correct": true,
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"experiment_001\", \"headless\": true, \"readiness_timeout\": 90}}]}",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "planning_attempts": 1,
+            "planning_repairs": 0,
+            "duration_seconds": 1.056126746000018,
+            "simulation_running": false
+        },
+        {
+            "id": 7,
+            "name": "controlled_planning_failure",
+            "task": "Create a UAV simulation called repair_lab with a graphical interface.",
+            "expected": {
+                "world_name": "repair_lab",
+                "headless": false,
+                "readiness_timeout": 30
+            },
+            "controlled_failure": true,
+            "success": false,
+            "plan": null,
+            "evaluation": null,
+            "error": "Headless must be a boolean.",
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"repair_lab\", \"headless\": \"false\"}}]}",
+                    "success": false,
+                    "error": "Headless must be a boolean."
+                },
+                {
+                    "attempt": 2,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"repair_lab\", \"headless\": \"false\", \"readiness_timeout\": 30}}]}",
+                    "success": false,
+                    "error": "Headless must be a boolean."
+                },
+                {
+                    "attempt": 3,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"repair_lab\", \"headless\": \"false\", \"readiness_timeout\": 30}}]}",
+                    "success": false,
+                    "error": "Headless must be a boolean."
+                }
+            ],
+            "planning_attempts": 3,
+            "planning_repairs": 2,
+            "duration_seconds": 2.3099658629998885,
+            "simulation_running": false
+        }
+    ]
+}

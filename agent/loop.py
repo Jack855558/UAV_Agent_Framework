@@ -4,6 +4,7 @@ from simulation.state import SimulationState
 from agent.planner import PlanParser, PlanValidator
 from agent.repair import RepairPromptBuilder, ExecutionRepairPromptBuilder
 from simulation.gazebo.world_tool import RealGazeboWorldTool
+from simulation.uav_simulation_tool import UAVSimulationTool
 from copy import deepcopy
 
 
@@ -14,8 +15,8 @@ class AgentLoop:
         max_iterations=5,
         tool_registry=None,
         llm_adapter=None,
-        max_plan_repairs=2, 
-        enable_execution_repair=True, 
+        max_plan_repairs=2,
+        enable_execution_repair=True,
         simulation_mode="mock"
     ):
         self.max_iterations = max_iterations
@@ -42,16 +43,17 @@ class AgentLoop:
         self.plan_parser = PlanParser()
         self.plan_validator = PlanValidator()
 
-        
-        if simulation_mode not in ("mock", "real"):
+        if simulation_mode not in ("mock", "real", "uav"):
 
             raise ValueError(
-                "Simulation mode must be mock or real."
+                "Simulation mode must be 'mock', "
+                "'real', or 'uav'."
             )
 
         self.simulation_mode = simulation_mode
 
         self.real_gazebo_tool = None
+        self.uav_simulation_tool = None
 
         self.tool_registry = (
             tool_registry
@@ -74,12 +76,26 @@ class AgentLoop:
                 self.real_gazebo_tool
             )
 
+        elif self.simulation_mode == "uav":
+
+            if tool_registry is not None:
+
+                raise ValueError(
+                    "Custom tool registries are not yet "
+                    "supported in UAV mode."
+                )
+
+            self.uav_simulation_tool = UAVSimulationTool()
+
+            self.tool_registry.register(
+                self.uav_simulation_tool
+            )
+
         elif tool_registry is None:
 
             self.tool_registry.register(
                 GazeboWorldTool(self.simulation_state)
             )
-
 
     def act(self, action):
 
@@ -90,6 +106,111 @@ class AgentLoop:
 
         return result
 
+
+    def initialize_simulation(self, action, result):
+
+        if self.simulation_mode != "uav":
+
+            return result
+
+        if action["tool"] != "create_uav_simulation":
+
+            return result
+
+        if result.get("success") is not True:
+
+            return result
+
+        initialization = (
+            self.uav_simulation_tool.wait_for_initialization()
+        )
+
+        return {
+            **result,
+            "success": initialization.get("success") is True,
+            "stage": "initialization",
+            "startup": deepcopy(result),
+            "initialization": initialization,
+            "message": initialization["message"]
+        }
+
+    def get_planning_tool_name(self):
+
+        if self.simulation_mode == "uav":
+
+            return "create_uav_simulation"
+
+        return "create_gazebo_world"
+
+    
+    def build_planning_system_prompt(self):
+
+        if self.simulation_mode == "uav":
+
+            return (
+                "You are a UAV simulation planning agent.\n"
+                "Convert the user's request into a structured "
+                "simulation plan.\n"
+                "Return only valid JSON.\n"
+                "Generate exactly one action.\n"
+                "Each action must be a JSON object, not a string.\n"
+                "The only supported tool is "
+                "create_uav_simulation.\n"
+                "Each action must contain a tool field and "
+                "an inputs object.\n"
+                "\n"
+                "The simulation uses Gazebo and PX4 and "
+                "contains exactly one X500 UAV.\n"
+                "\n"
+                "Supported inputs:\n"
+                "- world_name: required string containing "
+                "only letters, numbers and underscores.\n"
+                "- headless: optional boolean, default true.\n"
+                "- readiness_timeout: optional positive number "
+                "no greater than 120, default 30 seconds.\n"
+                "\n"
+                "If the user requests a graphical interface, "
+                "set headless to false.\n"
+                "If the user requests no graphical interface, "
+                "set headless to true.\n"
+                "Do not generate unsupported input fields.\n"
+                "\n"
+                "Example user request:\n"
+                "Create a UAV simulation called example_world "
+                "with a graphical interface.\n"
+                "\n"
+                "Example correct response:\n"
+                '{"actions": [{"tool": "create_uav_simulation", '
+                '"inputs": {"world_name": "example_world", '
+                '"headless": false}}]}\n'
+                "\n"
+                "Use the world name requested by the user, "
+                "not the example world name."
+            )
+
+        return (
+            "You are a UAV simulation planning agent.\n"
+            "Convert the user's request into a structured "
+            "simulation plan.\n"
+            "Return only valid JSON.\n"
+            "Generate exactly one action.\n"
+            "Each action must be a JSON object, not a string.\n"
+            "The only supported tool is create_gazebo_world.\n"
+            "Each action must contain a tool field and an "
+            "inputs object.\n"
+            "The inputs object must contain a world_name string.\n"
+            "\n"
+            "Example user request:\n"
+            "Create a Gazebo world called example_world.\n"
+            "\n"
+            "Example correct response:\n"
+            '{"actions": [{"tool": "create_gazebo_world", '
+            '"inputs": {"world_name": "example_world"}}]}\n'
+            "\n"
+            "Use the world name requested by the user, "
+            "not the example world name."
+        )
+
     def plan(self, task):
 
         if self.llm_adapter is None:
@@ -99,7 +220,7 @@ class AgentLoop:
                 "status": "pending",
                 "actions": [
                     {
-                        "tool": "create_gazebo_world",
+                        "tool": self.get_planning_tool_name(),
                         "inputs": {
                             "world_name": "test_world"
                         }
@@ -110,28 +231,7 @@ class AgentLoop:
         messages = [
             {
                 "role": "system",
-                "content": (
-                    "You are a UAV simulation planning agent.\n"
-                    "Convert the user's request into a structured "
-                    "simulation plan.\n"
-                    "Return only valid JSON.\n"
-                    "Generate exactly one action.\n"
-                    "Each action must be a JSON object, not a string.\n"
-                    "The only supported tool is create_gazebo_world.\n"
-                    "Each action must contain a tool field and an "
-                    "inputs object.\n"
-                    "The inputs object must contain a world_name string.\n"
-                    "\n"
-                    "Example user request:\n"
-                    "Create a Gazebo world called example_world.\n"
-                    "\n"
-                    "Example correct response:\n"
-                    '{"actions": [{"tool": "create_gazebo_world", '
-                    '"inputs": {"world_name": "example_world"}}]}\n'
-                    "\n"
-                    "Use the world name requested by the user, "
-                    "not the example world name."
-                )
+                "content": self.build_planning_system_prompt()
             },
             {
                 "role": "user",
@@ -181,7 +281,8 @@ class AgentLoop:
                 messages = self.repair_prompt_builder.build(
                     task=task,
                     previous_response=response,
-                    error=str(error)
+                    error=str(error),
+                    tool_name=self.get_planning_tool_name()
                 )
 
                 print(
@@ -251,7 +352,8 @@ class AgentLoop:
             previous_action=previous_action,
             observation=self.last_observation,
             verification=self.last_verification,
-            simulation_state=self.simulation_state.get_state()
+            simulation_state=self.simulation_state.get_state(),
+            tool_name=self.get_planning_tool_name()
         )
 
         response = self.llm_adapter.generate(messages)
@@ -263,7 +365,6 @@ class AgentLoop:
         )
 
         return generated_plan["actions"]
-
     
     
     def verify_world(self, expected_name):
@@ -300,16 +401,120 @@ class AgentLoop:
         self.last_verification = result
 
         return result
+    
+    
+    def verify_uav_simulation(self, expected_name):
 
+        if self.simulation_mode != "uav":
+
+            raise ValueError(
+                "UAV verification requires UAV simulation mode."
+            )
+
+        result = self.uav_simulation_tool.verify(
+            expected_world=expected_name
+        )
+
+        try:
+
+            self.synchronize_uav_state(result)
+
+        except ValueError as error:
+
+            result = {
+                **result,
+                "success": False,
+                "failed_checks": [
+                    *result.get("failed_checks", []),
+                    "state_synchronization"
+                ],
+                "message": str(error)
+            }
+
+        self.last_verification = result
+
+        return result
+
+
+    def synchronize_uav_state(self, verification):
+
+        if verification.get("success") is not True:
+
+            self.simulation_state.reset()
+
+            return
+
+        checks = verification.get("checks", {})
+
+        world_check = checks.get("world", {})
+
+        vehicle_check = checks.get("vehicle_count", {})
+
+        world_name = world_check.get("actual")
+
+        vehicles = vehicle_check.get("vehicles")
+
+        actual_count = vehicle_check.get("actual")
+
+        self.simulation_state.reset()
+
+        if (
+            not isinstance(world_name, str)
+            or not world_name.strip()
+        ):
+
+            raise ValueError(
+                "Verified world information is missing."
+            )
+
+        if not isinstance(vehicles, list):
+
+            raise ValueError(
+                "Verified vehicle information is missing."
+            )
+
+        if (
+            type(actual_count) is not int
+            or actual_count != len(vehicles)
+        ):
+
+            raise ValueError(
+                "Verified vehicle count is inconsistent."
+            )
+
+        try:
+
+            self.simulation_state.create_world(
+                world_name
+            )
+
+            self.simulation_state.set_vehicles(
+                vehicles
+            )
+
+            self.simulation_state.mark_running()
+
+        except ValueError:
+
+            self.simulation_state.reset()
+
+            raise
 
     def cleanup_simulation(self):
 
-        if self.real_gazebo_tool is not None:
+        if self.uav_simulation_tool is not None:
+
+            self.uav_simulation_tool.stop()
+
+            self.simulation_state.mark_stopped()
+
+        elif self.real_gazebo_tool is not None:
 
             self.real_gazebo_tool.stop()
 
             self.simulation_state.mark_stopped()
 
+    
     
     def refresh_simulation_status(self):
 
@@ -325,7 +530,13 @@ class AgentLoop:
 
         was_running = self.simulation_state.running
 
-        status = self.real_gazebo_tool.get_status()
+        if self.simulation_mode == "uav":
+
+            status = self.uav_simulation_tool.get_status()
+
+        else:
+
+            status = self.real_gazebo_tool.get_status()
 
         unexpected_termination = (
             was_running
@@ -438,19 +649,23 @@ class AgentLoop:
 
             self.iteration += 1
 
-            print(f"Iteration: {self.iteration}")
-
+            print(f"Iteration: {self.iteration}")      
             
             for action in self.current_plan["actions"]:
 
                 result = self.act(action)
+
+                result = self.initialize_simulation(
+                    action,
+                    result
+                )
 
                 observation = self.observe(result)
 
                 print(f"Observation: {observation}")
 
                 if action["tool"] == "create_gazebo_world":
-
+                    
                     expected_name = action["inputs"]["world_name"]
 
                     if observation.get("success") is True:
@@ -474,6 +689,37 @@ class AgentLoop:
                         self.last_verification = verification
 
                     print(f"Verification: {verification}")
+                
+                elif action["tool"] == "create_uav_simulation":
+
+                    expected_name = action["inputs"]["world_name"]
+
+                    if observation.get("success") is True:
+
+                        verification = self.verify_uav_simulation(
+                            expected_name
+                        )
+
+                    else:
+
+                        verification = {
+                            "success": False,
+                            "stage": "verification",
+                            "expected": expected_name,
+                            "actual": None,
+                            "checks": {},
+                            "failed_checks": [],
+                            "skipped": True,
+                            "message": (
+                                "Verification skipped because "
+                                "startup or initialization failed."
+                            )
+                        }
+
+                        self.last_verification = verification
+
+                    print(f"Verification: {verification}")
+
 
 
             if self.last_verification is None:

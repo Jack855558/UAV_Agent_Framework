@@ -1,0 +1,1196 @@
+{
+    "experiment": "integrated_uav_failure_handling",
+    "requested": 3,
+    "completed": 3,
+    "passed": 3,
+    "failed": 0,
+    "incomplete": 0,
+    "success": true,
+    "duration_seconds": 46.31534867499977,
+    "results": [
+        {
+            "name": "startup_failure",
+            "success": true,
+            "agent_result": {
+                "task": "Create a headless UAV simulation called failure_lab.",
+                "success": false,
+                "status": "failed",
+                "iterations": 1,
+                "observation": {
+                    "success": false,
+                    "stage": "startup",
+                    "world_name": "failure_lab",
+                    "message": "Controlled PX4 startup failure.",
+                    "cleanup_errors": []
+                },
+                "verification": {
+                    "success": false,
+                    "stage": "verification",
+                    "expected": "failure_lab",
+                    "actual": null,
+                    "checks": {},
+                    "failed_checks": [],
+                    "skipped": true,
+                    "message": "Verification skipped because startup or initialization failed."
+                },
+                "history": [
+                    {
+                        "iteration": 1,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "failure_lab",
+                                "headless": true,
+                                "readiness_timeout": 30
+                            }
+                        },
+                        "observation": {
+                            "success": false,
+                            "stage": "startup",
+                            "world_name": "failure_lab",
+                            "message": "Controlled PX4 startup failure.",
+                            "cleanup_errors": []
+                        },
+                        "verification": {
+                            "success": false,
+                            "stage": "verification",
+                            "expected": "failure_lab",
+                            "actual": null,
+                            "checks": {},
+                            "failed_checks": [],
+                            "skipped": true,
+                            "message": "Verification skipped because startup or initialization failed."
+                        },
+                        "repair": {
+                            "status": "failed",
+                            "message": "Maximum iterations reached."
+                        }
+                    }
+                ],
+                "planning_history": [
+                    {
+                        "attempt": 1,
+                        "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"failure_lab\", \"headless\": true, \"readiness_timeout\": 30}}]}",
+                        "success": true,
+                        "error": null
+                    }
+                ]
+            },
+            "simulation_state": {
+                "world_name": null,
+                "vehicles": [],
+                "running": false
+            },
+            "simulation_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_2be4f2ba956d4d269883f5c99066cc1f",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "checks": {
+                "agent_rejected_task": true,
+                "failed_status": true,
+                "single_iteration": true,
+                "correct_observation_stage": true,
+                "verification_failed": true,
+                "verification_skip_correct": true,
+                "execution_history_recorded": true,
+                "repair_budget_enforced": true,
+                "single_llm_call": true,
+                "internal_state_not_running": true,
+                "gazebo_stopped": true,
+                "px4_stopped": true,
+                "startup_failure_detected": true
+            },
+            "error": null,
+            "cleanup_error": null,
+            "final_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_2be4f2ba956d4d269883f5c99066cc1f",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "cleanup_success": true,
+            "duration_seconds": 5.35901567899964,
+            "llm_calls": 1
+        },
+        {
+            "name": "initialization_failure",
+            "success": true,
+            "agent_result": {
+                "task": "Create a headless UAV simulation called failure_lab.",
+                "success": false,
+                "status": "failed",
+                "iterations": 1,
+                "observation": {
+                    "success": false,
+                    "message": "Simulation terminated during initialization.",
+                    "world_name": "failure_lab",
+                    "world_file": "simulation/worlds/failure_lab.sdf",
+                    "partition": "uav_agent_bbc1d31e2fc54580ab6b055019cc6005",
+                    "gazebo_pid": 7882,
+                    "px4_pid": 7920,
+                    "readiness": {
+                        "success": true,
+                        "world_name": "failure_lab",
+                        "required_services": [
+                            "/world/failure_lab/control",
+                            "/world/failure_lab/create",
+                            "/world/failure_lab/scene/info"
+                        ],
+                        "available_services": [
+                            "/gazebo/resource_paths/add",
+                            "/gazebo/resource_paths/get",
+                            "/gazebo/resource_paths/resolve",
+                            "/gazebo/worlds",
+                            "/server_control",
+                            "/world/failure_lab/control",
+                            "/world/failure_lab/control/state",
+                            "/world/failure_lab/create",
+                            "/world/failure_lab/create/blocking",
+                            "/world/failure_lab/create_multiple",
+                            "/world/failure_lab/create_multiple/blocking",
+                            "/world/failure_lab/declare_parameter",
+                            "/world/failure_lab/disable_collision",
+                            "/world/failure_lab/disable_collision/blocking",
+                            "/world/failure_lab/enable_collision",
+                            "/world/failure_lab/enable_collision/blocking",
+                            "/world/failure_lab/entity/system/add",
+                            "/world/failure_lab/generate_world_sdf",
+                            "/world/failure_lab/get_parameter",
+                            "/world/failure_lab/gui/info",
+                            "/world/failure_lab/level/set_performer",
+                            "/world/failure_lab/light_config",
+                            "/world/failure_lab/light_config/blocking",
+                            "/world/failure_lab/list_parameters",
+                            "/world/failure_lab/playback/control",
+                            "/world/failure_lab/remove",
+                            "/world/failure_lab/remove/blocking",
+                            "/world/failure_lab/scene/graph",
+                            "/world/failure_lab/scene/info",
+                            "/world/failure_lab/set_parameter",
+                            "/world/failure_lab/set_physics",
+                            "/world/failure_lab/set_physics/blocking",
+                            "/world/failure_lab/set_pose",
+                            "/world/failure_lab/set_pose/blocking",
+                            "/world/failure_lab/set_pose_vector",
+                            "/world/failure_lab/set_pose_vector/blocking",
+                            "/world/failure_lab/set_spherical_coordinates",
+                            "/world/failure_lab/set_spherical_coordinates/blocking",
+                            "/world/failure_lab/state",
+                            "/world/failure_lab/state_async",
+                            "/world/failure_lab/system/info",
+                            "/world/failure_lab/visual_config",
+                            "/world/failure_lab/visual_config/blocking",
+                            "/world/failure_lab/wheel_slip",
+                            "/world/failure_lab/wheel_slip/blocking",
+                            "/world/failure_lab/wind_info"
+                        ],
+                        "missing_services": [],
+                        "message": "Required PX4 world services verified."
+                    },
+                    "stage": "initialization",
+                    "startup": {
+                        "success": true,
+                        "message": "Simulator processes launched.",
+                        "world_name": "failure_lab",
+                        "world_file": "simulation/worlds/failure_lab.sdf",
+                        "partition": "uav_agent_bbc1d31e2fc54580ab6b055019cc6005",
+                        "gazebo_pid": 7882,
+                        "px4_pid": 7920,
+                        "readiness": {
+                            "success": true,
+                            "world_name": "failure_lab",
+                            "required_services": [
+                                "/world/failure_lab/control",
+                                "/world/failure_lab/create",
+                                "/world/failure_lab/scene/info"
+                            ],
+                            "available_services": [
+                                "/gazebo/resource_paths/add",
+                                "/gazebo/resource_paths/get",
+                                "/gazebo/resource_paths/resolve",
+                                "/gazebo/worlds",
+                                "/server_control",
+                                "/world/failure_lab/control",
+                                "/world/failure_lab/control/state",
+                                "/world/failure_lab/create",
+                                "/world/failure_lab/create/blocking",
+                                "/world/failure_lab/create_multiple",
+                                "/world/failure_lab/create_multiple/blocking",
+                                "/world/failure_lab/declare_parameter",
+                                "/world/failure_lab/disable_collision",
+                                "/world/failure_lab/disable_collision/blocking",
+                                "/world/failure_lab/enable_collision",
+                                "/world/failure_lab/enable_collision/blocking",
+                                "/world/failure_lab/entity/system/add",
+                                "/world/failure_lab/generate_world_sdf",
+                                "/world/failure_lab/get_parameter",
+                                "/world/failure_lab/gui/info",
+                                "/world/failure_lab/level/set_performer",
+                                "/world/failure_lab/light_config",
+                                "/world/failure_lab/light_config/blocking",
+                                "/world/failure_lab/list_parameters",
+                                "/world/failure_lab/playback/control",
+                                "/world/failure_lab/remove",
+                                "/world/failure_lab/remove/blocking",
+                                "/world/failure_lab/scene/graph",
+                                "/world/failure_lab/scene/info",
+                                "/world/failure_lab/set_parameter",
+                                "/world/failure_lab/set_physics",
+                                "/world/failure_lab/set_physics/blocking",
+                                "/world/failure_lab/set_pose",
+                                "/world/failure_lab/set_pose/blocking",
+                                "/world/failure_lab/set_pose_vector",
+                                "/world/failure_lab/set_pose_vector/blocking",
+                                "/world/failure_lab/set_spherical_coordinates",
+                                "/world/failure_lab/set_spherical_coordinates/blocking",
+                                "/world/failure_lab/state",
+                                "/world/failure_lab/state_async",
+                                "/world/failure_lab/system/info",
+                                "/world/failure_lab/visual_config",
+                                "/world/failure_lab/visual_config/blocking",
+                                "/world/failure_lab/wheel_slip",
+                                "/world/failure_lab/wheel_slip/blocking",
+                                "/world/failure_lab/wind_info"
+                            ],
+                            "missing_services": [],
+                            "message": "Required PX4 world services verified."
+                        },
+                        "stage": "startup"
+                    },
+                    "initialization": {
+                        "success": false,
+                        "stage": "initialization",
+                        "elapsed_seconds": 5.008462600999337,
+                        "message": "Simulation terminated during initialization."
+                    }
+                },
+                "verification": {
+                    "success": false,
+                    "stage": "verification",
+                    "expected": "failure_lab",
+                    "actual": null,
+                    "checks": {},
+                    "failed_checks": [],
+                    "skipped": true,
+                    "message": "Verification skipped because startup or initialization failed."
+                },
+                "history": [
+                    {
+                        "iteration": 1,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "failure_lab",
+                                "headless": true,
+                                "readiness_timeout": 30
+                            }
+                        },
+                        "observation": {
+                            "success": false,
+                            "message": "Simulation terminated during initialization.",
+                            "world_name": "failure_lab",
+                            "world_file": "simulation/worlds/failure_lab.sdf",
+                            "partition": "uav_agent_bbc1d31e2fc54580ab6b055019cc6005",
+                            "gazebo_pid": 7882,
+                            "px4_pid": 7920,
+                            "readiness": {
+                                "success": true,
+                                "world_name": "failure_lab",
+                                "required_services": [
+                                    "/world/failure_lab/control",
+                                    "/world/failure_lab/create",
+                                    "/world/failure_lab/scene/info"
+                                ],
+                                "available_services": [
+                                    "/gazebo/resource_paths/add",
+                                    "/gazebo/resource_paths/get",
+                                    "/gazebo/resource_paths/resolve",
+                                    "/gazebo/worlds",
+                                    "/server_control",
+                                    "/world/failure_lab/control",
+                                    "/world/failure_lab/control/state",
+                                    "/world/failure_lab/create",
+                                    "/world/failure_lab/create/blocking",
+                                    "/world/failure_lab/create_multiple",
+                                    "/world/failure_lab/create_multiple/blocking",
+                                    "/world/failure_lab/declare_parameter",
+                                    "/world/failure_lab/disable_collision",
+                                    "/world/failure_lab/disable_collision/blocking",
+                                    "/world/failure_lab/enable_collision",
+                                    "/world/failure_lab/enable_collision/blocking",
+                                    "/world/failure_lab/entity/system/add",
+                                    "/world/failure_lab/generate_world_sdf",
+                                    "/world/failure_lab/get_parameter",
+                                    "/world/failure_lab/gui/info",
+                                    "/world/failure_lab/level/set_performer",
+                                    "/world/failure_lab/light_config",
+                                    "/world/failure_lab/light_config/blocking",
+                                    "/world/failure_lab/list_parameters",
+                                    "/world/failure_lab/playback/control",
+                                    "/world/failure_lab/remove",
+                                    "/world/failure_lab/remove/blocking",
+                                    "/world/failure_lab/scene/graph",
+                                    "/world/failure_lab/scene/info",
+                                    "/world/failure_lab/set_parameter",
+                                    "/world/failure_lab/set_physics",
+                                    "/world/failure_lab/set_physics/blocking",
+                                    "/world/failure_lab/set_pose",
+                                    "/world/failure_lab/set_pose/blocking",
+                                    "/world/failure_lab/set_pose_vector",
+                                    "/world/failure_lab/set_pose_vector/blocking",
+                                    "/world/failure_lab/set_spherical_coordinates",
+                                    "/world/failure_lab/set_spherical_coordinates/blocking",
+                                    "/world/failure_lab/state",
+                                    "/world/failure_lab/state_async",
+                                    "/world/failure_lab/system/info",
+                                    "/world/failure_lab/visual_config",
+                                    "/world/failure_lab/visual_config/blocking",
+                                    "/world/failure_lab/wheel_slip",
+                                    "/world/failure_lab/wheel_slip/blocking",
+                                    "/world/failure_lab/wind_info"
+                                ],
+                                "missing_services": [],
+                                "message": "Required PX4 world services verified."
+                            },
+                            "stage": "initialization",
+                            "startup": {
+                                "success": true,
+                                "message": "Simulator processes launched.",
+                                "world_name": "failure_lab",
+                                "world_file": "simulation/worlds/failure_lab.sdf",
+                                "partition": "uav_agent_bbc1d31e2fc54580ab6b055019cc6005",
+                                "gazebo_pid": 7882,
+                                "px4_pid": 7920,
+                                "readiness": {
+                                    "success": true,
+                                    "world_name": "failure_lab",
+                                    "required_services": [
+                                        "/world/failure_lab/control",
+                                        "/world/failure_lab/create",
+                                        "/world/failure_lab/scene/info"
+                                    ],
+                                    "available_services": [
+                                        "/gazebo/resource_paths/add",
+                                        "/gazebo/resource_paths/get",
+                                        "/gazebo/resource_paths/resolve",
+                                        "/gazebo/worlds",
+                                        "/server_control",
+                                        "/world/failure_lab/control",
+                                        "/world/failure_lab/control/state",
+                                        "/world/failure_lab/create",
+                                        "/world/failure_lab/create/blocking",
+                                        "/world/failure_lab/create_multiple",
+                                        "/world/failure_lab/create_multiple/blocking",
+                                        "/world/failure_lab/declare_parameter",
+                                        "/world/failure_lab/disable_collision",
+                                        "/world/failure_lab/disable_collision/blocking",
+                                        "/world/failure_lab/enable_collision",
+                                        "/world/failure_lab/enable_collision/blocking",
+                                        "/world/failure_lab/entity/system/add",
+                                        "/world/failure_lab/generate_world_sdf",
+                                        "/world/failure_lab/get_parameter",
+                                        "/world/failure_lab/gui/info",
+                                        "/world/failure_lab/level/set_performer",
+                                        "/world/failure_lab/light_config",
+                                        "/world/failure_lab/light_config/blocking",
+                                        "/world/failure_lab/list_parameters",
+                                        "/world/failure_lab/playback/control",
+                                        "/world/failure_lab/remove",
+                                        "/world/failure_lab/remove/blocking",
+                                        "/world/failure_lab/scene/graph",
+                                        "/world/failure_lab/scene/info",
+                                        "/world/failure_lab/set_parameter",
+                                        "/world/failure_lab/set_physics",
+                                        "/world/failure_lab/set_physics/blocking",
+                                        "/world/failure_lab/set_pose",
+                                        "/world/failure_lab/set_pose/blocking",
+                                        "/world/failure_lab/set_pose_vector",
+                                        "/world/failure_lab/set_pose_vector/blocking",
+                                        "/world/failure_lab/set_spherical_coordinates",
+                                        "/world/failure_lab/set_spherical_coordinates/blocking",
+                                        "/world/failure_lab/state",
+                                        "/world/failure_lab/state_async",
+                                        "/world/failure_lab/system/info",
+                                        "/world/failure_lab/visual_config",
+                                        "/world/failure_lab/visual_config/blocking",
+                                        "/world/failure_lab/wheel_slip",
+                                        "/world/failure_lab/wheel_slip/blocking",
+                                        "/world/failure_lab/wind_info"
+                                    ],
+                                    "missing_services": [],
+                                    "message": "Required PX4 world services verified."
+                                },
+                                "stage": "startup"
+                            },
+                            "initialization": {
+                                "success": false,
+                                "stage": "initialization",
+                                "elapsed_seconds": 5.008462600999337,
+                                "message": "Simulation terminated during initialization."
+                            }
+                        },
+                        "verification": {
+                            "success": false,
+                            "stage": "verification",
+                            "expected": "failure_lab",
+                            "actual": null,
+                            "checks": {},
+                            "failed_checks": [],
+                            "skipped": true,
+                            "message": "Verification skipped because startup or initialization failed."
+                        },
+                        "repair": {
+                            "status": "failed",
+                            "message": "Maximum iterations reached."
+                        }
+                    }
+                ],
+                "planning_history": [
+                    {
+                        "attempt": 1,
+                        "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"failure_lab\", \"headless\": true, \"readiness_timeout\": 30}}]}",
+                        "success": true,
+                        "error": null
+                    }
+                ]
+            },
+            "simulation_state": {
+                "world_name": null,
+                "vehicles": [],
+                "running": false
+            },
+            "simulation_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_bbc1d31e2fc54580ab6b055019cc6005",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "checks": {
+                "agent_rejected_task": true,
+                "failed_status": true,
+                "single_iteration": true,
+                "correct_observation_stage": true,
+                "verification_failed": true,
+                "verification_skip_correct": true,
+                "execution_history_recorded": true,
+                "repair_budget_enforced": true,
+                "single_llm_call": true,
+                "internal_state_not_running": true,
+                "gazebo_stopped": true,
+                "px4_stopped": true,
+                "startup_success_preserved": true,
+                "initialization_failure_detected": true
+            },
+            "error": null,
+            "cleanup_error": null,
+            "final_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_bbc1d31e2fc54580ab6b055019cc6005",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "cleanup_success": true,
+            "duration_seconds": 10.49562809500003,
+            "llm_calls": 1
+        },
+        {
+            "name": "verification_failure",
+            "success": true,
+            "agent_result": {
+                "task": "Create a headless UAV simulation called failure_lab.",
+                "success": false,
+                "status": "failed",
+                "iterations": 1,
+                "observation": {
+                    "success": true,
+                    "message": "Initialization waiting period completed.",
+                    "world_name": "failure_lab",
+                    "world_file": "simulation/worlds/failure_lab.sdf",
+                    "partition": "uav_agent_ec5106240e8840e29a1f2a0a7f0c27b5",
+                    "gazebo_pid": 8157,
+                    "px4_pid": 8193,
+                    "readiness": {
+                        "success": true,
+                        "world_name": "failure_lab",
+                        "required_services": [
+                            "/world/failure_lab/control",
+                            "/world/failure_lab/create",
+                            "/world/failure_lab/scene/info"
+                        ],
+                        "available_services": [
+                            "/gazebo/resource_paths/add",
+                            "/gazebo/resource_paths/get",
+                            "/gazebo/resource_paths/resolve",
+                            "/gazebo/worlds",
+                            "/server_control",
+                            "/world/failure_lab/control",
+                            "/world/failure_lab/control/state",
+                            "/world/failure_lab/create",
+                            "/world/failure_lab/create/blocking",
+                            "/world/failure_lab/create_multiple",
+                            "/world/failure_lab/create_multiple/blocking",
+                            "/world/failure_lab/declare_parameter",
+                            "/world/failure_lab/disable_collision",
+                            "/world/failure_lab/disable_collision/blocking",
+                            "/world/failure_lab/enable_collision",
+                            "/world/failure_lab/enable_collision/blocking",
+                            "/world/failure_lab/entity/system/add",
+                            "/world/failure_lab/generate_world_sdf",
+                            "/world/failure_lab/get_parameter",
+                            "/world/failure_lab/gui/info",
+                            "/world/failure_lab/level/set_performer",
+                            "/world/failure_lab/light_config",
+                            "/world/failure_lab/light_config/blocking",
+                            "/world/failure_lab/list_parameters",
+                            "/world/failure_lab/playback/control",
+                            "/world/failure_lab/remove",
+                            "/world/failure_lab/remove/blocking",
+                            "/world/failure_lab/scene/graph",
+                            "/world/failure_lab/scene/info",
+                            "/world/failure_lab/set_parameter",
+                            "/world/failure_lab/set_physics",
+                            "/world/failure_lab/set_physics/blocking",
+                            "/world/failure_lab/set_pose",
+                            "/world/failure_lab/set_pose/blocking",
+                            "/world/failure_lab/set_pose_vector",
+                            "/world/failure_lab/set_pose_vector/blocking",
+                            "/world/failure_lab/set_spherical_coordinates",
+                            "/world/failure_lab/set_spherical_coordinates/blocking",
+                            "/world/failure_lab/state",
+                            "/world/failure_lab/state_async",
+                            "/world/failure_lab/system/info",
+                            "/world/failure_lab/visual_config",
+                            "/world/failure_lab/visual_config/blocking",
+                            "/world/failure_lab/wheel_slip",
+                            "/world/failure_lab/wheel_slip/blocking",
+                            "/world/failure_lab/wind_info"
+                        ],
+                        "missing_services": [],
+                        "message": "Required PX4 world services verified."
+                    },
+                    "stage": "initialization",
+                    "startup": {
+                        "success": true,
+                        "message": "Simulator processes launched.",
+                        "world_name": "failure_lab",
+                        "world_file": "simulation/worlds/failure_lab.sdf",
+                        "partition": "uav_agent_ec5106240e8840e29a1f2a0a7f0c27b5",
+                        "gazebo_pid": 8157,
+                        "px4_pid": 8193,
+                        "readiness": {
+                            "success": true,
+                            "world_name": "failure_lab",
+                            "required_services": [
+                                "/world/failure_lab/control",
+                                "/world/failure_lab/create",
+                                "/world/failure_lab/scene/info"
+                            ],
+                            "available_services": [
+                                "/gazebo/resource_paths/add",
+                                "/gazebo/resource_paths/get",
+                                "/gazebo/resource_paths/resolve",
+                                "/gazebo/worlds",
+                                "/server_control",
+                                "/world/failure_lab/control",
+                                "/world/failure_lab/control/state",
+                                "/world/failure_lab/create",
+                                "/world/failure_lab/create/blocking",
+                                "/world/failure_lab/create_multiple",
+                                "/world/failure_lab/create_multiple/blocking",
+                                "/world/failure_lab/declare_parameter",
+                                "/world/failure_lab/disable_collision",
+                                "/world/failure_lab/disable_collision/blocking",
+                                "/world/failure_lab/enable_collision",
+                                "/world/failure_lab/enable_collision/blocking",
+                                "/world/failure_lab/entity/system/add",
+                                "/world/failure_lab/generate_world_sdf",
+                                "/world/failure_lab/get_parameter",
+                                "/world/failure_lab/gui/info",
+                                "/world/failure_lab/level/set_performer",
+                                "/world/failure_lab/light_config",
+                                "/world/failure_lab/light_config/blocking",
+                                "/world/failure_lab/list_parameters",
+                                "/world/failure_lab/playback/control",
+                                "/world/failure_lab/remove",
+                                "/world/failure_lab/remove/blocking",
+                                "/world/failure_lab/scene/graph",
+                                "/world/failure_lab/scene/info",
+                                "/world/failure_lab/set_parameter",
+                                "/world/failure_lab/set_physics",
+                                "/world/failure_lab/set_physics/blocking",
+                                "/world/failure_lab/set_pose",
+                                "/world/failure_lab/set_pose/blocking",
+                                "/world/failure_lab/set_pose_vector",
+                                "/world/failure_lab/set_pose_vector/blocking",
+                                "/world/failure_lab/set_spherical_coordinates",
+                                "/world/failure_lab/set_spherical_coordinates/blocking",
+                                "/world/failure_lab/state",
+                                "/world/failure_lab/state_async",
+                                "/world/failure_lab/system/info",
+                                "/world/failure_lab/visual_config",
+                                "/world/failure_lab/visual_config/blocking",
+                                "/world/failure_lab/wheel_slip",
+                                "/world/failure_lab/wheel_slip/blocking",
+                                "/world/failure_lab/wind_info"
+                            ],
+                            "missing_services": [],
+                            "message": "Required PX4 world services verified."
+                        },
+                        "stage": "startup"
+                    },
+                    "initialization": {
+                        "success": true,
+                        "stage": "initialization",
+                        "elapsed_seconds": 20.00023165499988,
+                        "message": "Initialization waiting period completed."
+                    }
+                },
+                "verification": {
+                    "success": false,
+                    "checks": {
+                        "initial_processes": {
+                            "success": true
+                        },
+                        "world": {
+                            "success": true,
+                            "expected": "failure_lab",
+                            "actual": "failure_lab",
+                            "message": "Gazebo world control service verified."
+                        },
+                        "vehicle_identity": {
+                            "success": true,
+                            "expected": "x500_0",
+                            "actual": "x500_0",
+                            "available_models": [
+                                "ground_plane",
+                                "x500_0"
+                            ],
+                            "message": "Vehicle identity verified."
+                        },
+                        "vehicle_count": {
+                            "success": true,
+                            "expected": 1,
+                            "actual": 1,
+                            "model_type": "x500",
+                            "vehicles": [
+                                "x500_0"
+                            ],
+                            "message": "Vehicle count verified."
+                        },
+                        "px4_sensors": {
+                            "success": false,
+                            "required_sensors": [
+                                "sensor_accel",
+                                "sensor_gyro",
+                                "nonexistent_test_sensor"
+                            ],
+                            "successful_count": 2,
+                            "failed_count": 1,
+                            "failed_sensors": [
+                                "nonexistent_test_sensor"
+                            ],
+                            "results": {
+                                "sensor_accel": {
+                                    "success": true,
+                                    "sensor": "sensor_accel",
+                                    "first_timestamp": 25452000,
+                                    "second_timestamp": 26468000,
+                                    "timestamp_delta": 1016000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 25452000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 25452000 (0.000000 seconds ago)\n    timestamp_sample: 25452000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00322\n    y: -0.00035\n    z: -9.79842\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 26468000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26468000 (0.000000 seconds ago)\n    timestamp_sample: 26468000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00309\n    y: 0.00072\n    z: -9.80318\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_gyro": {
+                                    "success": true,
+                                    "sensor": "sensor_gyro",
+                                    "first_timestamp": 26480000,
+                                    "second_timestamp": 27500000,
+                                    "timestamp_delta": 1020000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 26480000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 26480000 (0.004000 seconds ago)\n    timestamp_sample: 26480000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00041\n    y: -0.00066\n    z: 0.00048\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 27500000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27500000 (0.000000 seconds ago)\n    timestamp_sample: 27500000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00032\n    y: -0.00054\n    z: 0.00110\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "nonexistent_test_sensor": {
+                                    "success": false,
+                                    "sensor": "nonexistent_test_sensor",
+                                    "first_timestamp": null,
+                                    "second_timestamp": null,
+                                    "timestamp_delta": null,
+                                    "timestamp_increasing": null,
+                                    "first_sample": {
+                                        "success": false,
+                                        "sensor": "nonexistent_test_sensor",
+                                        "data_available": null,
+                                        "timestamp": null,
+                                        "output": "Topic nonexistent_test_sensor did not match any known topics\n",
+                                        "stderr": "",
+                                        "return_code": 255,
+                                        "message": "PX4 sensor query failed: Command '['/home/jack/PX4-Autopilot/build/px4_sitl_default/bin/px4-listener', 'nonexistent_test_sensor', '1']' returned non-zero exit status 255."
+                                    },
+                                    "second_sample": null,
+                                    "message": "First sensor sample unavailable."
+                                }
+                            },
+                            "message": "Required sensor verification failed."
+                        },
+                        "final_processes": {
+                            "success": true
+                        }
+                    },
+                    "failed_checks": [
+                        "px4_sensors"
+                    ],
+                    "message": "Simulation verification failed.",
+                    "stage": "verification"
+                },
+                "history": [
+                    {
+                        "iteration": 1,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "failure_lab",
+                                "headless": true,
+                                "readiness_timeout": 30
+                            }
+                        },
+                        "observation": {
+                            "success": true,
+                            "message": "Initialization waiting period completed.",
+                            "world_name": "failure_lab",
+                            "world_file": "simulation/worlds/failure_lab.sdf",
+                            "partition": "uav_agent_ec5106240e8840e29a1f2a0a7f0c27b5",
+                            "gazebo_pid": 8157,
+                            "px4_pid": 8193,
+                            "readiness": {
+                                "success": true,
+                                "world_name": "failure_lab",
+                                "required_services": [
+                                    "/world/failure_lab/control",
+                                    "/world/failure_lab/create",
+                                    "/world/failure_lab/scene/info"
+                                ],
+                                "available_services": [
+                                    "/gazebo/resource_paths/add",
+                                    "/gazebo/resource_paths/get",
+                                    "/gazebo/resource_paths/resolve",
+                                    "/gazebo/worlds",
+                                    "/server_control",
+                                    "/world/failure_lab/control",
+                                    "/world/failure_lab/control/state",
+                                    "/world/failure_lab/create",
+                                    "/world/failure_lab/create/blocking",
+                                    "/world/failure_lab/create_multiple",
+                                    "/world/failure_lab/create_multiple/blocking",
+                                    "/world/failure_lab/declare_parameter",
+                                    "/world/failure_lab/disable_collision",
+                                    "/world/failure_lab/disable_collision/blocking",
+                                    "/world/failure_lab/enable_collision",
+                                    "/world/failure_lab/enable_collision/blocking",
+                                    "/world/failure_lab/entity/system/add",
+                                    "/world/failure_lab/generate_world_sdf",
+                                    "/world/failure_lab/get_parameter",
+                                    "/world/failure_lab/gui/info",
+                                    "/world/failure_lab/level/set_performer",
+                                    "/world/failure_lab/light_config",
+                                    "/world/failure_lab/light_config/blocking",
+                                    "/world/failure_lab/list_parameters",
+                                    "/world/failure_lab/playback/control",
+                                    "/world/failure_lab/remove",
+                                    "/world/failure_lab/remove/blocking",
+                                    "/world/failure_lab/scene/graph",
+                                    "/world/failure_lab/scene/info",
+                                    "/world/failure_lab/set_parameter",
+                                    "/world/failure_lab/set_physics",
+                                    "/world/failure_lab/set_physics/blocking",
+                                    "/world/failure_lab/set_pose",
+                                    "/world/failure_lab/set_pose/blocking",
+                                    "/world/failure_lab/set_pose_vector",
+                                    "/world/failure_lab/set_pose_vector/blocking",
+                                    "/world/failure_lab/set_spherical_coordinates",
+                                    "/world/failure_lab/set_spherical_coordinates/blocking",
+                                    "/world/failure_lab/state",
+                                    "/world/failure_lab/state_async",
+                                    "/world/failure_lab/system/info",
+                                    "/world/failure_lab/visual_config",
+                                    "/world/failure_lab/visual_config/blocking",
+                                    "/world/failure_lab/wheel_slip",
+                                    "/world/failure_lab/wheel_slip/blocking",
+                                    "/world/failure_lab/wind_info"
+                                ],
+                                "missing_services": [],
+                                "message": "Required PX4 world services verified."
+                            },
+                            "stage": "initialization",
+                            "startup": {
+                                "success": true,
+                                "message": "Simulator processes launched.",
+                                "world_name": "failure_lab",
+                                "world_file": "simulation/worlds/failure_lab.sdf",
+                                "partition": "uav_agent_ec5106240e8840e29a1f2a0a7f0c27b5",
+                                "gazebo_pid": 8157,
+                                "px4_pid": 8193,
+                                "readiness": {
+                                    "success": true,
+                                    "world_name": "failure_lab",
+                                    "required_services": [
+                                        "/world/failure_lab/control",
+                                        "/world/failure_lab/create",
+                                        "/world/failure_lab/scene/info"
+                                    ],
+                                    "available_services": [
+                                        "/gazebo/resource_paths/add",
+                                        "/gazebo/resource_paths/get",
+                                        "/gazebo/resource_paths/resolve",
+                                        "/gazebo/worlds",
+                                        "/server_control",
+                                        "/world/failure_lab/control",
+                                        "/world/failure_lab/control/state",
+                                        "/world/failure_lab/create",
+                                        "/world/failure_lab/create/blocking",
+                                        "/world/failure_lab/create_multiple",
+                                        "/world/failure_lab/create_multiple/blocking",
+                                        "/world/failure_lab/declare_parameter",
+                                        "/world/failure_lab/disable_collision",
+                                        "/world/failure_lab/disable_collision/blocking",
+                                        "/world/failure_lab/enable_collision",
+                                        "/world/failure_lab/enable_collision/blocking",
+                                        "/world/failure_lab/entity/system/add",
+                                        "/world/failure_lab/generate_world_sdf",
+                                        "/world/failure_lab/get_parameter",
+                                        "/world/failure_lab/gui/info",
+                                        "/world/failure_lab/level/set_performer",
+                                        "/world/failure_lab/light_config",
+                                        "/world/failure_lab/light_config/blocking",
+                                        "/world/failure_lab/list_parameters",
+                                        "/world/failure_lab/playback/control",
+                                        "/world/failure_lab/remove",
+                                        "/world/failure_lab/remove/blocking",
+                                        "/world/failure_lab/scene/graph",
+                                        "/world/failure_lab/scene/info",
+                                        "/world/failure_lab/set_parameter",
+                                        "/world/failure_lab/set_physics",
+                                        "/world/failure_lab/set_physics/blocking",
+                                        "/world/failure_lab/set_pose",
+                                        "/world/failure_lab/set_pose/blocking",
+                                        "/world/failure_lab/set_pose_vector",
+                                        "/world/failure_lab/set_pose_vector/blocking",
+                                        "/world/failure_lab/set_spherical_coordinates",
+                                        "/world/failure_lab/set_spherical_coordinates/blocking",
+                                        "/world/failure_lab/state",
+                                        "/world/failure_lab/state_async",
+                                        "/world/failure_lab/system/info",
+                                        "/world/failure_lab/visual_config",
+                                        "/world/failure_lab/visual_config/blocking",
+                                        "/world/failure_lab/wheel_slip",
+                                        "/world/failure_lab/wheel_slip/blocking",
+                                        "/world/failure_lab/wind_info"
+                                    ],
+                                    "missing_services": [],
+                                    "message": "Required PX4 world services verified."
+                                },
+                                "stage": "startup"
+                            },
+                            "initialization": {
+                                "success": true,
+                                "stage": "initialization",
+                                "elapsed_seconds": 20.00023165499988,
+                                "message": "Initialization waiting period completed."
+                            }
+                        },
+                        "verification": {
+                            "success": false,
+                            "checks": {
+                                "initial_processes": {
+                                    "success": true
+                                },
+                                "world": {
+                                    "success": true,
+                                    "expected": "failure_lab",
+                                    "actual": "failure_lab",
+                                    "message": "Gazebo world control service verified."
+                                },
+                                "vehicle_identity": {
+                                    "success": true,
+                                    "expected": "x500_0",
+                                    "actual": "x500_0",
+                                    "available_models": [
+                                        "ground_plane",
+                                        "x500_0"
+                                    ],
+                                    "message": "Vehicle identity verified."
+                                },
+                                "vehicle_count": {
+                                    "success": true,
+                                    "expected": 1,
+                                    "actual": 1,
+                                    "model_type": "x500",
+                                    "vehicles": [
+                                        "x500_0"
+                                    ],
+                                    "message": "Vehicle count verified."
+                                },
+                                "px4_sensors": {
+                                    "success": false,
+                                    "required_sensors": [
+                                        "sensor_accel",
+                                        "sensor_gyro",
+                                        "nonexistent_test_sensor"
+                                    ],
+                                    "successful_count": 2,
+                                    "failed_count": 1,
+                                    "failed_sensors": [
+                                        "nonexistent_test_sensor"
+                                    ],
+                                    "results": {
+                                        "sensor_accel": {
+                                            "success": true,
+                                            "sensor": "sensor_accel",
+                                            "first_timestamp": 25452000,
+                                            "second_timestamp": 26468000,
+                                            "timestamp_delta": 1016000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_accel",
+                                                "data_available": true,
+                                                "timestamp": 25452000,
+                                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 25452000 (0.000000 seconds ago)\n    timestamp_sample: 25452000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00322\n    y: -0.00035\n    z: -9.79842\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_accel",
+                                                "data_available": true,
+                                                "timestamp": 26468000,
+                                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26468000 (0.000000 seconds ago)\n    timestamp_sample: 26468000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00309\n    y: 0.00072\n    z: -9.80318\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_gyro": {
+                                            "success": true,
+                                            "sensor": "sensor_gyro",
+                                            "first_timestamp": 26480000,
+                                            "second_timestamp": 27500000,
+                                            "timestamp_delta": 1020000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gyro",
+                                                "data_available": true,
+                                                "timestamp": 26480000,
+                                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 26480000 (0.004000 seconds ago)\n    timestamp_sample: 26480000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00041\n    y: -0.00066\n    z: 0.00048\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gyro",
+                                                "data_available": true,
+                                                "timestamp": 27500000,
+                                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27500000 (0.000000 seconds ago)\n    timestamp_sample: 27500000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00032\n    y: -0.00054\n    z: 0.00110\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "nonexistent_test_sensor": {
+                                            "success": false,
+                                            "sensor": "nonexistent_test_sensor",
+                                            "first_timestamp": null,
+                                            "second_timestamp": null,
+                                            "timestamp_delta": null,
+                                            "timestamp_increasing": null,
+                                            "first_sample": {
+                                                "success": false,
+                                                "sensor": "nonexistent_test_sensor",
+                                                "data_available": null,
+                                                "timestamp": null,
+                                                "output": "Topic nonexistent_test_sensor did not match any known topics\n",
+                                                "stderr": "",
+                                                "return_code": 255,
+                                                "message": "PX4 sensor query failed: Command '['/home/jack/PX4-Autopilot/build/px4_sitl_default/bin/px4-listener', 'nonexistent_test_sensor', '1']' returned non-zero exit status 255."
+                                            },
+                                            "second_sample": null,
+                                            "message": "First sensor sample unavailable."
+                                        }
+                                    },
+                                    "message": "Required sensor verification failed."
+                                },
+                                "final_processes": {
+                                    "success": true
+                                }
+                            },
+                            "failed_checks": [
+                                "px4_sensors"
+                            ],
+                            "message": "Simulation verification failed.",
+                            "stage": "verification"
+                        },
+                        "repair": {
+                            "status": "failed",
+                            "message": "Maximum iterations reached."
+                        }
+                    }
+                ],
+                "planning_history": [
+                    {
+                        "attempt": 1,
+                        "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"failure_lab\", \"headless\": true, \"readiness_timeout\": 30}}]}",
+                        "success": true,
+                        "error": null
+                    }
+                ]
+            },
+            "simulation_state": {
+                "world_name": null,
+                "vehicles": [],
+                "running": false
+            },
+            "simulation_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_ec5106240e8840e29a1f2a0a7f0c27b5",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "checks": {
+                "agent_rejected_task": true,
+                "failed_status": true,
+                "single_iteration": true,
+                "correct_observation_stage": true,
+                "verification_failed": true,
+                "verification_skip_correct": true,
+                "execution_history_recorded": true,
+                "repair_budget_enforced": true,
+                "single_llm_call": true,
+                "internal_state_not_running": true,
+                "gazebo_stopped": true,
+                "px4_stopped": true,
+                "startup_success_preserved": true,
+                "initialization_success_preserved": true,
+                "sensor_failure_detected": true,
+                "missing_sensor_identified": true
+            },
+            "error": null,
+            "cleanup_error": null,
+            "final_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_ec5106240e8840e29a1f2a0a7f0c27b5",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "cleanup_success": true,
+            "duration_seconds": 30.457008217999828,
+            "llm_calls": 1
+        }
+    ]
+}

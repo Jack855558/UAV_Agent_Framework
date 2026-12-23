@@ -1,8 +1,54 @@
+
 import json
+
+
+def build_tool_instructions(
+    tool_name="create_gazebo_world"
+):
+
+    if tool_name == "create_uav_simulation":
+
+        return (
+            "The supported tool is create_uav_simulation. "
+            "Each action must be a JSON object containing "
+            "a tool field and an inputs object. "
+            "The simulation uses Gazebo and PX4 and "
+            "contains exactly one X500 UAV. "
+            "The inputs object must contain a world_name "
+            "string using only letters, numbers and "
+            "underscores. "
+            "Headless is an optional boolean named headless "
+            "and defaults to true. "
+            "Set headless to false when a graphical "
+            "interface is requested. "
+            "The readiness_timeout input is an optional "
+            "positive number no greater than 120 seconds "
+            "and defaults to 30 seconds. "
+            "Do not generate unsupported input fields. "
+        )
+
+    if tool_name == "create_gazebo_world":
+
+        return (
+            "The supported tool is create_gazebo_world. "
+            "Each action must be a JSON object containing "
+            "a tool field and an inputs object. "
+            "The inputs object must contain a world_name "
+            "string. "
+        )
+
+    raise ValueError("Unsupported repair tool.")
+
 
 class RepairPromptBuilder:
 
-    def build(self, task, previous_response, error):
+    def build(
+        self,
+        task,
+        previous_response,
+        error,
+        tool_name="create_gazebo_world"
+    ):
 
         messages = [
             {
@@ -13,12 +59,8 @@ class RepairPromptBuilder:
                     "simulation plan. "
                     "Return only valid JSON. "
                     "Generate exactly one action. "
-                    "The supported tool is create_gazebo_world. "
-                    "Each action must be a JSON object containing "
-                    "a tool field and an inputs object. "
-                    "The inputs object must contain a world_name "
-                    "string. "
-                    "Preserve the user's original intention."
+                    + build_tool_instructions(tool_name)
+                    + "Preserve the user's original intention."
                 )
             },
             {
@@ -34,6 +76,7 @@ class RepairPromptBuilder:
 
         return messages
 
+
 class ExecutionRepairPromptBuilder:
 
     def build(
@@ -42,7 +85,8 @@ class ExecutionRepairPromptBuilder:
         previous_action,
         observation,
         verification,
-        simulation_state
+        simulation_state,
+        tool_name="create_gazebo_world"
     ):
 
         messages = [
@@ -57,12 +101,8 @@ class ExecutionRepairPromptBuilder:
                     "Preserve the user's original intention. "
                     "Return only valid JSON. "
                     "Generate exactly one action. "
-                    "The supported tool is create_gazebo_world. "
-                    "Each action must contain a tool field "
-                    "and an inputs object. "
-                    "The inputs object must contain "
-                    "a world_name string. "
-                    "Do not claim that execution succeeded."
+                    + build_tool_instructions(tool_name)
+                    + "Do not claim that execution succeeded."
                 )
             },
             {

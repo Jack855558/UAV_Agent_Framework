@@ -1,0 +1,1914 @@
+{
+    "experiment": "integrated_uav_execution_recovery",
+    "task": "Create a headless UAV simulation called recovery_lab.",
+    "adapter": "controlled",
+    "requested": 3,
+    "completed": 3,
+    "passed": 3,
+    "failed": 0,
+    "incomplete": 0,
+    "success": true,
+    "duration_seconds": 84.86677030600003,
+    "results": [
+        {
+            "configuration": {
+                "name": "single_attempt",
+                "max_iterations": 1,
+                "enable_execution_repair": false,
+                "expected_success": false,
+                "expected_iterations": 1,
+                "expected_llm_calls": 1,
+                "expected_timeout": 30
+            },
+            "success": true,
+            "agent_result": {
+                "task": "Create a headless UAV simulation called recovery_lab.",
+                "success": false,
+                "status": "failed",
+                "iterations": 1,
+                "observation": {
+                    "success": false,
+                    "stage": "startup",
+                    "world_name": "recovery_lab",
+                    "message": "Controlled first-attempt startup failure.",
+                    "cleanup_errors": []
+                },
+                "verification": {
+                    "success": false,
+                    "stage": "verification",
+                    "expected": "recovery_lab",
+                    "actual": null,
+                    "checks": {},
+                    "failed_checks": [],
+                    "skipped": true,
+                    "message": "Verification skipped because startup or initialization failed."
+                },
+                "history": [
+                    {
+                        "iteration": 1,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "recovery_lab",
+                                "headless": true,
+                                "readiness_timeout": 30
+                            }
+                        },
+                        "observation": {
+                            "success": false,
+                            "stage": "startup",
+                            "world_name": "recovery_lab",
+                            "message": "Controlled first-attempt startup failure.",
+                            "cleanup_errors": []
+                        },
+                        "verification": {
+                            "success": false,
+                            "stage": "verification",
+                            "expected": "recovery_lab",
+                            "actual": null,
+                            "checks": {},
+                            "failed_checks": [],
+                            "skipped": true,
+                            "message": "Verification skipped because startup or initialization failed."
+                        },
+                        "repair": {
+                            "status": "failed",
+                            "message": "Maximum iterations reached."
+                        }
+                    }
+                ],
+                "planning_history": [
+                    {
+                        "attempt": 1,
+                        "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"recovery_lab\", \"headless\": true, \"readiness_timeout\": 30}}]}",
+                        "success": true,
+                        "error": null
+                    }
+                ]
+            },
+            "simulation_state": {
+                "world_name": null,
+                "vehicles": [],
+                "running": false
+            },
+            "simulation_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_456e354642d3416389a273917fcd20c7",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "checks": {
+                "expected_agent_outcome": true,
+                "expected_iteration_count": true,
+                "expected_llm_calls": true,
+                "expected_startup_attempts": true,
+                "execution_history_complete": true,
+                "first_failure_preserved": true,
+                "final_configuration_correct": true,
+                "iteration_budget_enforced": true,
+                "internal_state_not_running": true,
+                "gazebo_stopped": true,
+                "px4_stopped": true
+            },
+            "error": null,
+            "cleanup_error": null,
+            "execution_seconds": 5.365746217000378,
+            "final_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_456e354642d3416389a273917fcd20c7",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "final_state": {
+                "world_name": null,
+                "vehicles": [],
+                "running": false
+            },
+            "cleanup_success": true,
+            "startup_attempts": 1,
+            "llm_calls": 1,
+            "llm_messages": [
+                [
+                    {
+                        "role": "system",
+                        "content": "You are a UAV simulation planning agent.\nConvert the user's request into a structured simulation plan.\nReturn only valid JSON.\nGenerate exactly one action.\nEach action must be a JSON object, not a string.\nThe only supported tool is create_uav_simulation.\nEach action must contain a tool field and an inputs object.\n\nThe simulation uses Gazebo and PX4 and contains exactly one X500 UAV.\n\nSupported inputs:\n- world_name: required string containing only letters, numbers and underscores.\n- headless: optional boolean, default true.\n- readiness_timeout: optional positive number no greater than 120, default 30 seconds.\n\nIf the user requests a graphical interface, set headless to false.\nIf the user requests no graphical interface, set headless to true.\nDo not generate unsupported input fields.\n\nExample user request:\nCreate a UAV simulation called example_world with a graphical interface.\n\nExample correct response:\n{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"example_world\", \"headless\": false}}]}\n\nUse the world name requested by the user, not the example world name."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Create a headless UAV simulation called recovery_lab."
+                    }
+                ]
+            ],
+            "duration_seconds": 5.366025467999862
+        },
+        {
+            "configuration": {
+                "name": "blind_retry",
+                "max_iterations": 2,
+                "enable_execution_repair": false,
+                "expected_success": true,
+                "expected_iterations": 2,
+                "expected_llm_calls": 1,
+                "expected_timeout": 30
+            },
+            "success": true,
+            "agent_result": {
+                "task": "Create a headless UAV simulation called recovery_lab.",
+                "success": true,
+                "status": "success",
+                "iterations": 2,
+                "observation": {
+                    "success": true,
+                    "message": "Initialization waiting period completed.",
+                    "world_name": "recovery_lab",
+                    "world_file": "simulation/worlds/recovery_lab.sdf",
+                    "partition": "uav_agent_06083e7a3b19498a8413e39e8e62b458",
+                    "gazebo_pid": 8716,
+                    "px4_pid": 8752,
+                    "readiness": {
+                        "success": true,
+                        "world_name": "recovery_lab",
+                        "required_services": [
+                            "/world/recovery_lab/control",
+                            "/world/recovery_lab/create",
+                            "/world/recovery_lab/scene/info"
+                        ],
+                        "available_services": [
+                            "/gazebo/resource_paths/add",
+                            "/gazebo/resource_paths/get",
+                            "/gazebo/resource_paths/resolve",
+                            "/gazebo/worlds",
+                            "/server_control",
+                            "/world/recovery_lab/control",
+                            "/world/recovery_lab/control/state",
+                            "/world/recovery_lab/create",
+                            "/world/recovery_lab/create/blocking",
+                            "/world/recovery_lab/create_multiple",
+                            "/world/recovery_lab/create_multiple/blocking",
+                            "/world/recovery_lab/declare_parameter",
+                            "/world/recovery_lab/disable_collision",
+                            "/world/recovery_lab/disable_collision/blocking",
+                            "/world/recovery_lab/enable_collision",
+                            "/world/recovery_lab/enable_collision/blocking",
+                            "/world/recovery_lab/entity/system/add",
+                            "/world/recovery_lab/generate_world_sdf",
+                            "/world/recovery_lab/get_parameter",
+                            "/world/recovery_lab/gui/info",
+                            "/world/recovery_lab/level/set_performer",
+                            "/world/recovery_lab/light_config",
+                            "/world/recovery_lab/light_config/blocking",
+                            "/world/recovery_lab/list_parameters",
+                            "/world/recovery_lab/playback/control",
+                            "/world/recovery_lab/remove",
+                            "/world/recovery_lab/remove/blocking",
+                            "/world/recovery_lab/scene/graph",
+                            "/world/recovery_lab/scene/info",
+                            "/world/recovery_lab/set_parameter",
+                            "/world/recovery_lab/set_physics",
+                            "/world/recovery_lab/set_physics/blocking",
+                            "/world/recovery_lab/set_pose",
+                            "/world/recovery_lab/set_pose/blocking",
+                            "/world/recovery_lab/set_pose_vector",
+                            "/world/recovery_lab/set_pose_vector/blocking",
+                            "/world/recovery_lab/set_spherical_coordinates",
+                            "/world/recovery_lab/set_spherical_coordinates/blocking",
+                            "/world/recovery_lab/state",
+                            "/world/recovery_lab/state_async",
+                            "/world/recovery_lab/system/info",
+                            "/world/recovery_lab/visual_config",
+                            "/world/recovery_lab/visual_config/blocking",
+                            "/world/recovery_lab/wheel_slip",
+                            "/world/recovery_lab/wheel_slip/blocking",
+                            "/world/recovery_lab/wind_info"
+                        ],
+                        "missing_services": [],
+                        "message": "Required PX4 world services verified."
+                    },
+                    "stage": "initialization",
+                    "startup": {
+                        "success": true,
+                        "message": "Simulator processes launched.",
+                        "world_name": "recovery_lab",
+                        "world_file": "simulation/worlds/recovery_lab.sdf",
+                        "partition": "uav_agent_06083e7a3b19498a8413e39e8e62b458",
+                        "gazebo_pid": 8716,
+                        "px4_pid": 8752,
+                        "readiness": {
+                            "success": true,
+                            "world_name": "recovery_lab",
+                            "required_services": [
+                                "/world/recovery_lab/control",
+                                "/world/recovery_lab/create",
+                                "/world/recovery_lab/scene/info"
+                            ],
+                            "available_services": [
+                                "/gazebo/resource_paths/add",
+                                "/gazebo/resource_paths/get",
+                                "/gazebo/resource_paths/resolve",
+                                "/gazebo/worlds",
+                                "/server_control",
+                                "/world/recovery_lab/control",
+                                "/world/recovery_lab/control/state",
+                                "/world/recovery_lab/create",
+                                "/world/recovery_lab/create/blocking",
+                                "/world/recovery_lab/create_multiple",
+                                "/world/recovery_lab/create_multiple/blocking",
+                                "/world/recovery_lab/declare_parameter",
+                                "/world/recovery_lab/disable_collision",
+                                "/world/recovery_lab/disable_collision/blocking",
+                                "/world/recovery_lab/enable_collision",
+                                "/world/recovery_lab/enable_collision/blocking",
+                                "/world/recovery_lab/entity/system/add",
+                                "/world/recovery_lab/generate_world_sdf",
+                                "/world/recovery_lab/get_parameter",
+                                "/world/recovery_lab/gui/info",
+                                "/world/recovery_lab/level/set_performer",
+                                "/world/recovery_lab/light_config",
+                                "/world/recovery_lab/light_config/blocking",
+                                "/world/recovery_lab/list_parameters",
+                                "/world/recovery_lab/playback/control",
+                                "/world/recovery_lab/remove",
+                                "/world/recovery_lab/remove/blocking",
+                                "/world/recovery_lab/scene/graph",
+                                "/world/recovery_lab/scene/info",
+                                "/world/recovery_lab/set_parameter",
+                                "/world/recovery_lab/set_physics",
+                                "/world/recovery_lab/set_physics/blocking",
+                                "/world/recovery_lab/set_pose",
+                                "/world/recovery_lab/set_pose/blocking",
+                                "/world/recovery_lab/set_pose_vector",
+                                "/world/recovery_lab/set_pose_vector/blocking",
+                                "/world/recovery_lab/set_spherical_coordinates",
+                                "/world/recovery_lab/set_spherical_coordinates/blocking",
+                                "/world/recovery_lab/state",
+                                "/world/recovery_lab/state_async",
+                                "/world/recovery_lab/system/info",
+                                "/world/recovery_lab/visual_config",
+                                "/world/recovery_lab/visual_config/blocking",
+                                "/world/recovery_lab/wheel_slip",
+                                "/world/recovery_lab/wheel_slip/blocking",
+                                "/world/recovery_lab/wind_info"
+                            ],
+                            "missing_services": [],
+                            "message": "Required PX4 world services verified."
+                        },
+                        "stage": "startup"
+                    },
+                    "initialization": {
+                        "success": true,
+                        "stage": "initialization",
+                        "elapsed_seconds": 20.000217970999984,
+                        "message": "Initialization waiting period completed."
+                    }
+                },
+                "verification": {
+                    "success": true,
+                    "checks": {
+                        "initial_processes": {
+                            "success": true
+                        },
+                        "world": {
+                            "success": true,
+                            "expected": "recovery_lab",
+                            "actual": "recovery_lab",
+                            "message": "Gazebo world control service verified."
+                        },
+                        "vehicle_identity": {
+                            "success": true,
+                            "expected": "x500_0",
+                            "actual": "x500_0",
+                            "available_models": [
+                                "ground_plane",
+                                "x500_0"
+                            ],
+                            "message": "Vehicle identity verified."
+                        },
+                        "vehicle_count": {
+                            "success": true,
+                            "expected": 1,
+                            "actual": 1,
+                            "model_type": "x500",
+                            "vehicles": [
+                                "x500_0"
+                            ],
+                            "message": "Vehicle count verified."
+                        },
+                        "px4_sensors": {
+                            "success": true,
+                            "required_sensors": [
+                                "sensor_combined",
+                                "sensor_accel",
+                                "sensor_gyro",
+                                "sensor_mag",
+                                "sensor_baro",
+                                "sensor_gnss"
+                            ],
+                            "successful_count": 6,
+                            "failed_count": 0,
+                            "failed_sensors": [],
+                            "results": {
+                                "sensor_combined": {
+                                    "success": true,
+                                    "sensor": "sensor_combined",
+                                    "first_timestamp": 25392000,
+                                    "second_timestamp": 26404000,
+                                    "timestamp_delta": 1012000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_combined",
+                                        "data_available": true,
+                                        "timestamp": 25392000,
+                                        "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 25392000 (0.000000 seconds ago)\n    gyro_rad: [-0.00098, 0.00076, -0.00110]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00584, 0.00305, -9.79774]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_combined",
+                                        "data_available": true,
+                                        "timestamp": 26404000,
+                                        "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 26404000 (0.000000 seconds ago)\n    gyro_rad: [0.00024, 0.00072, -0.00014]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00193, 0.00493, -9.80493]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_accel": {
+                                    "success": true,
+                                    "sensor": "sensor_accel",
+                                    "first_timestamp": 26420000,
+                                    "second_timestamp": 27440000,
+                                    "timestamp_delta": 1020000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 26420000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26420000 (0.000000 seconds ago)\n    timestamp_sample: 26420000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00479\n    y: 0.00143\n    z: -9.80042\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 27440000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 27440000 (0.000000 seconds ago)\n    timestamp_sample: 27440000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00193\n    y: 0.00109\n    z: -9.80142\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_gyro": {
+                                    "success": true,
+                                    "sensor": "sensor_gyro",
+                                    "first_timestamp": 27456000,
+                                    "second_timestamp": 28476000,
+                                    "timestamp_delta": 1020000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 27456000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27456000 (0.000000 seconds ago)\n    timestamp_sample: 27456000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00062\n    y: 0.00083\n    z: 0.00040\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 28476000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 28476000 (0.000000 seconds ago)\n    timestamp_sample: 28476000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00043\n    y: -0.00042\n    z: 0.00021\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_mag": {
+                                    "success": true,
+                                    "sensor": "sensor_mag",
+                                    "first_timestamp": 28480000,
+                                    "second_timestamp": 29500000,
+                                    "timestamp_delta": 1020000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_mag",
+                                        "data_available": true,
+                                        "timestamp": 28480000,
+                                        "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 28480000 (0.012000 seconds ago)\n    timestamp_sample: 28480000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.00877\n    y: -0.22120\n    z: 0.42866\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_mag",
+                                        "data_available": true,
+                                        "timestamp": 29500000,
+                                        "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 29500000 (0.008000 seconds ago)\n    timestamp_sample: 29500000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01071\n    y: -0.21605\n    z: 0.42860\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_baro": {
+                                    "success": true,
+                                    "sensor": "sensor_baro",
+                                    "first_timestamp": 29520000,
+                                    "second_timestamp": 30520000,
+                                    "timestamp_delta": 1000000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_baro",
+                                        "data_available": true,
+                                        "timestamp": 29520000,
+                                        "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 29520000 (0.004000 seconds ago)\n    timestamp_sample: 29520000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101322.17188\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_baro",
+                                        "data_available": true,
+                                        "timestamp": 30520000,
+                                        "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 30520000 (0.008000 seconds ago)\n    timestamp_sample: 30520000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101321.01562\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_gnss": {
+                                    "success": true,
+                                    "sensor": "sensor_gnss",
+                                    "first_timestamp": 30536000,
+                                    "second_timestamp": 31536000,
+                                    "timestamp_delta": 1000000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gnss",
+                                        "data_available": true,
+                                        "timestamp": 30536000,
+                                        "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 30536000 (0.004000 seconds ago)\n    timestamp_sample: 30536000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.237222\n    altitude_ellipsoid: 488.237222\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.00459\n    vel_north: 0.00410\n    vel_east: -0.00206\n    vel_down: 0.02711\n    course: -0.46632\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gnss",
+                                        "data_available": true,
+                                        "timestamp": 31536000,
+                                        "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 31536000 (0.020000 seconds ago)\n    timestamp_sample: 31536000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.224343\n    altitude_ellipsoid: 488.224343\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01852\n    vel_north: -0.01830\n    vel_east: -0.00286\n    vel_down: 0.01468\n    course: -2.98676\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                }
+                            },
+                            "message": "Required sensor updates verified."
+                        },
+                        "final_processes": {
+                            "success": true
+                        }
+                    },
+                    "failed_checks": [],
+                    "message": "Simulation verification passed.",
+                    "stage": "verification"
+                },
+                "history": [
+                    {
+                        "iteration": 1,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "recovery_lab",
+                                "headless": true,
+                                "readiness_timeout": 30
+                            }
+                        },
+                        "observation": {
+                            "success": false,
+                            "stage": "startup",
+                            "world_name": "recovery_lab",
+                            "message": "Controlled first-attempt startup failure.",
+                            "cleanup_errors": []
+                        },
+                        "verification": {
+                            "success": false,
+                            "stage": "verification",
+                            "expected": "recovery_lab",
+                            "actual": null,
+                            "checks": {},
+                            "failed_checks": [],
+                            "skipped": true,
+                            "message": "Verification skipped because startup or initialization failed."
+                        },
+                        "repair": {
+                            "status": "retry",
+                            "message": "Verification failed. Another attempt is allowed."
+                        }
+                    },
+                    {
+                        "iteration": 2,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "recovery_lab",
+                                "headless": true,
+                                "readiness_timeout": 30
+                            }
+                        },
+                        "observation": {
+                            "success": true,
+                            "message": "Initialization waiting period completed.",
+                            "world_name": "recovery_lab",
+                            "world_file": "simulation/worlds/recovery_lab.sdf",
+                            "partition": "uav_agent_06083e7a3b19498a8413e39e8e62b458",
+                            "gazebo_pid": 8716,
+                            "px4_pid": 8752,
+                            "readiness": {
+                                "success": true,
+                                "world_name": "recovery_lab",
+                                "required_services": [
+                                    "/world/recovery_lab/control",
+                                    "/world/recovery_lab/create",
+                                    "/world/recovery_lab/scene/info"
+                                ],
+                                "available_services": [
+                                    "/gazebo/resource_paths/add",
+                                    "/gazebo/resource_paths/get",
+                                    "/gazebo/resource_paths/resolve",
+                                    "/gazebo/worlds",
+                                    "/server_control",
+                                    "/world/recovery_lab/control",
+                                    "/world/recovery_lab/control/state",
+                                    "/world/recovery_lab/create",
+                                    "/world/recovery_lab/create/blocking",
+                                    "/world/recovery_lab/create_multiple",
+                                    "/world/recovery_lab/create_multiple/blocking",
+                                    "/world/recovery_lab/declare_parameter",
+                                    "/world/recovery_lab/disable_collision",
+                                    "/world/recovery_lab/disable_collision/blocking",
+                                    "/world/recovery_lab/enable_collision",
+                                    "/world/recovery_lab/enable_collision/blocking",
+                                    "/world/recovery_lab/entity/system/add",
+                                    "/world/recovery_lab/generate_world_sdf",
+                                    "/world/recovery_lab/get_parameter",
+                                    "/world/recovery_lab/gui/info",
+                                    "/world/recovery_lab/level/set_performer",
+                                    "/world/recovery_lab/light_config",
+                                    "/world/recovery_lab/light_config/blocking",
+                                    "/world/recovery_lab/list_parameters",
+                                    "/world/recovery_lab/playback/control",
+                                    "/world/recovery_lab/remove",
+                                    "/world/recovery_lab/remove/blocking",
+                                    "/world/recovery_lab/scene/graph",
+                                    "/world/recovery_lab/scene/info",
+                                    "/world/recovery_lab/set_parameter",
+                                    "/world/recovery_lab/set_physics",
+                                    "/world/recovery_lab/set_physics/blocking",
+                                    "/world/recovery_lab/set_pose",
+                                    "/world/recovery_lab/set_pose/blocking",
+                                    "/world/recovery_lab/set_pose_vector",
+                                    "/world/recovery_lab/set_pose_vector/blocking",
+                                    "/world/recovery_lab/set_spherical_coordinates",
+                                    "/world/recovery_lab/set_spherical_coordinates/blocking",
+                                    "/world/recovery_lab/state",
+                                    "/world/recovery_lab/state_async",
+                                    "/world/recovery_lab/system/info",
+                                    "/world/recovery_lab/visual_config",
+                                    "/world/recovery_lab/visual_config/blocking",
+                                    "/world/recovery_lab/wheel_slip",
+                                    "/world/recovery_lab/wheel_slip/blocking",
+                                    "/world/recovery_lab/wind_info"
+                                ],
+                                "missing_services": [],
+                                "message": "Required PX4 world services verified."
+                            },
+                            "stage": "initialization",
+                            "startup": {
+                                "success": true,
+                                "message": "Simulator processes launched.",
+                                "world_name": "recovery_lab",
+                                "world_file": "simulation/worlds/recovery_lab.sdf",
+                                "partition": "uav_agent_06083e7a3b19498a8413e39e8e62b458",
+                                "gazebo_pid": 8716,
+                                "px4_pid": 8752,
+                                "readiness": {
+                                    "success": true,
+                                    "world_name": "recovery_lab",
+                                    "required_services": [
+                                        "/world/recovery_lab/control",
+                                        "/world/recovery_lab/create",
+                                        "/world/recovery_lab/scene/info"
+                                    ],
+                                    "available_services": [
+                                        "/gazebo/resource_paths/add",
+                                        "/gazebo/resource_paths/get",
+                                        "/gazebo/resource_paths/resolve",
+                                        "/gazebo/worlds",
+                                        "/server_control",
+                                        "/world/recovery_lab/control",
+                                        "/world/recovery_lab/control/state",
+                                        "/world/recovery_lab/create",
+                                        "/world/recovery_lab/create/blocking",
+                                        "/world/recovery_lab/create_multiple",
+                                        "/world/recovery_lab/create_multiple/blocking",
+                                        "/world/recovery_lab/declare_parameter",
+                                        "/world/recovery_lab/disable_collision",
+                                        "/world/recovery_lab/disable_collision/blocking",
+                                        "/world/recovery_lab/enable_collision",
+                                        "/world/recovery_lab/enable_collision/blocking",
+                                        "/world/recovery_lab/entity/system/add",
+                                        "/world/recovery_lab/generate_world_sdf",
+                                        "/world/recovery_lab/get_parameter",
+                                        "/world/recovery_lab/gui/info",
+                                        "/world/recovery_lab/level/set_performer",
+                                        "/world/recovery_lab/light_config",
+                                        "/world/recovery_lab/light_config/blocking",
+                                        "/world/recovery_lab/list_parameters",
+                                        "/world/recovery_lab/playback/control",
+                                        "/world/recovery_lab/remove",
+                                        "/world/recovery_lab/remove/blocking",
+                                        "/world/recovery_lab/scene/graph",
+                                        "/world/recovery_lab/scene/info",
+                                        "/world/recovery_lab/set_parameter",
+                                        "/world/recovery_lab/set_physics",
+                                        "/world/recovery_lab/set_physics/blocking",
+                                        "/world/recovery_lab/set_pose",
+                                        "/world/recovery_lab/set_pose/blocking",
+                                        "/world/recovery_lab/set_pose_vector",
+                                        "/world/recovery_lab/set_pose_vector/blocking",
+                                        "/world/recovery_lab/set_spherical_coordinates",
+                                        "/world/recovery_lab/set_spherical_coordinates/blocking",
+                                        "/world/recovery_lab/state",
+                                        "/world/recovery_lab/state_async",
+                                        "/world/recovery_lab/system/info",
+                                        "/world/recovery_lab/visual_config",
+                                        "/world/recovery_lab/visual_config/blocking",
+                                        "/world/recovery_lab/wheel_slip",
+                                        "/world/recovery_lab/wheel_slip/blocking",
+                                        "/world/recovery_lab/wind_info"
+                                    ],
+                                    "missing_services": [],
+                                    "message": "Required PX4 world services verified."
+                                },
+                                "stage": "startup"
+                            },
+                            "initialization": {
+                                "success": true,
+                                "stage": "initialization",
+                                "elapsed_seconds": 20.000217970999984,
+                                "message": "Initialization waiting period completed."
+                            }
+                        },
+                        "verification": {
+                            "success": true,
+                            "checks": {
+                                "initial_processes": {
+                                    "success": true
+                                },
+                                "world": {
+                                    "success": true,
+                                    "expected": "recovery_lab",
+                                    "actual": "recovery_lab",
+                                    "message": "Gazebo world control service verified."
+                                },
+                                "vehicle_identity": {
+                                    "success": true,
+                                    "expected": "x500_0",
+                                    "actual": "x500_0",
+                                    "available_models": [
+                                        "ground_plane",
+                                        "x500_0"
+                                    ],
+                                    "message": "Vehicle identity verified."
+                                },
+                                "vehicle_count": {
+                                    "success": true,
+                                    "expected": 1,
+                                    "actual": 1,
+                                    "model_type": "x500",
+                                    "vehicles": [
+                                        "x500_0"
+                                    ],
+                                    "message": "Vehicle count verified."
+                                },
+                                "px4_sensors": {
+                                    "success": true,
+                                    "required_sensors": [
+                                        "sensor_combined",
+                                        "sensor_accel",
+                                        "sensor_gyro",
+                                        "sensor_mag",
+                                        "sensor_baro",
+                                        "sensor_gnss"
+                                    ],
+                                    "successful_count": 6,
+                                    "failed_count": 0,
+                                    "failed_sensors": [],
+                                    "results": {
+                                        "sensor_combined": {
+                                            "success": true,
+                                            "sensor": "sensor_combined",
+                                            "first_timestamp": 25392000,
+                                            "second_timestamp": 26404000,
+                                            "timestamp_delta": 1012000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_combined",
+                                                "data_available": true,
+                                                "timestamp": 25392000,
+                                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 25392000 (0.000000 seconds ago)\n    gyro_rad: [-0.00098, 0.00076, -0.00110]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00584, 0.00305, -9.79774]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_combined",
+                                                "data_available": true,
+                                                "timestamp": 26404000,
+                                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 26404000 (0.000000 seconds ago)\n    gyro_rad: [0.00024, 0.00072, -0.00014]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00193, 0.00493, -9.80493]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_accel": {
+                                            "success": true,
+                                            "sensor": "sensor_accel",
+                                            "first_timestamp": 26420000,
+                                            "second_timestamp": 27440000,
+                                            "timestamp_delta": 1020000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_accel",
+                                                "data_available": true,
+                                                "timestamp": 26420000,
+                                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26420000 (0.000000 seconds ago)\n    timestamp_sample: 26420000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00479\n    y: 0.00143\n    z: -9.80042\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_accel",
+                                                "data_available": true,
+                                                "timestamp": 27440000,
+                                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 27440000 (0.000000 seconds ago)\n    timestamp_sample: 27440000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00193\n    y: 0.00109\n    z: -9.80142\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_gyro": {
+                                            "success": true,
+                                            "sensor": "sensor_gyro",
+                                            "first_timestamp": 27456000,
+                                            "second_timestamp": 28476000,
+                                            "timestamp_delta": 1020000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gyro",
+                                                "data_available": true,
+                                                "timestamp": 27456000,
+                                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27456000 (0.000000 seconds ago)\n    timestamp_sample: 27456000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00062\n    y: 0.00083\n    z: 0.00040\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gyro",
+                                                "data_available": true,
+                                                "timestamp": 28476000,
+                                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 28476000 (0.000000 seconds ago)\n    timestamp_sample: 28476000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00043\n    y: -0.00042\n    z: 0.00021\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_mag": {
+                                            "success": true,
+                                            "sensor": "sensor_mag",
+                                            "first_timestamp": 28480000,
+                                            "second_timestamp": 29500000,
+                                            "timestamp_delta": 1020000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_mag",
+                                                "data_available": true,
+                                                "timestamp": 28480000,
+                                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 28480000 (0.012000 seconds ago)\n    timestamp_sample: 28480000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.00877\n    y: -0.22120\n    z: 0.42866\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_mag",
+                                                "data_available": true,
+                                                "timestamp": 29500000,
+                                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 29500000 (0.008000 seconds ago)\n    timestamp_sample: 29500000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01071\n    y: -0.21605\n    z: 0.42860\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_baro": {
+                                            "success": true,
+                                            "sensor": "sensor_baro",
+                                            "first_timestamp": 29520000,
+                                            "second_timestamp": 30520000,
+                                            "timestamp_delta": 1000000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_baro",
+                                                "data_available": true,
+                                                "timestamp": 29520000,
+                                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 29520000 (0.004000 seconds ago)\n    timestamp_sample: 29520000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101322.17188\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_baro",
+                                                "data_available": true,
+                                                "timestamp": 30520000,
+                                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 30520000 (0.008000 seconds ago)\n    timestamp_sample: 30520000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101321.01562\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_gnss": {
+                                            "success": true,
+                                            "sensor": "sensor_gnss",
+                                            "first_timestamp": 30536000,
+                                            "second_timestamp": 31536000,
+                                            "timestamp_delta": 1000000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gnss",
+                                                "data_available": true,
+                                                "timestamp": 30536000,
+                                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 30536000 (0.004000 seconds ago)\n    timestamp_sample: 30536000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.237222\n    altitude_ellipsoid: 488.237222\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.00459\n    vel_north: 0.00410\n    vel_east: -0.00206\n    vel_down: 0.02711\n    course: -0.46632\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gnss",
+                                                "data_available": true,
+                                                "timestamp": 31536000,
+                                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 31536000 (0.020000 seconds ago)\n    timestamp_sample: 31536000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.224343\n    altitude_ellipsoid: 488.224343\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01852\n    vel_north: -0.01830\n    vel_east: -0.00286\n    vel_down: 0.01468\n    course: -2.98676\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        }
+                                    },
+                                    "message": "Required sensor updates verified."
+                                },
+                                "final_processes": {
+                                    "success": true
+                                }
+                            },
+                            "failed_checks": [],
+                            "message": "Simulation verification passed.",
+                            "stage": "verification"
+                        },
+                        "repair": {
+                            "status": "success",
+                            "message": "No repair needed."
+                        }
+                    }
+                ],
+                "planning_history": [
+                    {
+                        "attempt": 1,
+                        "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"recovery_lab\", \"headless\": true, \"readiness_timeout\": 30}}]}",
+                        "success": true,
+                        "error": null
+                    }
+                ]
+            },
+            "simulation_state": {
+                "world_name": "recovery_lab",
+                "vehicles": [
+                    "x500_0"
+                ],
+                "running": true
+            },
+            "simulation_status": {
+                "world_name": "recovery_lab",
+                "world_file": "simulation/worlds/recovery_lab.sdf",
+                "partition": "uav_agent_06083e7a3b19498a8413e39e8e62b458",
+                "running": true,
+                "gazebo": {
+                    "status": "running",
+                    "running": true,
+                    "pid": 8716,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "running",
+                    "running": true,
+                    "pid": 8752,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "checks": {
+                "expected_agent_outcome": true,
+                "expected_iteration_count": true,
+                "expected_llm_calls": true,
+                "expected_startup_attempts": true,
+                "execution_history_complete": true,
+                "first_failure_preserved": true,
+                "final_configuration_correct": true,
+                "first_attempt_retry": true,
+                "final_attempt_success": true,
+                "runtime_verification_success": true,
+                "correct_world": true,
+                "correct_vehicle": true,
+                "verified_state_running": true,
+                "gazebo_running": true,
+                "px4_running": true
+            },
+            "error": null,
+            "cleanup_error": null,
+            "execution_seconds": 39.63691503999962,
+            "final_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_06083e7a3b19498a8413e39e8e62b458",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "final_state": {
+                "world_name": "recovery_lab",
+                "vehicles": [
+                    "x500_0"
+                ],
+                "running": false
+            },
+            "cleanup_success": true,
+            "startup_attempts": 2,
+            "llm_calls": 1,
+            "llm_messages": [
+                [
+                    {
+                        "role": "system",
+                        "content": "You are a UAV simulation planning agent.\nConvert the user's request into a structured simulation plan.\nReturn only valid JSON.\nGenerate exactly one action.\nEach action must be a JSON object, not a string.\nThe only supported tool is create_uav_simulation.\nEach action must contain a tool field and an inputs object.\n\nThe simulation uses Gazebo and PX4 and contains exactly one X500 UAV.\n\nSupported inputs:\n- world_name: required string containing only letters, numbers and underscores.\n- headless: optional boolean, default true.\n- readiness_timeout: optional positive number no greater than 120, default 30 seconds.\n\nIf the user requests a graphical interface, set headless to false.\nIf the user requests no graphical interface, set headless to true.\nDo not generate unsupported input fields.\n\nExample user request:\nCreate a UAV simulation called example_world with a graphical interface.\n\nExample correct response:\n{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"example_world\", \"headless\": false}}]}\n\nUse the world name requested by the user, not the example world name."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Create a headless UAV simulation called recovery_lab."
+                    }
+                ]
+            ],
+            "duration_seconds": 39.85492801500004
+        },
+        {
+            "configuration": {
+                "name": "feedback_repair",
+                "max_iterations": 2,
+                "enable_execution_repair": true,
+                "expected_success": true,
+                "expected_iterations": 2,
+                "expected_llm_calls": 2,
+                "expected_timeout": 60
+            },
+            "success": true,
+            "agent_result": {
+                "task": "Create a headless UAV simulation called recovery_lab.",
+                "success": true,
+                "status": "success",
+                "iterations": 2,
+                "observation": {
+                    "success": true,
+                    "message": "Initialization waiting period completed.",
+                    "world_name": "recovery_lab",
+                    "world_file": "simulation/worlds/recovery_lab.sdf",
+                    "partition": "uav_agent_8e495b11928a4ddcba3d4f56ca3dcb74",
+                    "gazebo_pid": 9239,
+                    "px4_pid": 9275,
+                    "readiness": {
+                        "success": true,
+                        "world_name": "recovery_lab",
+                        "required_services": [
+                            "/world/recovery_lab/control",
+                            "/world/recovery_lab/create",
+                            "/world/recovery_lab/scene/info"
+                        ],
+                        "available_services": [
+                            "/gazebo/resource_paths/add",
+                            "/gazebo/resource_paths/get",
+                            "/gazebo/resource_paths/resolve",
+                            "/gazebo/worlds",
+                            "/server_control",
+                            "/world/recovery_lab/control",
+                            "/world/recovery_lab/control/state",
+                            "/world/recovery_lab/create",
+                            "/world/recovery_lab/create/blocking",
+                            "/world/recovery_lab/create_multiple",
+                            "/world/recovery_lab/create_multiple/blocking",
+                            "/world/recovery_lab/declare_parameter",
+                            "/world/recovery_lab/disable_collision",
+                            "/world/recovery_lab/disable_collision/blocking",
+                            "/world/recovery_lab/enable_collision",
+                            "/world/recovery_lab/enable_collision/blocking",
+                            "/world/recovery_lab/entity/system/add",
+                            "/world/recovery_lab/generate_world_sdf",
+                            "/world/recovery_lab/get_parameter",
+                            "/world/recovery_lab/gui/info",
+                            "/world/recovery_lab/level/set_performer",
+                            "/world/recovery_lab/light_config",
+                            "/world/recovery_lab/light_config/blocking",
+                            "/world/recovery_lab/list_parameters",
+                            "/world/recovery_lab/playback/control",
+                            "/world/recovery_lab/remove",
+                            "/world/recovery_lab/remove/blocking",
+                            "/world/recovery_lab/scene/graph",
+                            "/world/recovery_lab/scene/info",
+                            "/world/recovery_lab/set_parameter",
+                            "/world/recovery_lab/set_physics",
+                            "/world/recovery_lab/set_physics/blocking",
+                            "/world/recovery_lab/set_pose",
+                            "/world/recovery_lab/set_pose/blocking",
+                            "/world/recovery_lab/set_pose_vector",
+                            "/world/recovery_lab/set_pose_vector/blocking",
+                            "/world/recovery_lab/set_spherical_coordinates",
+                            "/world/recovery_lab/set_spherical_coordinates/blocking",
+                            "/world/recovery_lab/state",
+                            "/world/recovery_lab/state_async",
+                            "/world/recovery_lab/system/info",
+                            "/world/recovery_lab/visual_config",
+                            "/world/recovery_lab/visual_config/blocking",
+                            "/world/recovery_lab/wheel_slip",
+                            "/world/recovery_lab/wheel_slip/blocking",
+                            "/world/recovery_lab/wind_info"
+                        ],
+                        "missing_services": [],
+                        "message": "Required PX4 world services verified."
+                    },
+                    "stage": "initialization",
+                    "startup": {
+                        "success": true,
+                        "message": "Simulator processes launched.",
+                        "world_name": "recovery_lab",
+                        "world_file": "simulation/worlds/recovery_lab.sdf",
+                        "partition": "uav_agent_8e495b11928a4ddcba3d4f56ca3dcb74",
+                        "gazebo_pid": 9239,
+                        "px4_pid": 9275,
+                        "readiness": {
+                            "success": true,
+                            "world_name": "recovery_lab",
+                            "required_services": [
+                                "/world/recovery_lab/control",
+                                "/world/recovery_lab/create",
+                                "/world/recovery_lab/scene/info"
+                            ],
+                            "available_services": [
+                                "/gazebo/resource_paths/add",
+                                "/gazebo/resource_paths/get",
+                                "/gazebo/resource_paths/resolve",
+                                "/gazebo/worlds",
+                                "/server_control",
+                                "/world/recovery_lab/control",
+                                "/world/recovery_lab/control/state",
+                                "/world/recovery_lab/create",
+                                "/world/recovery_lab/create/blocking",
+                                "/world/recovery_lab/create_multiple",
+                                "/world/recovery_lab/create_multiple/blocking",
+                                "/world/recovery_lab/declare_parameter",
+                                "/world/recovery_lab/disable_collision",
+                                "/world/recovery_lab/disable_collision/blocking",
+                                "/world/recovery_lab/enable_collision",
+                                "/world/recovery_lab/enable_collision/blocking",
+                                "/world/recovery_lab/entity/system/add",
+                                "/world/recovery_lab/generate_world_sdf",
+                                "/world/recovery_lab/get_parameter",
+                                "/world/recovery_lab/gui/info",
+                                "/world/recovery_lab/level/set_performer",
+                                "/world/recovery_lab/light_config",
+                                "/world/recovery_lab/light_config/blocking",
+                                "/world/recovery_lab/list_parameters",
+                                "/world/recovery_lab/playback/control",
+                                "/world/recovery_lab/remove",
+                                "/world/recovery_lab/remove/blocking",
+                                "/world/recovery_lab/scene/graph",
+                                "/world/recovery_lab/scene/info",
+                                "/world/recovery_lab/set_parameter",
+                                "/world/recovery_lab/set_physics",
+                                "/world/recovery_lab/set_physics/blocking",
+                                "/world/recovery_lab/set_pose",
+                                "/world/recovery_lab/set_pose/blocking",
+                                "/world/recovery_lab/set_pose_vector",
+                                "/world/recovery_lab/set_pose_vector/blocking",
+                                "/world/recovery_lab/set_spherical_coordinates",
+                                "/world/recovery_lab/set_spherical_coordinates/blocking",
+                                "/world/recovery_lab/state",
+                                "/world/recovery_lab/state_async",
+                                "/world/recovery_lab/system/info",
+                                "/world/recovery_lab/visual_config",
+                                "/world/recovery_lab/visual_config/blocking",
+                                "/world/recovery_lab/wheel_slip",
+                                "/world/recovery_lab/wheel_slip/blocking",
+                                "/world/recovery_lab/wind_info"
+                            ],
+                            "missing_services": [],
+                            "message": "Required PX4 world services verified."
+                        },
+                        "stage": "startup"
+                    },
+                    "initialization": {
+                        "success": true,
+                        "stage": "initialization",
+                        "elapsed_seconds": 20.000301156000205,
+                        "message": "Initialization waiting period completed."
+                    }
+                },
+                "verification": {
+                    "success": true,
+                    "checks": {
+                        "initial_processes": {
+                            "success": true
+                        },
+                        "world": {
+                            "success": true,
+                            "expected": "recovery_lab",
+                            "actual": "recovery_lab",
+                            "message": "Gazebo world control service verified."
+                        },
+                        "vehicle_identity": {
+                            "success": true,
+                            "expected": "x500_0",
+                            "actual": "x500_0",
+                            "available_models": [
+                                "ground_plane",
+                                "x500_0"
+                            ],
+                            "message": "Vehicle identity verified."
+                        },
+                        "vehicle_count": {
+                            "success": true,
+                            "expected": 1,
+                            "actual": 1,
+                            "model_type": "x500",
+                            "vehicles": [
+                                "x500_0"
+                            ],
+                            "message": "Vehicle count verified."
+                        },
+                        "px4_sensors": {
+                            "success": true,
+                            "required_sensors": [
+                                "sensor_combined",
+                                "sensor_accel",
+                                "sensor_gyro",
+                                "sensor_mag",
+                                "sensor_baro",
+                                "sensor_gnss"
+                            ],
+                            "successful_count": 6,
+                            "failed_count": 0,
+                            "failed_sensors": [],
+                            "results": {
+                                "sensor_combined": {
+                                    "success": true,
+                                    "sensor": "sensor_combined",
+                                    "first_timestamp": 25400000,
+                                    "second_timestamp": 26416000,
+                                    "timestamp_delta": 1016000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_combined",
+                                        "data_available": true,
+                                        "timestamp": 25400000,
+                                        "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 25400000 (0.000000 seconds ago)\n    gyro_rad: [0.00029, 0.00013, -0.00009]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [-0.00080, 0.00983, -9.80270]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_combined",
+                                        "data_available": true,
+                                        "timestamp": 26416000,
+                                        "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 26416000 (0.000000 seconds ago)\n    gyro_rad: [-0.00022, 0.00014, 0.00020]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00540, 0.00570, -9.80760]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_accel": {
+                                    "success": true,
+                                    "sensor": "sensor_accel",
+                                    "first_timestamp": 26428000,
+                                    "second_timestamp": 27444000,
+                                    "timestamp_delta": 1016000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 26428000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26428000 (0.000000 seconds ago)\n    timestamp_sample: 26428000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00972\n    y: -0.00684\n    z: -9.79724\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 27444000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 27444000 (0.000000 seconds ago)\n    timestamp_sample: 27444000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00199\n    y: 0.00141\n    z: -9.80092\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_gyro": {
+                                    "success": true,
+                                    "sensor": "sensor_gyro",
+                                    "first_timestamp": 27456000,
+                                    "second_timestamp": 28472000,
+                                    "timestamp_delta": 1016000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 27456000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27456000 (0.000000 seconds ago)\n    timestamp_sample: 27456000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00091\n    y: 0.00132\n    z: 0.00094\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 28472000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 28472000 (0.000000 seconds ago)\n    timestamp_sample: 28472000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00080\n    y: 0.00100\n    z: -0.00002\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_mag": {
+                                    "success": true,
+                                    "sensor": "sensor_mag",
+                                    "first_timestamp": 28480000,
+                                    "second_timestamp": 29492000,
+                                    "timestamp_delta": 1012000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_mag",
+                                        "data_available": true,
+                                        "timestamp": 28480000,
+                                        "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 28480000 (0.004000 seconds ago)\n    timestamp_sample: 28480000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.00923\n    y: -0.21630\n    z: 0.43143\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_mag",
+                                        "data_available": true,
+                                        "timestamp": 29492000,
+                                        "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 29492000 (0.004000 seconds ago)\n    timestamp_sample: 29492000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01137\n    y: -0.21430\n    z: 0.42608\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_baro": {
+                                    "success": true,
+                                    "sensor": "sensor_baro",
+                                    "first_timestamp": 29500000,
+                                    "second_timestamp": 30520000,
+                                    "timestamp_delta": 1020000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_baro",
+                                        "data_available": true,
+                                        "timestamp": 29500000,
+                                        "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 29500000 (0.008000 seconds ago)\n    timestamp_sample: 29500000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101325.44531\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_baro",
+                                        "data_available": true,
+                                        "timestamp": 30520000,
+                                        "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 30520000 (0.000000 seconds ago)\n    timestamp_sample: 30520000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101320.87500\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_gnss": {
+                                    "success": true,
+                                    "sensor": "sensor_gnss",
+                                    "first_timestamp": 30500000,
+                                    "second_timestamp": 31536000,
+                                    "timestamp_delta": 1036000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gnss",
+                                        "data_available": true,
+                                        "timestamp": 30500000,
+                                        "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 30500000 (0.032000 seconds ago)\n    timestamp_sample: 30500000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.210957\n    altitude_ellipsoid: 488.210957\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.05675\n    vel_north: -0.02009\n    vel_east: 0.05307\n    vel_down: -0.06955\n    course: 1.93262\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gnss",
+                                        "data_available": true,
+                                        "timestamp": 31536000,
+                                        "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 31536000 (0.012000 seconds ago)\n    timestamp_sample: 31536000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.214691\n    altitude_ellipsoid: 488.214691\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01317\n    vel_north: -0.01190\n    vel_east: -0.00564\n    vel_down: -0.02477\n    course: -2.69877\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                }
+                            },
+                            "message": "Required sensor updates verified."
+                        },
+                        "final_processes": {
+                            "success": true
+                        }
+                    },
+                    "failed_checks": [],
+                    "message": "Simulation verification passed.",
+                    "stage": "verification"
+                },
+                "history": [
+                    {
+                        "iteration": 1,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "recovery_lab",
+                                "headless": true,
+                                "readiness_timeout": 30
+                            }
+                        },
+                        "observation": {
+                            "success": false,
+                            "stage": "startup",
+                            "world_name": "recovery_lab",
+                            "message": "Controlled first-attempt startup failure.",
+                            "cleanup_errors": []
+                        },
+                        "verification": {
+                            "success": false,
+                            "stage": "verification",
+                            "expected": "recovery_lab",
+                            "actual": null,
+                            "checks": {},
+                            "failed_checks": [],
+                            "skipped": true,
+                            "message": "Verification skipped because startup or initialization failed."
+                        },
+                        "repair": {
+                            "status": "retry",
+                            "message": "Verification failed. Another attempt is allowed."
+                        }
+                    },
+                    {
+                        "iteration": 2,
+                        "action": {
+                            "tool": "create_uav_simulation",
+                            "inputs": {
+                                "world_name": "recovery_lab",
+                                "headless": true,
+                                "readiness_timeout": 60
+                            }
+                        },
+                        "observation": {
+                            "success": true,
+                            "message": "Initialization waiting period completed.",
+                            "world_name": "recovery_lab",
+                            "world_file": "simulation/worlds/recovery_lab.sdf",
+                            "partition": "uav_agent_8e495b11928a4ddcba3d4f56ca3dcb74",
+                            "gazebo_pid": 9239,
+                            "px4_pid": 9275,
+                            "readiness": {
+                                "success": true,
+                                "world_name": "recovery_lab",
+                                "required_services": [
+                                    "/world/recovery_lab/control",
+                                    "/world/recovery_lab/create",
+                                    "/world/recovery_lab/scene/info"
+                                ],
+                                "available_services": [
+                                    "/gazebo/resource_paths/add",
+                                    "/gazebo/resource_paths/get",
+                                    "/gazebo/resource_paths/resolve",
+                                    "/gazebo/worlds",
+                                    "/server_control",
+                                    "/world/recovery_lab/control",
+                                    "/world/recovery_lab/control/state",
+                                    "/world/recovery_lab/create",
+                                    "/world/recovery_lab/create/blocking",
+                                    "/world/recovery_lab/create_multiple",
+                                    "/world/recovery_lab/create_multiple/blocking",
+                                    "/world/recovery_lab/declare_parameter",
+                                    "/world/recovery_lab/disable_collision",
+                                    "/world/recovery_lab/disable_collision/blocking",
+                                    "/world/recovery_lab/enable_collision",
+                                    "/world/recovery_lab/enable_collision/blocking",
+                                    "/world/recovery_lab/entity/system/add",
+                                    "/world/recovery_lab/generate_world_sdf",
+                                    "/world/recovery_lab/get_parameter",
+                                    "/world/recovery_lab/gui/info",
+                                    "/world/recovery_lab/level/set_performer",
+                                    "/world/recovery_lab/light_config",
+                                    "/world/recovery_lab/light_config/blocking",
+                                    "/world/recovery_lab/list_parameters",
+                                    "/world/recovery_lab/playback/control",
+                                    "/world/recovery_lab/remove",
+                                    "/world/recovery_lab/remove/blocking",
+                                    "/world/recovery_lab/scene/graph",
+                                    "/world/recovery_lab/scene/info",
+                                    "/world/recovery_lab/set_parameter",
+                                    "/world/recovery_lab/set_physics",
+                                    "/world/recovery_lab/set_physics/blocking",
+                                    "/world/recovery_lab/set_pose",
+                                    "/world/recovery_lab/set_pose/blocking",
+                                    "/world/recovery_lab/set_pose_vector",
+                                    "/world/recovery_lab/set_pose_vector/blocking",
+                                    "/world/recovery_lab/set_spherical_coordinates",
+                                    "/world/recovery_lab/set_spherical_coordinates/blocking",
+                                    "/world/recovery_lab/state",
+                                    "/world/recovery_lab/state_async",
+                                    "/world/recovery_lab/system/info",
+                                    "/world/recovery_lab/visual_config",
+                                    "/world/recovery_lab/visual_config/blocking",
+                                    "/world/recovery_lab/wheel_slip",
+                                    "/world/recovery_lab/wheel_slip/blocking",
+                                    "/world/recovery_lab/wind_info"
+                                ],
+                                "missing_services": [],
+                                "message": "Required PX4 world services verified."
+                            },
+                            "stage": "initialization",
+                            "startup": {
+                                "success": true,
+                                "message": "Simulator processes launched.",
+                                "world_name": "recovery_lab",
+                                "world_file": "simulation/worlds/recovery_lab.sdf",
+                                "partition": "uav_agent_8e495b11928a4ddcba3d4f56ca3dcb74",
+                                "gazebo_pid": 9239,
+                                "px4_pid": 9275,
+                                "readiness": {
+                                    "success": true,
+                                    "world_name": "recovery_lab",
+                                    "required_services": [
+                                        "/world/recovery_lab/control",
+                                        "/world/recovery_lab/create",
+                                        "/world/recovery_lab/scene/info"
+                                    ],
+                                    "available_services": [
+                                        "/gazebo/resource_paths/add",
+                                        "/gazebo/resource_paths/get",
+                                        "/gazebo/resource_paths/resolve",
+                                        "/gazebo/worlds",
+                                        "/server_control",
+                                        "/world/recovery_lab/control",
+                                        "/world/recovery_lab/control/state",
+                                        "/world/recovery_lab/create",
+                                        "/world/recovery_lab/create/blocking",
+                                        "/world/recovery_lab/create_multiple",
+                                        "/world/recovery_lab/create_multiple/blocking",
+                                        "/world/recovery_lab/declare_parameter",
+                                        "/world/recovery_lab/disable_collision",
+                                        "/world/recovery_lab/disable_collision/blocking",
+                                        "/world/recovery_lab/enable_collision",
+                                        "/world/recovery_lab/enable_collision/blocking",
+                                        "/world/recovery_lab/entity/system/add",
+                                        "/world/recovery_lab/generate_world_sdf",
+                                        "/world/recovery_lab/get_parameter",
+                                        "/world/recovery_lab/gui/info",
+                                        "/world/recovery_lab/level/set_performer",
+                                        "/world/recovery_lab/light_config",
+                                        "/world/recovery_lab/light_config/blocking",
+                                        "/world/recovery_lab/list_parameters",
+                                        "/world/recovery_lab/playback/control",
+                                        "/world/recovery_lab/remove",
+                                        "/world/recovery_lab/remove/blocking",
+                                        "/world/recovery_lab/scene/graph",
+                                        "/world/recovery_lab/scene/info",
+                                        "/world/recovery_lab/set_parameter",
+                                        "/world/recovery_lab/set_physics",
+                                        "/world/recovery_lab/set_physics/blocking",
+                                        "/world/recovery_lab/set_pose",
+                                        "/world/recovery_lab/set_pose/blocking",
+                                        "/world/recovery_lab/set_pose_vector",
+                                        "/world/recovery_lab/set_pose_vector/blocking",
+                                        "/world/recovery_lab/set_spherical_coordinates",
+                                        "/world/recovery_lab/set_spherical_coordinates/blocking",
+                                        "/world/recovery_lab/state",
+                                        "/world/recovery_lab/state_async",
+                                        "/world/recovery_lab/system/info",
+                                        "/world/recovery_lab/visual_config",
+                                        "/world/recovery_lab/visual_config/blocking",
+                                        "/world/recovery_lab/wheel_slip",
+                                        "/world/recovery_lab/wheel_slip/blocking",
+                                        "/world/recovery_lab/wind_info"
+                                    ],
+                                    "missing_services": [],
+                                    "message": "Required PX4 world services verified."
+                                },
+                                "stage": "startup"
+                            },
+                            "initialization": {
+                                "success": true,
+                                "stage": "initialization",
+                                "elapsed_seconds": 20.000301156000205,
+                                "message": "Initialization waiting period completed."
+                            }
+                        },
+                        "verification": {
+                            "success": true,
+                            "checks": {
+                                "initial_processes": {
+                                    "success": true
+                                },
+                                "world": {
+                                    "success": true,
+                                    "expected": "recovery_lab",
+                                    "actual": "recovery_lab",
+                                    "message": "Gazebo world control service verified."
+                                },
+                                "vehicle_identity": {
+                                    "success": true,
+                                    "expected": "x500_0",
+                                    "actual": "x500_0",
+                                    "available_models": [
+                                        "ground_plane",
+                                        "x500_0"
+                                    ],
+                                    "message": "Vehicle identity verified."
+                                },
+                                "vehicle_count": {
+                                    "success": true,
+                                    "expected": 1,
+                                    "actual": 1,
+                                    "model_type": "x500",
+                                    "vehicles": [
+                                        "x500_0"
+                                    ],
+                                    "message": "Vehicle count verified."
+                                },
+                                "px4_sensors": {
+                                    "success": true,
+                                    "required_sensors": [
+                                        "sensor_combined",
+                                        "sensor_accel",
+                                        "sensor_gyro",
+                                        "sensor_mag",
+                                        "sensor_baro",
+                                        "sensor_gnss"
+                                    ],
+                                    "successful_count": 6,
+                                    "failed_count": 0,
+                                    "failed_sensors": [],
+                                    "results": {
+                                        "sensor_combined": {
+                                            "success": true,
+                                            "sensor": "sensor_combined",
+                                            "first_timestamp": 25400000,
+                                            "second_timestamp": 26416000,
+                                            "timestamp_delta": 1016000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_combined",
+                                                "data_available": true,
+                                                "timestamp": 25400000,
+                                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 25400000 (0.000000 seconds ago)\n    gyro_rad: [0.00029, 0.00013, -0.00009]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [-0.00080, 0.00983, -9.80270]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_combined",
+                                                "data_available": true,
+                                                "timestamp": 26416000,
+                                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 26416000 (0.000000 seconds ago)\n    gyro_rad: [-0.00022, 0.00014, 0.00020]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00540, 0.00570, -9.80760]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_accel": {
+                                            "success": true,
+                                            "sensor": "sensor_accel",
+                                            "first_timestamp": 26428000,
+                                            "second_timestamp": 27444000,
+                                            "timestamp_delta": 1016000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_accel",
+                                                "data_available": true,
+                                                "timestamp": 26428000,
+                                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26428000 (0.000000 seconds ago)\n    timestamp_sample: 26428000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00972\n    y: -0.00684\n    z: -9.79724\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_accel",
+                                                "data_available": true,
+                                                "timestamp": 27444000,
+                                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 27444000 (0.000000 seconds ago)\n    timestamp_sample: 27444000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00199\n    y: 0.00141\n    z: -9.80092\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_gyro": {
+                                            "success": true,
+                                            "sensor": "sensor_gyro",
+                                            "first_timestamp": 27456000,
+                                            "second_timestamp": 28472000,
+                                            "timestamp_delta": 1016000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gyro",
+                                                "data_available": true,
+                                                "timestamp": 27456000,
+                                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27456000 (0.000000 seconds ago)\n    timestamp_sample: 27456000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00091\n    y: 0.00132\n    z: 0.00094\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gyro",
+                                                "data_available": true,
+                                                "timestamp": 28472000,
+                                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 28472000 (0.000000 seconds ago)\n    timestamp_sample: 28472000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00080\n    y: 0.00100\n    z: -0.00002\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_mag": {
+                                            "success": true,
+                                            "sensor": "sensor_mag",
+                                            "first_timestamp": 28480000,
+                                            "second_timestamp": 29492000,
+                                            "timestamp_delta": 1012000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_mag",
+                                                "data_available": true,
+                                                "timestamp": 28480000,
+                                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 28480000 (0.004000 seconds ago)\n    timestamp_sample: 28480000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.00923\n    y: -0.21630\n    z: 0.43143\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_mag",
+                                                "data_available": true,
+                                                "timestamp": 29492000,
+                                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 29492000 (0.004000 seconds ago)\n    timestamp_sample: 29492000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01137\n    y: -0.21430\n    z: 0.42608\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_baro": {
+                                            "success": true,
+                                            "sensor": "sensor_baro",
+                                            "first_timestamp": 29500000,
+                                            "second_timestamp": 30520000,
+                                            "timestamp_delta": 1020000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_baro",
+                                                "data_available": true,
+                                                "timestamp": 29500000,
+                                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 29500000 (0.008000 seconds ago)\n    timestamp_sample: 29500000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101325.44531\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_baro",
+                                                "data_available": true,
+                                                "timestamp": 30520000,
+                                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 30520000 (0.000000 seconds ago)\n    timestamp_sample: 30520000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101320.87500\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        },
+                                        "sensor_gnss": {
+                                            "success": true,
+                                            "sensor": "sensor_gnss",
+                                            "first_timestamp": 30500000,
+                                            "second_timestamp": 31536000,
+                                            "timestamp_delta": 1036000,
+                                            "timestamp_increasing": true,
+                                            "first_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gnss",
+                                                "data_available": true,
+                                                "timestamp": 30500000,
+                                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 30500000 (0.032000 seconds ago)\n    timestamp_sample: 30500000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.210957\n    altitude_ellipsoid: 488.210957\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.05675\n    vel_north: -0.02009\n    vel_east: 0.05307\n    vel_down: -0.06955\n    course: 1.93262\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "second_sample": {
+                                                "success": true,
+                                                "sensor": "sensor_gnss",
+                                                "data_available": true,
+                                                "timestamp": 31536000,
+                                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 31536000 (0.012000 seconds ago)\n    timestamp_sample: 31536000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.214691\n    altitude_ellipsoid: 488.214691\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01317\n    vel_north: -0.01190\n    vel_east: -0.00564\n    vel_down: -0.02477\n    course: -2.69877\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                                "message": "Sensor data available."
+                                            },
+                                            "message": "Sensor updates verified."
+                                        }
+                                    },
+                                    "message": "Required sensor updates verified."
+                                },
+                                "final_processes": {
+                                    "success": true
+                                }
+                            },
+                            "failed_checks": [],
+                            "message": "Simulation verification passed.",
+                            "stage": "verification"
+                        },
+                        "repair": {
+                            "status": "success",
+                            "message": "No repair needed."
+                        }
+                    }
+                ],
+                "planning_history": [
+                    {
+                        "attempt": 1,
+                        "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"recovery_lab\", \"headless\": true, \"readiness_timeout\": 30}}]}",
+                        "success": true,
+                        "error": null
+                    }
+                ]
+            },
+            "simulation_state": {
+                "world_name": "recovery_lab",
+                "vehicles": [
+                    "x500_0"
+                ],
+                "running": true
+            },
+            "simulation_status": {
+                "world_name": "recovery_lab",
+                "world_file": "simulation/worlds/recovery_lab.sdf",
+                "partition": "uav_agent_8e495b11928a4ddcba3d4f56ca3dcb74",
+                "running": true,
+                "gazebo": {
+                    "status": "running",
+                    "running": true,
+                    "pid": 9239,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "running",
+                    "running": true,
+                    "pid": 9275,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "checks": {
+                "expected_agent_outcome": true,
+                "expected_iteration_count": true,
+                "expected_llm_calls": true,
+                "expected_startup_attempts": true,
+                "execution_history_complete": true,
+                "first_failure_preserved": true,
+                "final_configuration_correct": true,
+                "first_attempt_retry": true,
+                "final_attempt_success": true,
+                "runtime_verification_success": true,
+                "correct_world": true,
+                "correct_vehicle": true,
+                "verified_state_running": true,
+                "gazebo_running": true,
+                "px4_running": true,
+                "failure_evidence_sent_to_llm": true,
+                "original_task_preserved": true,
+                "previous_action_provided": true
+            },
+            "error": null,
+            "cleanup_error": null,
+            "execution_seconds": 39.42665992599996,
+            "final_status": {
+                "world_name": null,
+                "world_file": null,
+                "partition": "uav_agent_8e495b11928a4ddcba3d4f56ca3dcb74",
+                "running": false,
+                "gazebo": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "px4": {
+                    "status": "not_started",
+                    "running": false,
+                    "pid": null,
+                    "exit_code": null
+                },
+                "unexpected_termination": false
+            },
+            "final_state": {
+                "world_name": "recovery_lab",
+                "vehicles": [
+                    "x500_0"
+                ],
+                "running": false
+            },
+            "cleanup_success": true,
+            "startup_attempts": 2,
+            "llm_calls": 2,
+            "llm_messages": [
+                [
+                    {
+                        "role": "system",
+                        "content": "You are a UAV simulation planning agent.\nConvert the user's request into a structured simulation plan.\nReturn only valid JSON.\nGenerate exactly one action.\nEach action must be a JSON object, not a string.\nThe only supported tool is create_uav_simulation.\nEach action must contain a tool field and an inputs object.\n\nThe simulation uses Gazebo and PX4 and contains exactly one X500 UAV.\n\nSupported inputs:\n- world_name: required string containing only letters, numbers and underscores.\n- headless: optional boolean, default true.\n- readiness_timeout: optional positive number no greater than 120, default 30 seconds.\n\nIf the user requests a graphical interface, set headless to false.\nIf the user requests no graphical interface, set headless to true.\nDo not generate unsupported input fields.\n\nExample user request:\nCreate a UAV simulation called example_world with a graphical interface.\n\nExample correct response:\n{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"example_world\", \"headless\": false}}]}\n\nUse the world name requested by the user, not the example world name."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Create a headless UAV simulation called recovery_lab."
+                    }
+                ],
+                [
+                    {
+                        "role": "system",
+                        "content": "You are a UAV simulation execution repair agent. Analyze the failed simulation action and its execution feedback. Generate a corrected simulation plan. Preserve the user's original intention. Return only valid JSON. Generate exactly one action. The supported tool is create_uav_simulation. Each action must be a JSON object containing a tool field and an inputs object. The simulation uses Gazebo and PX4 and contains exactly one X500 UAV. The inputs object must contain a world_name string using only letters, numbers and underscores. Headless is an optional boolean named headless and defaults to true. Set headless to false when a graphical interface is requested. The readiness_timeout input is an optional positive number no greater than 120 seconds and defaults to 30 seconds. Do not generate unsupported input fields. Do not claim that execution succeeded."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Original task:\nCreate a headless UAV simulation called recovery_lab.\n\nPrevious action:\n{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"recovery_lab\", \"headless\": true, \"readiness_timeout\": 30}}\n\nTool observation:\n{\"success\": false, \"stage\": \"startup\", \"world_name\": \"recovery_lab\", \"message\": \"Controlled first-attempt startup failure.\", \"cleanup_errors\": []}\n\nVerification result:\n{\"success\": false, \"stage\": \"verification\", \"expected\": \"recovery_lab\", \"actual\": null, \"checks\": {}, \"failed_checks\": [], \"skipped\": true, \"message\": \"Verification skipped because startup or initialization failed.\"}\n\nCurrent simulation state:\n{\"world_name\": null, \"vehicles\": [], \"running\": false}\n\nGenerate a corrected plan based on the failure evidence."
+                    }
+                ]
+            ],
+            "duration_seconds": 39.6443446910007
+        }
+    ]
+}

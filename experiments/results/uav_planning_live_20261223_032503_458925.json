@@ -1,0 +1,45 @@
+{
+    "experiment": "enhanced_validation_feedback",
+    "success": false,
+    "results": [
+        {
+            "id": 7,
+            "name": "controlled_planning_failure",
+            "task": "Create a UAV simulation called repair_lab with a graphical interface.",
+            "expected": {
+                "world_name": "repair_lab",
+                "headless": false,
+                "readiness_timeout": 30
+            },
+            "controlled_failure": true,
+            "success": false,
+            "plan": null,
+            "evaluation": null,
+            "error": "Headless must be a boolean. Use the JSON literals true or false without quotation marks. For example, \"headless\": false is valid, but \"headless\": \"false\" is invalid.",
+            "planning_history": [
+                {
+                    "attempt": 1,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"repair_lab\", \"headless\": \"false\"}}]}",
+                    "success": false,
+                    "error": "Headless must be a boolean. Use the JSON literals true or false without quotation marks. For example, \"headless\": false is valid, but \"headless\": \"false\" is invalid."
+                },
+                {
+                    "attempt": 2,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"repair_lab\", \"headless\": \"false\"}}]}",
+                    "success": false,
+                    "error": "Headless must be a boolean. Use the JSON literals true or false without quotation marks. For example, \"headless\": false is valid, but \"headless\": \"false\" is invalid."
+                },
+                {
+                    "attempt": 3,
+                    "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"repair_lab\", \"headless\": \"false\"}}]}",
+                    "success": false,
+                    "error": "Headless must be a boolean. Use the JSON literals true or false without quotation marks. For example, \"headless\": false is valid, but \"headless\": \"false\" is invalid."
+                }
+            ],
+            "planning_attempts": 3,
+            "planning_repairs": 2,
+            "duration_seconds": 3.8659096920000593,
+            "simulation_running": false
+        }
+    ]
+}

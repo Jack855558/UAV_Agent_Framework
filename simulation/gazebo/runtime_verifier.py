@@ -197,7 +197,6 @@ class GazeboRuntimeVerifier:
             )
         }
 
-
     def parse_model_output(self, output):
 
         models = []
