@@ -5,7 +5,9 @@ from agent.planner import PlanParser, PlanValidator
 from agent.repair import RepairPromptBuilder, ExecutionRepairPromptBuilder
 from simulation.gazebo.world_tool import RealGazeboWorldTool
 from simulation.uav_simulation_tool import UAVSimulationTool
+from agent.repair import build_tool_instructions
 from copy import deepcopy
+from verification.task_verifier import TaskVerifier
 
 
 class AgentLoop:
@@ -42,6 +44,7 @@ class AgentLoop:
         self.llm_adapter = llm_adapter
         self.plan_parser = PlanParser()
         self.plan_validator = PlanValidator()
+        self.task_verifier = TaskVerifier()
 
         if simulation_mode not in ("mock", "real", "uav"):
 
@@ -145,47 +148,51 @@ class AgentLoop:
     
     def build_planning_system_prompt(self):
 
+        
         if self.simulation_mode == "uav":
 
             return (
                 "You are a UAV simulation planning agent.\n"
                 "Convert the user's request into a structured "
                 "simulation plan.\n"
+
                 "Return only valid JSON.\n"
                 "Generate exactly one action.\n"
                 "Each action must be a JSON object, not a string.\n"
-                "The only supported tool is "
-                "create_uav_simulation.\n"
-                "Each action must contain a tool field and "
-                "an inputs object.\n"
-                "\n"
-                "The simulation uses Gazebo and PX4 and "
-                "contains exactly one X500 UAV.\n"
-                "\n"
-                "Supported inputs:\n"
-                "- world_name: required string containing "
-                "only letters, numbers and underscores.\n"
-                "- headless: optional boolean, default true.\n"
-                "- readiness_timeout: optional positive number "
-                "no greater than 120, default 30 seconds.\n"
-                "\n"
-                "If the user requests a graphical interface, "
-                "set headless to false.\n"
-                "If the user requests no graphical interface, "
-                "set headless to true.\n"
-                "Do not generate unsupported input fields.\n"
-                "\n"
+
+                + build_tool_instructions(
+                    "create_uav_simulation"
+                )
+
+                + "\n\n"
+
                 "Example user request:\n"
                 "Create a UAV simulation called example_world "
-                "with a graphical interface.\n"
-                "\n"
+                "with a graphical interface.\n\n"
+
                 "Example correct response:\n"
+
                 '{"actions": [{"tool": "create_uav_simulation", '
                 '"inputs": {"world_name": "example_world", '
-                '"headless": false}}]}\n'
-                "\n"
+                '"headless": false}}]}\n\n'
+
+                "Example multi-UAV request:\n"
+                "Create three UAVs ten feet apart "
+                "in a graphical simulation called swarm_lab.\n\n"
+
+                "Example correct response:\n"
+
+                '{"actions": [{"tool": "create_uav_simulation", '
+                '"inputs": {"world_name": "swarm_lab", '
+                '"vehicle_count": 3, '
+                '"spacing_m": 3.048, '
+                '"headless": false}}]}\n\n'
+
                 "Use the world name requested by the user, "
-                "not the example world name."
+                "not the example world name.\n"
+
+                "Preserve the requested number of UAVs "
+                "and their requested separation.\n"
             )
 
         return (
@@ -212,6 +219,16 @@ class AgentLoop:
         )
 
     def plan(self, task):
+
+        if self.simulation_mode == "uav":
+
+            requirements = (
+                self.task_verifier.extractor.extract(task)
+            )
+
+            self.task_verifier.validate_requirements(
+                requirements
+            )
 
         if self.llm_adapter is None:
 
@@ -248,7 +265,8 @@ class AgentLoop:
             try:
 
                 generated_plan = self.validate_plan_response(
-                    response
+                    response,
+                    task=task
                 )
 
                 self.record_planning_attempt(
@@ -313,14 +331,31 @@ class AgentLoop:
 
         return result
 
-    def validate_plan_response(self, response):
+    
+    def validate_plan_response(
+        self,
+        response,
+        task=None
+    ):
 
-        generated_plan = self.plan_parser.parse(response)
+        generated_plan = self.plan_parser.parse(
+            response
+        )
 
         self.plan_validator.validate(
             generated_plan,
             self.tool_registry.tools.keys()
         )
+
+        if (
+            self.simulation_mode == "uav"
+            and task is not None
+        ):
+
+            self.task_verifier.validate(
+                task,
+                generated_plan
+            )
 
         return generated_plan
 
@@ -361,7 +396,13 @@ class AgentLoop:
         print(f"Execution repair response: {response}")
 
         generated_plan = self.validate_plan_response(
-            response
+            response,
+            task=task
+        )
+
+        self.validate_execution_repair_requirements(
+            previous_action,
+            generated_plan["actions"][0]
         )
 
         return generated_plan["actions"]
@@ -402,8 +443,12 @@ class AgentLoop:
 
         return result
     
-    
-    def verify_uav_simulation(self, expected_name):
+    def verify_uav_simulation(
+        self,
+        expected_name,
+        expected_count=1,
+        expected_spacing=3.0
+    ):
 
         if self.simulation_mode != "uav":
 
@@ -411,9 +456,19 @@ class AgentLoop:
                 "UAV verification requires UAV simulation mode."
             )
 
-        result = self.uav_simulation_tool.verify(
-            expected_world=expected_name
-        )
+        if expected_count == 1 and expected_spacing == 3.0:
+
+            result = self.uav_simulation_tool.verify(
+                expected_world=expected_name
+            )
+
+        else:
+
+            result = self.uav_simulation_tool.verify(
+                expected_world=expected_name,
+                expected_count=expected_count,
+                expected_spacing=expected_spacing
+            )
 
         try:
 
@@ -611,6 +666,44 @@ class AgentLoop:
 
             raise
 
+    
+    def validate_execution_repair_requirements(
+        self,
+        previous_action,
+        revised_action
+    ):
+
+        if self.simulation_mode != "uav":
+            return
+
+        if revised_action["tool"] != previous_action["tool"]:
+
+            raise ValueError(
+                "Execution repair cannot change the tool."
+            )
+
+        previous = previous_action["inputs"]
+        revised = revised_action["inputs"]
+
+        protected_inputs = {
+            "world_name": None,
+            "vehicle_count": 1,
+            "spacing_m": 3.0,
+            "headless": True
+        }
+
+        for name, default in protected_inputs.items():
+
+            previous_value = previous.get(name, default)
+            revised_value = revised.get(name, default)
+
+            if previous_value != revised_value:
+
+                raise ValueError(
+                    "Execution repair cannot change "
+                    f"experiment requirement: {name}."
+                )
+
     def _run_task(self, task):
 
         self.cleanup_simulation()
@@ -696,9 +789,28 @@ class AgentLoop:
 
                     if observation.get("success") is True:
 
-                        verification = self.verify_uav_simulation(
-                            expected_name
-                        )
+                        inputs = action["inputs"]
+
+                        if (
+                            "vehicle_count" in inputs
+                            or "spacing_m" in inputs
+                        ):
+
+                            verification = self.verify_uav_simulation(
+                                expected_name,
+                                expected_count=inputs.get(
+                                    "vehicle_count", 1
+                                ),
+                                expected_spacing=inputs.get(
+                                    "spacing_m", 3.0
+                                )
+                            )
+
+                        else:
+
+                            verification = self.verify_uav_simulation(
+                                expected_name
+                            )
 
                     else:
 

@@ -4,6 +4,7 @@ import subprocess
 import signal
 import re
 import time
+import math
 
 class PX4ProcessManager:
 
@@ -11,32 +12,54 @@ class PX4ProcessManager:
         self,
         px4_directory=None,
         shutdown_timeout=10,
-        kill_timeout=5, 
-        environment_loader=None
+        kill_timeout=5,
+        environment_loader=None,
+        instance_id=0,
+        spawn_position=None
     ):
-        if shutdown_timeout <= 0:
 
+        if shutdown_timeout <= 0:
             raise ValueError(
                 "Shutdown timeout must be positive."
             )
 
         if kill_timeout <= 0:
-
             raise ValueError(
                 "Kill timeout must be positive."
             )
 
+        if type(instance_id) is not int or instance_id < 0:
+            raise ValueError(
+                "Instance ID must be a non-negative integer."
+            )
+
+        if spawn_position is not None:
+
+            if (
+                not isinstance(spawn_position, (list, tuple))
+                or len(spawn_position) != 3
+                or any(
+                    isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    or not math.isfinite(value)
+                    for value in spawn_position
+                )
+            ):
+                raise ValueError(
+                    "Spawn position must contain three finite coordinates."
+                )
+
+            spawn_position = tuple(spawn_position)
+
         self.shutdown_timeout = shutdown_timeout
-
         self.kill_timeout = kill_timeout
-
         self.environment_loader = environment_loader
 
-        if px4_directory is None:
+        self.instance_id = instance_id
+        self.spawn_position = spawn_position
 
-            px4_directory = (
-                Path.home() / "PX4-Autopilot"
-            )
+        if px4_directory is None:
+            px4_directory = Path.home() / "PX4-Autopilot"
 
         self.px4_directory = (
             Path(px4_directory).expanduser().resolve()
@@ -54,9 +77,14 @@ class PX4ProcessManager:
             / "px4"
         )
 
+        self.working_directory = (
+            self.build_directory
+            if instance_id == 0
+            else self.build_directory / f"instance_{instance_id}"
+        )
+
         self.process = None
 
-    
     def validate_installation(self):
 
         if not self.px4_directory.is_dir():
@@ -91,6 +119,7 @@ class PX4ProcessManager:
 
     
     
+    
     def build_standalone_environment(
         self,
         world_name,
@@ -114,24 +143,21 @@ class PX4ProcessManager:
             )
 
         environment["PX4_GZ_STANDALONE"] = "1"
-
         environment["PX4_SYS_AUTOSTART"] = "4001"
-
         environment["PX4_SIM_MODEL"] = "gz_x500"
-
         environment["PX4_GZ_WORLD"] = world_name
-
         environment["GZ_PARTITION"] = partition
 
-        environment.pop(
-            "PX4_GZ_MODEL_NAME",
-            None
-        )
+        environment.pop("PX4_GZ_MODEL_NAME", None)
+        environment.pop("PX4_GZ_MODEL_POSE", None)
 
-        environment.pop(
-            "PX4_GZ_MODEL_POSE",
-            None
-        )
+        if self.spawn_position is not None:
+
+            x, y, z = self.spawn_position
+
+            environment["PX4_GZ_MODEL_POSE"] = (
+                f"{x},{y},{z},0,0,0"
+            )
 
         return environment
 
@@ -282,6 +308,7 @@ class PX4ProcessManager:
         return self.process.pid
 
     
+    
     def start_standalone(
         self,
         world_name,
@@ -292,7 +319,6 @@ class PX4ProcessManager:
             self.is_running()
             or self.is_process_group_running()
         ):
-
             raise RuntimeError(
                 "PX4 is already running."
             )
@@ -310,6 +336,30 @@ class PX4ProcessManager:
             str(self.executable),
             "-d"
         ]
+
+        if self.instance_id != 0:
+
+            self.working_directory.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            startup_file = (
+                self.build_directory
+                / "etc"
+                / "init.d-posix"
+                / "rcS"
+            )
+
+            command.extend([
+                "-i",
+                str(self.instance_id),
+                "-w",
+                str(self.working_directory),
+                "-s",
+                str(startup_file),
+                str(self.build_directory / "etc")
+            ])
 
         self.process = subprocess.Popen(
             command,

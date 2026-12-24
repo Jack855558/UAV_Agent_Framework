@@ -78,9 +78,23 @@ class PX4RuntimeVerifier:
             )
 
         command = [
-            str(executable),
-            *arguments
+            str(executable)
         ]
+
+        instance_id = getattr(
+            self.process_manager,
+            "instance_id",
+            0
+        )
+
+        if instance_id != 0:
+
+            command.extend([
+                "--instance",
+                str(instance_id)
+            ])
+
+        command.extend(arguments)
 
         result = subprocess.run(
             command,

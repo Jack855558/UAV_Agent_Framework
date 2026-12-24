@@ -13,7 +13,7 @@ class UAVSimulationTool(Tool):
             name="create_uav_simulation",
             description=(
                 "Create a Gazebo and PX4 simulation "
-                "containing one X500 UAV."
+                "containing between one and five X500 UAVs."
             )
         )
 
@@ -23,13 +23,7 @@ class UAVSimulationTool(Tool):
             else SimulationCoordinator()
         )
 
-    def execute(self, inputs):
-
-        raise NotImplementedError(
-            "UAV simulation execution is not implemented yet."
-        )
-
-
+    
     def validate_inputs(self, inputs):
 
         if not isinstance(inputs, dict):
@@ -41,7 +35,9 @@ class UAVSimulationTool(Tool):
         allowed_inputs = {
             "world_name",
             "headless",
-            "readiness_timeout"
+            "readiness_timeout",
+            "vehicle_count",
+            "spacing_m"
         }
 
         if set(inputs) - allowed_inputs:
@@ -80,8 +76,7 @@ class UAVSimulationTool(Tool):
         if (
             isinstance(readiness_timeout, bool)
             or not isinstance(
-                readiness_timeout,
-                (int, float)
+                readiness_timeout, (int, float)
             )
             or not 0 < readiness_timeout <= 120
             or not math.isfinite(readiness_timeout)
@@ -92,20 +87,48 @@ class UAVSimulationTool(Tool):
                 "and no greater than 120 seconds."
             )
 
-        return {
+        vehicle_count = inputs.get("vehicle_count", 1)
+        spacing_m = inputs.get("spacing_m", 3.0)
+
+        if (
+            type(vehicle_count) is not int
+            or not 1 <= vehicle_count <= 3
+        ):
+
+            raise ValueError(
+                "Vehicle count must be between 1 and 3."
+            )
+
+        if (
+            isinstance(spacing_m, bool)
+            or not isinstance(spacing_m, (int, float))
+            or not math.isfinite(spacing_m)
+            or not 1 <= spacing_m <= 20
+        ):
+
+            raise ValueError(
+                "Spacing must be between 1 and 20 metres."
+            )
+
+        configuration = {
             "world_name": world_name,
             "headless": headless,
             "readiness_timeout": readiness_timeout
         }
+
+        if "vehicle_count" in inputs or "spacing_m" in inputs:
+
+            configuration["vehicle_count"] = vehicle_count
+            configuration["spacing_m"] = spacing_m
+
+        return configuration
 
 
     def execute(self, inputs):
 
         try:
 
-            configuration = self.validate_inputs(
-                inputs
-            )
+            configuration = self.validate_inputs(inputs)
 
         except ValueError as error:
 
@@ -115,15 +138,37 @@ class UAVSimulationTool(Tool):
                 "message": str(error)
             }
 
+        vehicle_count = configuration.get(
+            "vehicle_count", 1
+        )
+
+        spacing_m = configuration.get(
+            "spacing_m", 3.0
+        )
+
         try:
 
-            result = self.coordinator.start(
-                world_name=configuration["world_name"],
-                headless=configuration["headless"],
-                readiness_timeout=configuration[
-                    "readiness_timeout"
-                ]
-            )
+            if vehicle_count == 1:
+
+                result = self.coordinator.start(
+                    world_name=configuration["world_name"],
+                    headless=configuration["headless"],
+                    readiness_timeout=configuration[
+                        "readiness_timeout"
+                    ]
+                )
+
+            else:
+
+                result = self.coordinator.start_swarm(
+                    world_name=configuration["world_name"],
+                    vehicle_count=vehicle_count,
+                    spacing_m=spacing_m,
+                    headless=configuration["headless"],
+                    readiness_timeout=configuration[
+                        "readiness_timeout"
+                    ]
+                )
 
         except (ValueError, OSError, RuntimeError) as error:
 
@@ -143,12 +188,15 @@ class UAVSimulationTool(Tool):
         }
 
 
+    
     def verify(
         self,
         expected_world,
         required_topics=None,
         required_sensors=None,
-        sample_interval=1.0
+        sample_interval=1.0,
+        expected_count=1,
+        expected_spacing=3.0
     ):
 
         if (
@@ -169,15 +217,56 @@ class UAVSimulationTool(Tool):
 
         try:
 
-            result = self.coordinator.verify_simulation(
-                expected_world=expected_world,
-                expected_vehicle="x500_0",
-                expected_count=1,
-                model_type="x500",
-                required_topics=required_topics,
-                required_sensors=required_sensors,
-                sample_interval=sample_interval
-            )
+            self.validate_inputs({
+                "world_name": expected_world,
+                "vehicle_count": expected_count,
+                "spacing_m": expected_spacing
+            })
+
+            if expected_count == 1:
+
+                result = self.coordinator.verify_simulation(
+                    expected_world=expected_world,
+                    expected_vehicle="x500_0",
+                    expected_count=1,
+                    model_type="x500",
+                    required_topics=required_topics,
+                    required_sensors=required_sensors,
+                    sample_interval=sample_interval
+                )
+
+            else:
+
+                result = self.coordinator.verify_swarm(
+                    expected_world=expected_world,
+                    expected_count=expected_count,
+                    expected_spacing=expected_spacing,
+                    required_sensors=required_sensors,
+                    sample_interval=sample_interval
+                )
+
+                if required_topics is not None:
+
+                    topic_check = (
+                        self.coordinator.runtime_verifier
+                        .verify_required_topics(required_topics)
+                    )
+
+                    result["checks"]["gazebo_topics"] = (
+                        topic_check
+                    )
+
+                    if not topic_check["success"]:
+
+                        result["success"] = False
+
+                        result["failed_checks"].append(
+                            "gazebo_topics"
+                        )
+
+                        result["message"] = (
+                            "Swarm verification failed."
+                        )
 
         except (ValueError, OSError, RuntimeError) as error:
 
@@ -201,6 +290,10 @@ class UAVSimulationTool(Tool):
         return self.coordinator.is_running()
 
     def get_status(self):
+
+        if self.coordinator.vehicle_count > 1:
+
+            return self.coordinator.get_swarm_status()
 
         return self.coordinator.get_status()
 

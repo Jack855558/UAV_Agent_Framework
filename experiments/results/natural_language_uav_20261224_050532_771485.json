@@ -1,0 +1,38 @@
+{
+    "experiment": "natural_language_uav_execution",
+    "task": "Create three UAVs five metres apart in a graphical simulation called swarm_lab.",
+    "model": "qwen2.5:3b",
+    "success": false,
+    "agent_result": null,
+    "simulation_state": null,
+    "simulation_status": null,
+    "execution_seconds": 24.689819339999303,
+    "error": "Execution interrupted.",
+    "cleanup_success": true,
+    "cleanup_error": null,
+    "final_status": {
+        "world_name": null,
+        "world_file": null,
+        "partition": "uav_agent_954383712dad499dba3f54a0b77a7374",
+        "running": false,
+        "gazebo": {
+            "status": "not_started",
+            "running": false,
+            "pid": null,
+            "exit_code": null
+        },
+        "px4": {
+            "status": "not_started",
+            "running": false,
+            "pid": null,
+            "exit_code": null
+        },
+        "unexpected_termination": false
+    },
+    "final_state": {
+        "world_name": null,
+        "vehicles": [],
+        "running": false
+    },
+    "duration_seconds": 24.70116046399926
+}

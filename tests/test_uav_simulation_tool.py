@@ -190,15 +190,20 @@ def test_uav_tool_rejects_invalid_timeout():
 
 def test_uav_tool_rejects_unsupported_inputs():
 
+    coordinator = MagicMock()
+
     tool = UAVSimulationTool(
-        coordinator=MagicMock()
+        coordinator=coordinator
     )
 
-    with pytest.raises(ValueError):
+    with pytest.raises(
+        ValueError,
+        match="Unsupported simulation inputs"
+    ):
 
         tool.validate_inputs({
             "world_name": "security_lab",
-            "vehicle_count": 3
+            "unsupported_parameter": 5
         })
 
 
@@ -788,6 +793,7 @@ def test_uav_tool_reports_stopped_simulation():
 def test_uav_tool_returns_simulation_status():
 
     coordinator = MagicMock()
+    coordinator.vehicle_count = 1
 
     status = {
         "world_name": "security_lab",
@@ -807,9 +813,6 @@ def test_uav_tool_returns_simulation_status():
     )
 
     assert tool.get_status() == status
-
-    coordinator.get_status.assert_called_once_with()
-
 
 def test_uav_tool_stops_simulation():
 

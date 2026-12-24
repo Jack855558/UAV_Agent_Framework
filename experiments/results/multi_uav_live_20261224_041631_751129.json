@@ -1,0 +1,113 @@
+{
+    "experiment": "multi_uav_live_deployment",
+    "world_name": "multi_uav_lab",
+    "expected_count": 3,
+    "requested_spacing_m": 3.0,
+    "vehicles": {
+        "x500_0": {
+            "instance_id": 0,
+            "pid": 5718,
+            "requested_position": [
+                0.0,
+                0,
+                0
+            ]
+        },
+        "x500_1": {
+            "instance_id": 1,
+            "pid": 5986,
+            "requested_position": [
+                3.0,
+                0,
+                0
+            ]
+        }
+    },
+    "checks": {
+        "gazebo_readiness": {
+            "success": true,
+            "world_name": "multi_uav_lab",
+            "required_services": [
+                "/world/multi_uav_lab/control",
+                "/world/multi_uav_lab/create",
+                "/world/multi_uav_lab/scene/info"
+            ],
+            "available_services": [
+                "/gazebo/resource_paths/add",
+                "/gazebo/resource_paths/get",
+                "/gazebo/resource_paths/resolve",
+                "/gazebo/worlds",
+                "/gui/camera/view_control",
+                "/gui/camera/view_control/reference_visual",
+                "/gui/camera/view_control/sensitivity",
+                "/gui/copy",
+                "/gui/follow",
+                "/gui/follow/offset",
+                "/gui/move_to",
+                "/gui/move_to/pose",
+                "/gui/paste",
+                "/gui/screenshot",
+                "/gui/view/collisions",
+                "/gui/view/com",
+                "/gui/view/frames",
+                "/gui/view/inertia",
+                "/gui/view/joints",
+                "/gui/view/transparent",
+                "/gui/view/wireframes",
+                "/marker",
+                "/marker/list",
+                "/marker_array",
+                "/server_control",
+                "/world/multi_uav_lab/control",
+                "/world/multi_uav_lab/control/state",
+                "/world/multi_uav_lab/create",
+                "/world/multi_uav_lab/create/blocking",
+                "/world/multi_uav_lab/create_multiple",
+                "/world/multi_uav_lab/create_multiple/blocking",
+                "/world/multi_uav_lab/declare_parameter",
+                "/world/multi_uav_lab/disable_collision",
+                "/world/multi_uav_lab/disable_collision/blocking",
+                "/world/multi_uav_lab/enable_collision",
+                "/world/multi_uav_lab/enable_collision/blocking",
+                "/world/multi_uav_lab/entity/system/add",
+                "/world/multi_uav_lab/generate_world_sdf",
+                "/world/multi_uav_lab/get_parameter",
+                "/world/multi_uav_lab/gui/info",
+                "/world/multi_uav_lab/level/set_performer",
+                "/world/multi_uav_lab/light_config",
+                "/world/multi_uav_lab/light_config/blocking",
+                "/world/multi_uav_lab/list_parameters",
+                "/world/multi_uav_lab/playback/control",
+                "/world/multi_uav_lab/remove",
+                "/world/multi_uav_lab/remove/blocking",
+                "/world/multi_uav_lab/scene/graph",
+                "/world/multi_uav_lab/scene/info",
+                "/world/multi_uav_lab/set_parameter",
+                "/world/multi_uav_lab/set_physics",
+                "/world/multi_uav_lab/set_physics/blocking",
+                "/world/multi_uav_lab/set_pose",
+                "/world/multi_uav_lab/set_pose/blocking",
+                "/world/multi_uav_lab/set_pose_vector",
+                "/world/multi_uav_lab/set_pose_vector/blocking",
+                "/world/multi_uav_lab/set_spherical_coordinates",
+                "/world/multi_uav_lab/set_spherical_coordinates/blocking",
+                "/world/multi_uav_lab/state",
+                "/world/multi_uav_lab/state_async",
+                "/world/multi_uav_lab/system/info",
+                "/world/multi_uav_lab/visual_config",
+                "/world/multi_uav_lab/visual_config/blocking",
+                "/world/multi_uav_lab/wheel_slip",
+                "/world/multi_uav_lab/wheel_slip/blocking",
+                "/world/multi_uav_lab/wind_info"
+            ],
+            "missing_services": [],
+            "message": "Required PX4 world services verified."
+        }
+    },
+    "success": false,
+    "cleanup_success": true,
+    "cleanup_errors": [],
+    "error": "A PX4 instance terminated during deployment.",
+    "gazebo_pid": 5633,
+    "duration_seconds": 10.5009637510002
+}

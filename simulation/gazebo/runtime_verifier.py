@@ -2,7 +2,7 @@ import os
 import subprocess
 import time
 import re
-
+import math
 
 class GazeboRuntimeVerifier:
 
@@ -545,3 +545,179 @@ class GazeboRuntimeVerifier:
             time.sleep(
                 min(poll_interval, remaining)
             )
+
+    
+    def parse_model_position(self, output, expected_name):
+
+        pattern = (
+            r"Model:\s*\[\d+\]\s*"
+            r"- Name:\s*(\S+)\s*"
+            r"- Pose \[ XYZ \(m\) \] \[ RPY \(rad\) \]:\s*"
+            r"\[([^\]]+)\]"
+        )
+
+        match = re.search(pattern, output)
+
+        if match is None:
+            raise ValueError("Model position not found.")
+
+        if match.group(1) != expected_name:
+            raise ValueError("Unexpected model identity.")
+
+        coordinates = tuple(
+            float(value)
+            for value in match.group(2).split()
+        )
+
+        if (
+            len(coordinates) != 3
+            or not all(
+                math.isfinite(value)
+                for value in coordinates
+            )
+        ):
+            raise ValueError("Invalid model coordinates.")
+
+        return {
+            "x": coordinates[0],
+            "y": coordinates[1],
+            "z": coordinates[2]
+        }
+
+
+    def get_model_position(self, vehicle_name):
+
+        if (
+            not isinstance(vehicle_name, str)
+            or not re.fullmatch(
+                r"[A-Za-z0-9_]+",
+                vehicle_name
+            )
+        ):
+            raise ValueError("Invalid vehicle name.")
+
+        environment = os.environ.copy()
+
+        if self.partition is not None:
+            environment["GZ_PARTITION"] = self.partition
+
+        result = subprocess.run(
+            [
+                "gz",
+                "model",
+                "-m",
+                vehicle_name,
+                "--pose"
+            ],
+            capture_output=True,
+            text=True,
+            timeout=self.command_timeout,
+            check=True,
+            env=environment
+        )
+
+        return self.parse_model_position(
+            result.stdout,
+            vehicle_name
+        )
+
+
+    def verify_vehicle_spacing(
+        self,
+        vehicle_names,
+        expected_spacing,
+        tolerance=0.1
+    ):
+
+        if (
+            not isinstance(vehicle_names, (list, tuple))
+            or not vehicle_names
+            or any(
+                not isinstance(name, str)
+                or not name.strip()
+                for name in vehicle_names
+            )
+            or len(set(vehicle_names)) != len(vehicle_names)
+        ):
+            raise ValueError("Invalid vehicle names.")
+
+        for value in (expected_spacing, tolerance):
+
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value <= 0
+            ):
+                raise ValueError(
+                    "Spacing and tolerance must be positive."
+                )
+
+        positions = {}
+        measurements = []
+
+        try:
+
+            for name in vehicle_names:
+
+                positions[name] = self.get_model_position(
+                    name
+                )
+
+        except (
+            ValueError,
+            OSError,
+            subprocess.SubprocessError
+        ) as error:
+
+            return {
+                "success": False,
+                "positions": positions,
+                "measurements": measurements,
+                "message": str(error)
+            }
+
+        for i, first in enumerate(vehicle_names):
+
+            for j in range(i + 1, len(vehicle_names)):
+
+                second = vehicle_names[j]
+
+                a = positions[first]
+                b = positions[second]
+
+                actual = math.hypot(
+                    b["x"] - a["x"],
+                    b["y"] - a["y"]
+                )
+
+                expected = (j - i) * expected_spacing
+
+                error = abs(actual - expected)
+
+                measurements.append({
+                    "first": first,
+                    "second": second,
+                    "expected_m": expected,
+                    "actual_m": actual,
+                    "error_m": error,
+                    "success": error <= tolerance
+                })
+
+        success = all(
+            item["success"]
+            for item in measurements
+        )
+
+        return {
+            "success": success,
+            "expected_spacing_m": expected_spacing,
+            "tolerance_m": tolerance,
+            "positions": positions,
+            "measurements": measurements,
+            "message": (
+                "Vehicle spacing verified."
+                if success
+                else "Vehicle spacing mismatch."
+            )
+        }

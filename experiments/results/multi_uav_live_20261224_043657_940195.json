@@ -1,0 +1,709 @@
+{
+    "experiment": "multi_uav_live_deployment",
+    "world_name": "multi_uav_lab",
+    "expected_count": 3,
+    "requested_spacing_m": 3.0,
+    "vehicles": {
+        "x500_0": {
+            "instance_id": 0,
+            "pid": 11422,
+            "requested_position": [
+                0.0,
+                0,
+                0
+            ],
+            "identity": {
+                "success": true,
+                "expected": "x500_0",
+                "actual": "x500_0",
+                "available_models": [
+                    "ground_plane",
+                    "x500_0",
+                    "x500_1",
+                    "x500_2"
+                ],
+                "message": "Vehicle identity verified."
+            },
+            "sensors": {
+                "success": true,
+                "required_sensors": [
+                    "sensor_combined",
+                    "sensor_accel",
+                    "sensor_gyro",
+                    "sensor_mag",
+                    "sensor_baro",
+                    "sensor_gnss"
+                ],
+                "successful_count": 6,
+                "failed_count": 0,
+                "failed_sensors": [],
+                "results": {
+                    "sensor_combined": {
+                        "success": true,
+                        "sensor": "sensor_combined",
+                        "first_timestamp": 34308000,
+                        "second_timestamp": 35312000,
+                        "timestamp_delta": 1004000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "data_available": true,
+                            "timestamp": 34308000,
+                            "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 34308000 (0.004000 seconds ago)\n    gyro_rad: [-0.00036, -0.00031, -0.00010]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00131, 0.00358, -9.79740]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "data_available": true,
+                            "timestamp": 35312000,
+                            "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 35312000 (0.004000 seconds ago)\n    gyro_rad: [-0.00017, 0.00052, -0.00003]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [-0.00471, 0.00343, -9.79076]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_accel": {
+                        "success": true,
+                        "sensor": "sensor_accel",
+                        "first_timestamp": 35324000,
+                        "second_timestamp": 36324000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "data_available": true,
+                            "timestamp": 35324000,
+                            "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 35324000 (0.000000 seconds ago)\n    timestamp_sample: 35324000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00357\n    y: 0.01488\n    z: -9.79623\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "data_available": true,
+                            "timestamp": 36324000,
+                            "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 36324000 (0.000000 seconds ago)\n    timestamp_sample: 36324000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00238\n    y: -0.00852\n    z: -9.80714\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_gyro": {
+                        "success": true,
+                        "sensor": "sensor_gyro",
+                        "first_timestamp": 36328000,
+                        "second_timestamp": 37340000,
+                        "timestamp_delta": 1012000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "data_available": true,
+                            "timestamp": 36328000,
+                            "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 36328000 (0.000000 seconds ago)\n    timestamp_sample: 36328000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00055\n    y: 0.00063\n    z: 0.00075\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "data_available": true,
+                            "timestamp": 37340000,
+                            "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 37340000 (0.000000 seconds ago)\n    timestamp_sample: 37340000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00032\n    y: 0.00070\n    z: -0.00068\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_mag": {
+                        "success": true,
+                        "sensor": "sensor_mag",
+                        "first_timestamp": 37340000,
+                        "second_timestamp": 38340000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "data_available": true,
+                            "timestamp": 37340000,
+                            "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 37340000 (0.008000 seconds ago)\n    timestamp_sample: 37340000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01376\n    y: -0.21340\n    z: 0.42586\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "data_available": true,
+                            "timestamp": 38340000,
+                            "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 38340000 (0.000000 seconds ago)\n    timestamp_sample: 38340000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01132\n    y: -0.22187\n    z: 0.43118\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_baro": {
+                        "success": true,
+                        "sensor": "sensor_baro",
+                        "first_timestamp": 38340000,
+                        "second_timestamp": 39340000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "data_available": true,
+                            "timestamp": 38340000,
+                            "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 38340000 (0.012000 seconds ago)\n    timestamp_sample: 38340000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101324.39844\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "data_available": true,
+                            "timestamp": 39340000,
+                            "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 39340000 (0.008000 seconds ago)\n    timestamp_sample: 39340000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101322.52344\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_gnss": {
+                        "success": true,
+                        "sensor": "sensor_gnss",
+                        "first_timestamp": 39336000,
+                        "second_timestamp": 40336000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "data_available": true,
+                            "timestamp": 39336000,
+                            "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 39336000 (0.020000 seconds ago)\n    timestamp_sample: 39336000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.198665\n    altitude_ellipsoid: 488.198665\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.00270\n    vel_north: 0.00262\n    vel_east: -0.00067\n    vel_down: 0.02857\n    course: -0.25091\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "data_available": true,
+                            "timestamp": 40336000,
+                            "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 40336000 (0.004000 seconds ago)\n    timestamp_sample: 40336000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.184575\n    altitude_ellipsoid: 488.184575\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.03388\n    vel_north: -0.03186\n    vel_east: -0.01152\n    vel_down: 0.00643\n    course: -2.79461\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    }
+                },
+                "message": "Required sensor updates verified."
+            },
+            "process_status": {
+                "status": "running",
+                "running": true,
+                "pid": 11422,
+                "exit_code": null
+            },
+            "success": true
+        },
+        "x500_1": {
+            "instance_id": 1,
+            "pid": 11718,
+            "requested_position": [
+                3.0,
+                0,
+                0
+            ],
+            "identity": {
+                "success": true,
+                "expected": "x500_1",
+                "actual": "x500_1",
+                "available_models": [
+                    "ground_plane",
+                    "x500_0",
+                    "x500_1",
+                    "x500_2"
+                ],
+                "message": "Vehicle identity verified."
+            },
+            "sensors": {
+                "success": true,
+                "required_sensors": [
+                    "sensor_combined",
+                    "sensor_accel",
+                    "sensor_gyro",
+                    "sensor_mag",
+                    "sensor_baro",
+                    "sensor_gnss"
+                ],
+                "successful_count": 6,
+                "failed_count": 0,
+                "failed_sensors": [],
+                "results": {
+                    "sensor_combined": {
+                        "success": true,
+                        "sensor": "sensor_combined",
+                        "first_timestamp": 40604000,
+                        "second_timestamp": 41596000,
+                        "timestamp_delta": 992000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "data_available": true,
+                            "timestamp": 40604000,
+                            "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 40604000 (0.000000 seconds ago)\n    gyro_rad: [0.00074, -0.00002, -0.00018]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00099, 0.00640, -9.80031]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "data_available": true,
+                            "timestamp": 41596000,
+                            "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 41596000 (0.004000 seconds ago)\n    gyro_rad: [0.00004, 0.00089, 0.00071]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00098, -0.00250, -9.78825]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_accel": {
+                        "success": true,
+                        "sensor": "sensor_accel",
+                        "first_timestamp": 41604000,
+                        "second_timestamp": 42612000,
+                        "timestamp_delta": 1008000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "data_available": true,
+                            "timestamp": 41604000,
+                            "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 41604000 (0.004000 seconds ago)\n    timestamp_sample: 41604000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00160\n    y: -0.00690\n    z: -9.78753\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "data_available": true,
+                            "timestamp": 42612000,
+                            "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 42612000 (0.000000 seconds ago)\n    timestamp_sample: 42612000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00166\n    y: 0.00472\n    z: -9.79942\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_gyro": {
+                        "success": true,
+                        "sensor": "sensor_gyro",
+                        "first_timestamp": 42616000,
+                        "second_timestamp": 43612000,
+                        "timestamp_delta": 996000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "data_available": true,
+                            "timestamp": 42616000,
+                            "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 42616000 (0.000000 seconds ago)\n    timestamp_sample: 42616000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00012\n    y: 0.00025\n    z: 0.00125\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "data_available": true,
+                            "timestamp": 43612000,
+                            "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 43612000 (0.000000 seconds ago)\n    timestamp_sample: 43612000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00106\n    y: 0.00119\n    z: 0.00065\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_mag": {
+                        "success": true,
+                        "sensor": "sensor_mag",
+                        "first_timestamp": 43620000,
+                        "second_timestamp": 44620000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "data_available": true,
+                            "timestamp": 43620000,
+                            "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 43620000 (0.000000 seconds ago)\n    timestamp_sample: 43620000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.00619\n    y: -0.21676\n    z: 0.42801\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "data_available": true,
+                            "timestamp": 44620000,
+                            "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 44620000 (0.000000 seconds ago)\n    timestamp_sample: 44620000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01036\n    y: -0.21511\n    z: 0.43126\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_baro": {
+                        "success": true,
+                        "sensor": "sensor_baro",
+                        "first_timestamp": 44620000,
+                        "second_timestamp": 45620000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "data_available": true,
+                            "timestamp": 44620000,
+                            "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 44620000 (0.000000 seconds ago)\n    timestamp_sample: 44620000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101320.77344\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "data_available": true,
+                            "timestamp": 45620000,
+                            "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 45620000 (0.008000 seconds ago)\n    timestamp_sample: 45620000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101321.12500\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_gnss": {
+                        "success": true,
+                        "sensor": "sensor_gnss",
+                        "first_timestamp": 45600000,
+                        "second_timestamp": 46600000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "data_available": true,
+                            "timestamp": 45600000,
+                            "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 45600000 (0.032000 seconds ago)\n    timestamp_sample: 45600000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546204\n    altitude_msl: 488.182903\n    altitude_ellipsoid: 488.182903\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01316\n    vel_north: -0.01310\n    vel_east: -0.00130\n    vel_down: -0.05283\n    course: -3.04279\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "data_available": true,
+                            "timestamp": 46600000,
+                            "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 46600000 (0.032000 seconds ago)\n    timestamp_sample: 46600000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546203\n    altitude_msl: 488.301074\n    altitude_ellipsoid: 488.301074\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01318\n    vel_north: -0.01198\n    vel_east: -0.00550\n    vel_down: 0.01463\n    course: -2.71127\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    }
+                },
+                "message": "Required sensor updates verified."
+            },
+            "process_status": {
+                "status": "running",
+                "running": true,
+                "pid": 11718,
+                "exit_code": null
+            },
+            "success": true
+        },
+        "x500_2": {
+            "instance_id": 2,
+            "pid": 12149,
+            "requested_position": [
+                6.0,
+                0,
+                0
+            ],
+            "identity": {
+                "success": true,
+                "expected": "x500_2",
+                "actual": "x500_2",
+                "available_models": [
+                    "ground_plane",
+                    "x500_0",
+                    "x500_1",
+                    "x500_2"
+                ],
+                "message": "Vehicle identity verified."
+            },
+            "sensors": {
+                "success": true,
+                "required_sensors": [
+                    "sensor_combined",
+                    "sensor_accel",
+                    "sensor_gyro",
+                    "sensor_mag",
+                    "sensor_baro",
+                    "sensor_gnss"
+                ],
+                "successful_count": 6,
+                "failed_count": 0,
+                "failed_sensors": [],
+                "results": {
+                    "sensor_combined": {
+                        "success": true,
+                        "sensor": "sensor_combined",
+                        "first_timestamp": 46936000,
+                        "second_timestamp": 47928000,
+                        "timestamp_delta": 992000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "data_available": true,
+                            "timestamp": 46936000,
+                            "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 46936000 (0.000000 seconds ago)\n    gyro_rad: [-0.00008, 0.00081, 0.00079]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00186, 0.00314, -9.80953]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "data_available": true,
+                            "timestamp": 47928000,
+                            "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 47928000 (0.012000 seconds ago)\n    gyro_rad: [-0.00044, 0.00010, -0.00025]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [-0.00672, -0.00675, -9.79820]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_accel": {
+                        "success": true,
+                        "sensor": "sensor_accel",
+                        "first_timestamp": 47944000,
+                        "second_timestamp": 48952000,
+                        "timestamp_delta": 1008000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "data_available": true,
+                            "timestamp": 47944000,
+                            "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 47944000 (0.000000 seconds ago)\n    timestamp_sample: 47944000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.01997\n    y: -0.00066\n    z: -9.79530\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "data_available": true,
+                            "timestamp": 48952000,
+                            "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 48952000 (0.000000 seconds ago)\n    timestamp_sample: 48952000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00475\n    y: -0.00129\n    z: -9.81719\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_gyro": {
+                        "success": true,
+                        "sensor": "sensor_gyro",
+                        "first_timestamp": 48956000,
+                        "second_timestamp": 49956000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "data_available": true,
+                            "timestamp": 48956000,
+                            "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 48956000 (0.000000 seconds ago)\n    timestamp_sample: 48956000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00019\n    y: -0.00020\n    z: -0.00122\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "data_available": true,
+                            "timestamp": 49956000,
+                            "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 49956000 (0.000000 seconds ago)\n    timestamp_sample: 49956000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00027\n    y: -0.00053\n    z: -0.00018\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_mag": {
+                        "success": true,
+                        "sensor": "sensor_mag",
+                        "first_timestamp": 49960000,
+                        "second_timestamp": 50960000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "data_available": true,
+                            "timestamp": 49960000,
+                            "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 49960000 (0.004000 seconds ago)\n    timestamp_sample: 49960000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01032\n    y: -0.21900\n    z: 0.42746\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "data_available": true,
+                            "timestamp": 50960000,
+                            "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 50960000 (0.008000 seconds ago)\n    timestamp_sample: 50960000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.00808\n    y: -0.21083\n    z: 0.43114\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_baro": {
+                        "success": true,
+                        "sensor": "sensor_baro",
+                        "first_timestamp": 50980000,
+                        "second_timestamp": 51980000,
+                        "timestamp_delta": 1000000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "data_available": true,
+                            "timestamp": 50980000,
+                            "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 50980000 (0.004000 seconds ago)\n    timestamp_sample: 50980000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101320.82031\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "data_available": true,
+                            "timestamp": 51980000,
+                            "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 51980000 (0.008000 seconds ago)\n    timestamp_sample: 51980000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101319.64844\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    },
+                    "sensor_gnss": {
+                        "success": true,
+                        "sensor": "sensor_gnss",
+                        "first_timestamp": 52000000,
+                        "second_timestamp": 52968000,
+                        "timestamp_delta": 968000,
+                        "timestamp_increasing": true,
+                        "first_sample": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "data_available": true,
+                            "timestamp": 52000000,
+                            "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 52000000 (0.004000 seconds ago)\n    timestamp_sample: 52000000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546243\n    altitude_msl: 488.223205\n    altitude_ellipsoid: 488.223205\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.02278\n    vel_north: 0.02206\n    vel_east: 0.00568\n    vel_down: -0.02250\n    course: 0.25194\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                            "message": "Sensor data available."
+                        },
+                        "second_sample": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "data_available": true,
+                            "timestamp": 52968000,
+                            "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 52968000 (0.028000 seconds ago)\n    timestamp_sample: 52968000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546243\n    altitude_msl: 488.210319\n    altitude_ellipsoid: 488.210319\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.03083\n    vel_north: -0.02148\n    vel_east: 0.02212\n    vel_down: 0.00502\n    course: 2.34139\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                            "message": "Sensor data available."
+                        },
+                        "message": "Sensor updates verified."
+                    }
+                },
+                "message": "Required sensor updates verified."
+            },
+            "process_status": {
+                "status": "running",
+                "running": true,
+                "pid": 12149,
+                "exit_code": null
+            },
+            "success": true
+        }
+    },
+    "checks": {
+        "gazebo_readiness": {
+            "success": true,
+            "world_name": "multi_uav_lab",
+            "required_services": [
+                "/world/multi_uav_lab/control",
+                "/world/multi_uav_lab/create",
+                "/world/multi_uav_lab/scene/info"
+            ],
+            "available_services": [
+                "/gazebo/resource_paths/add",
+                "/gazebo/resource_paths/get",
+                "/gazebo/resource_paths/resolve",
+                "/gazebo/worlds",
+                "/gui/camera/view_control",
+                "/gui/camera/view_control/reference_visual",
+                "/gui/camera/view_control/sensitivity",
+                "/gui/copy",
+                "/gui/follow",
+                "/gui/follow/offset",
+                "/gui/move_to",
+                "/gui/move_to/pose",
+                "/gui/paste",
+                "/gui/screenshot",
+                "/gui/view/collisions",
+                "/gui/view/com",
+                "/gui/view/frames",
+                "/gui/view/inertia",
+                "/gui/view/joints",
+                "/gui/view/transparent",
+                "/gui/view/wireframes",
+                "/marker",
+                "/marker/list",
+                "/marker_array",
+                "/server_control",
+                "/world/multi_uav_lab/control",
+                "/world/multi_uav_lab/control/state",
+                "/world/multi_uav_lab/create",
+                "/world/multi_uav_lab/create/blocking",
+                "/world/multi_uav_lab/create_multiple",
+                "/world/multi_uav_lab/create_multiple/blocking",
+                "/world/multi_uav_lab/declare_parameter",
+                "/world/multi_uav_lab/disable_collision",
+                "/world/multi_uav_lab/disable_collision/blocking",
+                "/world/multi_uav_lab/enable_collision",
+                "/world/multi_uav_lab/enable_collision/blocking",
+                "/world/multi_uav_lab/entity/system/add",
+                "/world/multi_uav_lab/generate_world_sdf",
+                "/world/multi_uav_lab/get_parameter",
+                "/world/multi_uav_lab/gui/info",
+                "/world/multi_uav_lab/level/set_performer",
+                "/world/multi_uav_lab/light_config",
+                "/world/multi_uav_lab/light_config/blocking",
+                "/world/multi_uav_lab/list_parameters",
+                "/world/multi_uav_lab/playback/control",
+                "/world/multi_uav_lab/remove",
+                "/world/multi_uav_lab/remove/blocking",
+                "/world/multi_uav_lab/scene/graph",
+                "/world/multi_uav_lab/scene/info",
+                "/world/multi_uav_lab/set_parameter",
+                "/world/multi_uav_lab/set_physics",
+                "/world/multi_uav_lab/set_physics/blocking",
+                "/world/multi_uav_lab/set_pose",
+                "/world/multi_uav_lab/set_pose/blocking",
+                "/world/multi_uav_lab/set_pose_vector",
+                "/world/multi_uav_lab/set_pose_vector/blocking",
+                "/world/multi_uav_lab/set_spherical_coordinates",
+                "/world/multi_uav_lab/set_spherical_coordinates/blocking",
+                "/world/multi_uav_lab/state",
+                "/world/multi_uav_lab/state_async",
+                "/world/multi_uav_lab/system/info",
+                "/world/multi_uav_lab/visual_config",
+                "/world/multi_uav_lab/visual_config/blocking",
+                "/world/multi_uav_lab/wheel_slip",
+                "/world/multi_uav_lab/wheel_slip/blocking",
+                "/world/multi_uav_lab/wind_info"
+            ],
+            "missing_services": [],
+            "message": "Required PX4 world services verified."
+        },
+        "world": {
+            "success": true,
+            "expected": "multi_uav_lab",
+            "actual": "multi_uav_lab",
+            "message": "Gazebo world control service verified."
+        },
+        "vehicle_count": {
+            "success": true,
+            "expected": 3,
+            "actual": 3,
+            "model_type": "x500",
+            "vehicles": [
+                "x500_0",
+                "x500_1",
+                "x500_2"
+            ],
+            "message": "Vehicle count verified."
+        },
+        "final_processes": {
+            "success": true
+        },
+        "independent_processes": {
+            "success": true,
+            "pids": [
+                11422,
+                11718,
+                12149
+            ]
+        }
+    },
+    "success": true,
+    "cleanup_success": true,
+    "cleanup_errors": [],
+    "error": null,
+    "gazebo_pid": 11336,
+    "duration_seconds": 309.1548197940001
+}

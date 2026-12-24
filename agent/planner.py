@@ -58,12 +58,15 @@ class PlanValidator:
         return True
 
     
+    
     def validate_uav_inputs(self, inputs):
 
         allowed_inputs = {
             "world_name",
             "headless",
-            "readiness_timeout"
+            "readiness_timeout",
+            "vehicle_count",
+            "spacing_m"
         }
 
         if set(inputs) - allowed_inputs:
@@ -88,7 +91,6 @@ class PlanValidator:
 
         headless = inputs.get("headless", True)
 
-        
         if not isinstance(headless, bool):
 
             raise ValueError(
@@ -107,8 +109,7 @@ class PlanValidator:
         if (
             isinstance(readiness_timeout, bool)
             or not isinstance(
-                readiness_timeout,
-                (int, float)
+                readiness_timeout, (int, float)
             )
             or not 0 < readiness_timeout <= 120
             or not math.isfinite(readiness_timeout)
@@ -117,4 +118,36 @@ class PlanValidator:
             raise ValueError(
                 "Readiness timeout must be positive "
                 "and no greater than 120 seconds."
+            )
+
+        vehicle_count = inputs.get(
+            "vehicle_count",
+            1
+        )
+
+        if (
+            type(vehicle_count) is not int
+            or not 1 <= vehicle_count <= 3
+        ):
+
+            raise ValueError(
+                "Vehicle count must be an integer "
+                "between 1 and 3."
+            )
+
+        spacing_m = inputs.get(
+            "spacing_m",
+            3.0
+        )
+
+        if (
+            isinstance(spacing_m, bool)
+            or not isinstance(spacing_m, (int, float))
+            or not math.isfinite(spacing_m)
+            or not 1 <= spacing_m <= 20
+        ):
+
+            raise ValueError(
+                "Spacing must be between "
+                "1 and 20 metres."
             )

@@ -1,0 +1,875 @@
+{
+    "experiment": "natural_language_uav_execution",
+    "task": "Create two uav drones 10 feet apart inside a graphical interface called test_world",
+    "model": "qwen2.5:3b",
+    "success": true,
+    "agent_result": {
+        "task": "Create two uav drones 10 feet apart inside a graphical interface called test_world",
+        "success": true,
+        "status": "success",
+        "iterations": 1,
+        "observation": {
+            "success": true,
+            "message": "Initialization waiting period completed.",
+            "world_name": "test_world",
+            "world_file": "simulation/worlds/test_world.sdf",
+            "partition": "uav_agent_e04d61026abd4728a62d9d326b008dc1",
+            "gazebo_pid": 4940,
+            "px4_pid": 5025,
+            "readiness": {
+                "success": true,
+                "world_name": "test_world",
+                "required_services": [
+                    "/world/test_world/control",
+                    "/world/test_world/create",
+                    "/world/test_world/scene/info"
+                ],
+                "available_services": [
+                    "/gazebo/resource_paths/add",
+                    "/gazebo/resource_paths/get",
+                    "/gazebo/resource_paths/resolve",
+                    "/gazebo/worlds",
+                    "/gui/camera/view_control",
+                    "/gui/camera/view_control/reference_visual",
+                    "/gui/camera/view_control/sensitivity",
+                    "/gui/copy",
+                    "/gui/follow",
+                    "/gui/follow/offset",
+                    "/gui/move_to",
+                    "/gui/move_to/pose",
+                    "/gui/paste",
+                    "/gui/screenshot",
+                    "/gui/view/collisions",
+                    "/gui/view/com",
+                    "/gui/view/frames",
+                    "/gui/view/inertia",
+                    "/gui/view/joints",
+                    "/gui/view/transparent",
+                    "/gui/view/wireframes",
+                    "/marker",
+                    "/marker/list",
+                    "/marker_array",
+                    "/server_control",
+                    "/world/test_world/control",
+                    "/world/test_world/control/state",
+                    "/world/test_world/create",
+                    "/world/test_world/create/blocking",
+                    "/world/test_world/create_multiple",
+                    "/world/test_world/create_multiple/blocking",
+                    "/world/test_world/declare_parameter",
+                    "/world/test_world/disable_collision",
+                    "/world/test_world/disable_collision/blocking",
+                    "/world/test_world/enable_collision",
+                    "/world/test_world/enable_collision/blocking",
+                    "/world/test_world/entity/system/add",
+                    "/world/test_world/generate_world_sdf",
+                    "/world/test_world/get_parameter",
+                    "/world/test_world/gui/info",
+                    "/world/test_world/level/set_performer",
+                    "/world/test_world/light_config",
+                    "/world/test_world/light_config/blocking",
+                    "/world/test_world/list_parameters",
+                    "/world/test_world/playback/control",
+                    "/world/test_world/remove",
+                    "/world/test_world/remove/blocking",
+                    "/world/test_world/scene/graph",
+                    "/world/test_world/scene/info",
+                    "/world/test_world/set_parameter",
+                    "/world/test_world/set_physics",
+                    "/world/test_world/set_physics/blocking",
+                    "/world/test_world/set_pose",
+                    "/world/test_world/set_pose/blocking",
+                    "/world/test_world/set_pose_vector",
+                    "/world/test_world/set_pose_vector/blocking",
+                    "/world/test_world/set_spherical_coordinates",
+                    "/world/test_world/set_spherical_coordinates/blocking",
+                    "/world/test_world/state",
+                    "/world/test_world/state_async",
+                    "/world/test_world/system/info",
+                    "/world/test_world/visual_config",
+                    "/world/test_world/visual_config/blocking",
+                    "/world/test_world/wheel_slip",
+                    "/world/test_world/wheel_slip/blocking",
+                    "/world/test_world/wind_info"
+                ],
+                "missing_services": [],
+                "message": "Required PX4 world services verified."
+            },
+            "stage": "initialization",
+            "startup": {
+                "success": true,
+                "message": "Simulator processes launched.",
+                "world_name": "test_world",
+                "world_file": "simulation/worlds/test_world.sdf",
+                "partition": "uav_agent_e04d61026abd4728a62d9d326b008dc1",
+                "gazebo_pid": 4940,
+                "px4_pid": 5025,
+                "readiness": {
+                    "success": true,
+                    "world_name": "test_world",
+                    "required_services": [
+                        "/world/test_world/control",
+                        "/world/test_world/create",
+                        "/world/test_world/scene/info"
+                    ],
+                    "available_services": [
+                        "/gazebo/resource_paths/add",
+                        "/gazebo/resource_paths/get",
+                        "/gazebo/resource_paths/resolve",
+                        "/gazebo/worlds",
+                        "/gui/camera/view_control",
+                        "/gui/camera/view_control/reference_visual",
+                        "/gui/camera/view_control/sensitivity",
+                        "/gui/copy",
+                        "/gui/follow",
+                        "/gui/follow/offset",
+                        "/gui/move_to",
+                        "/gui/move_to/pose",
+                        "/gui/paste",
+                        "/gui/screenshot",
+                        "/gui/view/collisions",
+                        "/gui/view/com",
+                        "/gui/view/frames",
+                        "/gui/view/inertia",
+                        "/gui/view/joints",
+                        "/gui/view/transparent",
+                        "/gui/view/wireframes",
+                        "/marker",
+                        "/marker/list",
+                        "/marker_array",
+                        "/server_control",
+                        "/world/test_world/control",
+                        "/world/test_world/control/state",
+                        "/world/test_world/create",
+                        "/world/test_world/create/blocking",
+                        "/world/test_world/create_multiple",
+                        "/world/test_world/create_multiple/blocking",
+                        "/world/test_world/declare_parameter",
+                        "/world/test_world/disable_collision",
+                        "/world/test_world/disable_collision/blocking",
+                        "/world/test_world/enable_collision",
+                        "/world/test_world/enable_collision/blocking",
+                        "/world/test_world/entity/system/add",
+                        "/world/test_world/generate_world_sdf",
+                        "/world/test_world/get_parameter",
+                        "/world/test_world/gui/info",
+                        "/world/test_world/level/set_performer",
+                        "/world/test_world/light_config",
+                        "/world/test_world/light_config/blocking",
+                        "/world/test_world/list_parameters",
+                        "/world/test_world/playback/control",
+                        "/world/test_world/remove",
+                        "/world/test_world/remove/blocking",
+                        "/world/test_world/scene/graph",
+                        "/world/test_world/scene/info",
+                        "/world/test_world/set_parameter",
+                        "/world/test_world/set_physics",
+                        "/world/test_world/set_physics/blocking",
+                        "/world/test_world/set_pose",
+                        "/world/test_world/set_pose/blocking",
+                        "/world/test_world/set_pose_vector",
+                        "/world/test_world/set_pose_vector/blocking",
+                        "/world/test_world/set_spherical_coordinates",
+                        "/world/test_world/set_spherical_coordinates/blocking",
+                        "/world/test_world/state",
+                        "/world/test_world/state_async",
+                        "/world/test_world/system/info",
+                        "/world/test_world/visual_config",
+                        "/world/test_world/visual_config/blocking",
+                        "/world/test_world/wheel_slip",
+                        "/world/test_world/wheel_slip/blocking",
+                        "/world/test_world/wind_info"
+                    ],
+                    "missing_services": [],
+                    "message": "Required PX4 world services verified."
+                },
+                "stage": "startup"
+            },
+            "initialization": {
+                "success": true,
+                "stage": "initialization",
+                "elapsed_seconds": 20.000176535000037,
+                "message": "Initialization waiting period completed."
+            }
+        },
+        "verification": {
+            "success": true,
+            "checks": {
+                "initial_processes": {
+                    "success": true
+                },
+                "world": {
+                    "success": true,
+                    "expected": "test_world",
+                    "actual": "test_world",
+                    "message": "Gazebo world control service verified."
+                },
+                "vehicle_identity": {
+                    "success": true,
+                    "expected": "x500_0",
+                    "actual": "x500_0",
+                    "available_models": [
+                        "ground_plane",
+                        "x500_0"
+                    ],
+                    "message": "Vehicle identity verified."
+                },
+                "vehicle_count": {
+                    "success": true,
+                    "expected": 1,
+                    "actual": 1,
+                    "model_type": "x500",
+                    "vehicles": [
+                        "x500_0"
+                    ],
+                    "message": "Vehicle count verified."
+                },
+                "px4_sensors": {
+                    "success": true,
+                    "required_sensors": [
+                        "sensor_combined",
+                        "sensor_accel",
+                        "sensor_gyro",
+                        "sensor_mag",
+                        "sensor_baro",
+                        "sensor_gnss"
+                    ],
+                    "successful_count": 6,
+                    "failed_count": 0,
+                    "failed_sensors": [],
+                    "results": {
+                        "sensor_combined": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "first_timestamp": 25352000,
+                            "second_timestamp": 26372000,
+                            "timestamp_delta": 1020000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_combined",
+                                "data_available": true,
+                                "timestamp": 25352000,
+                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 25352000 (0.008000 seconds ago)\n    gyro_rad: [0.00047, -0.00041, -0.00073]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00266, 0.00069, -9.79723]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_combined",
+                                "data_available": true,
+                                "timestamp": 26372000,
+                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 26372000 (0.000000 seconds ago)\n    gyro_rad: [-0.00102, -0.00054, -0.00007]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00228, -0.00441, -9.80178]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_accel": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "first_timestamp": 26380000,
+                            "second_timestamp": 27384000,
+                            "timestamp_delta": 1004000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_accel",
+                                "data_available": true,
+                                "timestamp": 26380000,
+                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26380000 (0.000000 seconds ago)\n    timestamp_sample: 26380000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00223\n    y: 0.00110\n    z: -9.79942\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_accel",
+                                "data_available": true,
+                                "timestamp": 27384000,
+                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 27384000 (0.000000 seconds ago)\n    timestamp_sample: 27384000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.01351\n    y: 0.00201\n    z: -9.80032\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_gyro": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "first_timestamp": 27396000,
+                            "second_timestamp": 28400000,
+                            "timestamp_delta": 1004000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_gyro",
+                                "data_available": true,
+                                "timestamp": 27396000,
+                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27396000 (0.000000 seconds ago)\n    timestamp_sample: 27396000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00019\n    y: -0.00090\n    z: -0.00051\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_gyro",
+                                "data_available": true,
+                                "timestamp": 28400000,
+                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 28400000 (0.000000 seconds ago)\n    timestamp_sample: 28400000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00119\n    y: -0.00140\n    z: -0.00045\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_mag": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "first_timestamp": 28400000,
+                            "second_timestamp": 29400000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_mag",
+                                "data_available": true,
+                                "timestamp": 28400000,
+                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 28400000 (0.004000 seconds ago)\n    timestamp_sample: 28400000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01261\n    y: -0.21664\n    z: 0.42424\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_mag",
+                                "data_available": true,
+                                "timestamp": 29400000,
+                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 29400000 (0.008000 seconds ago)\n    timestamp_sample: 29400000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01089\n    y: -0.21280\n    z: 0.43068\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_baro": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "first_timestamp": 29400000,
+                            "second_timestamp": 30400000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_baro",
+                                "data_available": true,
+                                "timestamp": 29400000,
+                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 29400000 (0.016000 seconds ago)\n    timestamp_sample: 29400000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101323.89062\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_baro",
+                                "data_available": true,
+                                "timestamp": 30400000,
+                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 30400000 (0.016000 seconds ago)\n    timestamp_sample: 30400000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101322.36719\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_gnss": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "first_timestamp": 30400000,
+                            "second_timestamp": 31436000,
+                            "timestamp_delta": 1036000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_gnss",
+                                "data_available": true,
+                                "timestamp": 30400000,
+                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 30400000 (0.024000 seconds ago)\n    timestamp_sample: 30400000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.187437\n    altitude_ellipsoid: 488.187437\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.02812\n    vel_north: -0.00489\n    vel_east: 0.02769\n    vel_down: 0.01566\n    course: 1.74573\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_gnss",
+                                "data_available": true,
+                                "timestamp": 31436000,
+                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 31436000 (0.012000 seconds ago)\n    timestamp_sample: 31436000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.182877\n    altitude_ellipsoid: 488.182877\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01187\n    vel_north: 0.00705\n    vel_east: -0.00955\n    vel_down: 0.03037\n    course: -0.93501\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        }
+                    },
+                    "message": "Required sensor updates verified."
+                },
+                "final_processes": {
+                    "success": true
+                }
+            },
+            "failed_checks": [],
+            "message": "Simulation verification passed.",
+            "stage": "verification"
+        },
+        "history": [
+            {
+                "iteration": 1,
+                "action": {
+                    "tool": "create_uav_simulation",
+                    "inputs": {
+                        "world_name": "test_world",
+                        "headless": false
+                    }
+                },
+                "observation": {
+                    "success": true,
+                    "message": "Initialization waiting period completed.",
+                    "world_name": "test_world",
+                    "world_file": "simulation/worlds/test_world.sdf",
+                    "partition": "uav_agent_e04d61026abd4728a62d9d326b008dc1",
+                    "gazebo_pid": 4940,
+                    "px4_pid": 5025,
+                    "readiness": {
+                        "success": true,
+                        "world_name": "test_world",
+                        "required_services": [
+                            "/world/test_world/control",
+                            "/world/test_world/create",
+                            "/world/test_world/scene/info"
+                        ],
+                        "available_services": [
+                            "/gazebo/resource_paths/add",
+                            "/gazebo/resource_paths/get",
+                            "/gazebo/resource_paths/resolve",
+                            "/gazebo/worlds",
+                            "/gui/camera/view_control",
+                            "/gui/camera/view_control/reference_visual",
+                            "/gui/camera/view_control/sensitivity",
+                            "/gui/copy",
+                            "/gui/follow",
+                            "/gui/follow/offset",
+                            "/gui/move_to",
+                            "/gui/move_to/pose",
+                            "/gui/paste",
+                            "/gui/screenshot",
+                            "/gui/view/collisions",
+                            "/gui/view/com",
+                            "/gui/view/frames",
+                            "/gui/view/inertia",
+                            "/gui/view/joints",
+                            "/gui/view/transparent",
+                            "/gui/view/wireframes",
+                            "/marker",
+                            "/marker/list",
+                            "/marker_array",
+                            "/server_control",
+                            "/world/test_world/control",
+                            "/world/test_world/control/state",
+                            "/world/test_world/create",
+                            "/world/test_world/create/blocking",
+                            "/world/test_world/create_multiple",
+                            "/world/test_world/create_multiple/blocking",
+                            "/world/test_world/declare_parameter",
+                            "/world/test_world/disable_collision",
+                            "/world/test_world/disable_collision/blocking",
+                            "/world/test_world/enable_collision",
+                            "/world/test_world/enable_collision/blocking",
+                            "/world/test_world/entity/system/add",
+                            "/world/test_world/generate_world_sdf",
+                            "/world/test_world/get_parameter",
+                            "/world/test_world/gui/info",
+                            "/world/test_world/level/set_performer",
+                            "/world/test_world/light_config",
+                            "/world/test_world/light_config/blocking",
+                            "/world/test_world/list_parameters",
+                            "/world/test_world/playback/control",
+                            "/world/test_world/remove",
+                            "/world/test_world/remove/blocking",
+                            "/world/test_world/scene/graph",
+                            "/world/test_world/scene/info",
+                            "/world/test_world/set_parameter",
+                            "/world/test_world/set_physics",
+                            "/world/test_world/set_physics/blocking",
+                            "/world/test_world/set_pose",
+                            "/world/test_world/set_pose/blocking",
+                            "/world/test_world/set_pose_vector",
+                            "/world/test_world/set_pose_vector/blocking",
+                            "/world/test_world/set_spherical_coordinates",
+                            "/world/test_world/set_spherical_coordinates/blocking",
+                            "/world/test_world/state",
+                            "/world/test_world/state_async",
+                            "/world/test_world/system/info",
+                            "/world/test_world/visual_config",
+                            "/world/test_world/visual_config/blocking",
+                            "/world/test_world/wheel_slip",
+                            "/world/test_world/wheel_slip/blocking",
+                            "/world/test_world/wind_info"
+                        ],
+                        "missing_services": [],
+                        "message": "Required PX4 world services verified."
+                    },
+                    "stage": "initialization",
+                    "startup": {
+                        "success": true,
+                        "message": "Simulator processes launched.",
+                        "world_name": "test_world",
+                        "world_file": "simulation/worlds/test_world.sdf",
+                        "partition": "uav_agent_e04d61026abd4728a62d9d326b008dc1",
+                        "gazebo_pid": 4940,
+                        "px4_pid": 5025,
+                        "readiness": {
+                            "success": true,
+                            "world_name": "test_world",
+                            "required_services": [
+                                "/world/test_world/control",
+                                "/world/test_world/create",
+                                "/world/test_world/scene/info"
+                            ],
+                            "available_services": [
+                                "/gazebo/resource_paths/add",
+                                "/gazebo/resource_paths/get",
+                                "/gazebo/resource_paths/resolve",
+                                "/gazebo/worlds",
+                                "/gui/camera/view_control",
+                                "/gui/camera/view_control/reference_visual",
+                                "/gui/camera/view_control/sensitivity",
+                                "/gui/copy",
+                                "/gui/follow",
+                                "/gui/follow/offset",
+                                "/gui/move_to",
+                                "/gui/move_to/pose",
+                                "/gui/paste",
+                                "/gui/screenshot",
+                                "/gui/view/collisions",
+                                "/gui/view/com",
+                                "/gui/view/frames",
+                                "/gui/view/inertia",
+                                "/gui/view/joints",
+                                "/gui/view/transparent",
+                                "/gui/view/wireframes",
+                                "/marker",
+                                "/marker/list",
+                                "/marker_array",
+                                "/server_control",
+                                "/world/test_world/control",
+                                "/world/test_world/control/state",
+                                "/world/test_world/create",
+                                "/world/test_world/create/blocking",
+                                "/world/test_world/create_multiple",
+                                "/world/test_world/create_multiple/blocking",
+                                "/world/test_world/declare_parameter",
+                                "/world/test_world/disable_collision",
+                                "/world/test_world/disable_collision/blocking",
+                                "/world/test_world/enable_collision",
+                                "/world/test_world/enable_collision/blocking",
+                                "/world/test_world/entity/system/add",
+                                "/world/test_world/generate_world_sdf",
+                                "/world/test_world/get_parameter",
+                                "/world/test_world/gui/info",
+                                "/world/test_world/level/set_performer",
+                                "/world/test_world/light_config",
+                                "/world/test_world/light_config/blocking",
+                                "/world/test_world/list_parameters",
+                                "/world/test_world/playback/control",
+                                "/world/test_world/remove",
+                                "/world/test_world/remove/blocking",
+                                "/world/test_world/scene/graph",
+                                "/world/test_world/scene/info",
+                                "/world/test_world/set_parameter",
+                                "/world/test_world/set_physics",
+                                "/world/test_world/set_physics/blocking",
+                                "/world/test_world/set_pose",
+                                "/world/test_world/set_pose/blocking",
+                                "/world/test_world/set_pose_vector",
+                                "/world/test_world/set_pose_vector/blocking",
+                                "/world/test_world/set_spherical_coordinates",
+                                "/world/test_world/set_spherical_coordinates/blocking",
+                                "/world/test_world/state",
+                                "/world/test_world/state_async",
+                                "/world/test_world/system/info",
+                                "/world/test_world/visual_config",
+                                "/world/test_world/visual_config/blocking",
+                                "/world/test_world/wheel_slip",
+                                "/world/test_world/wheel_slip/blocking",
+                                "/world/test_world/wind_info"
+                            ],
+                            "missing_services": [],
+                            "message": "Required PX4 world services verified."
+                        },
+                        "stage": "startup"
+                    },
+                    "initialization": {
+                        "success": true,
+                        "stage": "initialization",
+                        "elapsed_seconds": 20.000176535000037,
+                        "message": "Initialization waiting period completed."
+                    }
+                },
+                "verification": {
+                    "success": true,
+                    "checks": {
+                        "initial_processes": {
+                            "success": true
+                        },
+                        "world": {
+                            "success": true,
+                            "expected": "test_world",
+                            "actual": "test_world",
+                            "message": "Gazebo world control service verified."
+                        },
+                        "vehicle_identity": {
+                            "success": true,
+                            "expected": "x500_0",
+                            "actual": "x500_0",
+                            "available_models": [
+                                "ground_plane",
+                                "x500_0"
+                            ],
+                            "message": "Vehicle identity verified."
+                        },
+                        "vehicle_count": {
+                            "success": true,
+                            "expected": 1,
+                            "actual": 1,
+                            "model_type": "x500",
+                            "vehicles": [
+                                "x500_0"
+                            ],
+                            "message": "Vehicle count verified."
+                        },
+                        "px4_sensors": {
+                            "success": true,
+                            "required_sensors": [
+                                "sensor_combined",
+                                "sensor_accel",
+                                "sensor_gyro",
+                                "sensor_mag",
+                                "sensor_baro",
+                                "sensor_gnss"
+                            ],
+                            "successful_count": 6,
+                            "failed_count": 0,
+                            "failed_sensors": [],
+                            "results": {
+                                "sensor_combined": {
+                                    "success": true,
+                                    "sensor": "sensor_combined",
+                                    "first_timestamp": 25352000,
+                                    "second_timestamp": 26372000,
+                                    "timestamp_delta": 1020000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_combined",
+                                        "data_available": true,
+                                        "timestamp": 25352000,
+                                        "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 25352000 (0.008000 seconds ago)\n    gyro_rad: [0.00047, -0.00041, -0.00073]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00266, 0.00069, -9.79723]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_combined",
+                                        "data_available": true,
+                                        "timestamp": 26372000,
+                                        "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 26372000 (0.000000 seconds ago)\n    gyro_rad: [-0.00102, -0.00054, -0.00007]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00228, -0.00441, -9.80178]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_accel": {
+                                    "success": true,
+                                    "sensor": "sensor_accel",
+                                    "first_timestamp": 26380000,
+                                    "second_timestamp": 27384000,
+                                    "timestamp_delta": 1004000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 26380000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 26380000 (0.000000 seconds ago)\n    timestamp_sample: 26380000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00223\n    y: 0.00110\n    z: -9.79942\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_accel",
+                                        "data_available": true,
+                                        "timestamp": 27384000,
+                                        "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 27384000 (0.000000 seconds ago)\n    timestamp_sample: 27384000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.01351\n    y: 0.00201\n    z: -9.80032\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_gyro": {
+                                    "success": true,
+                                    "sensor": "sensor_gyro",
+                                    "first_timestamp": 27396000,
+                                    "second_timestamp": 28400000,
+                                    "timestamp_delta": 1004000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 27396000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 27396000 (0.000000 seconds ago)\n    timestamp_sample: 27396000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00019\n    y: -0.00090\n    z: -0.00051\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gyro",
+                                        "data_available": true,
+                                        "timestamp": 28400000,
+                                        "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 28400000 (0.000000 seconds ago)\n    timestamp_sample: 28400000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00119\n    y: -0.00140\n    z: -0.00045\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_mag": {
+                                    "success": true,
+                                    "sensor": "sensor_mag",
+                                    "first_timestamp": 28400000,
+                                    "second_timestamp": 29400000,
+                                    "timestamp_delta": 1000000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_mag",
+                                        "data_available": true,
+                                        "timestamp": 28400000,
+                                        "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 28400000 (0.004000 seconds ago)\n    timestamp_sample: 28400000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01261\n    y: -0.21664\n    z: 0.42424\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_mag",
+                                        "data_available": true,
+                                        "timestamp": 29400000,
+                                        "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 29400000 (0.008000 seconds ago)\n    timestamp_sample: 29400000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01089\n    y: -0.21280\n    z: 0.43068\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_baro": {
+                                    "success": true,
+                                    "sensor": "sensor_baro",
+                                    "first_timestamp": 29400000,
+                                    "second_timestamp": 30400000,
+                                    "timestamp_delta": 1000000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_baro",
+                                        "data_available": true,
+                                        "timestamp": 29400000,
+                                        "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 29400000 (0.016000 seconds ago)\n    timestamp_sample: 29400000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101323.89062\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_baro",
+                                        "data_available": true,
+                                        "timestamp": 30400000,
+                                        "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 30400000 (0.016000 seconds ago)\n    timestamp_sample: 30400000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101322.36719\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                },
+                                "sensor_gnss": {
+                                    "success": true,
+                                    "sensor": "sensor_gnss",
+                                    "first_timestamp": 30400000,
+                                    "second_timestamp": 31436000,
+                                    "timestamp_delta": 1036000,
+                                    "timestamp_increasing": true,
+                                    "first_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gnss",
+                                        "data_available": true,
+                                        "timestamp": 30400000,
+                                        "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 30400000 (0.024000 seconds ago)\n    timestamp_sample: 30400000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.187437\n    altitude_ellipsoid: 488.187437\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.02812\n    vel_north: -0.00489\n    vel_east: 0.02769\n    vel_down: 0.01566\n    course: 1.74573\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "second_sample": {
+                                        "success": true,
+                                        "sensor": "sensor_gnss",
+                                        "data_available": true,
+                                        "timestamp": 31436000,
+                                        "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 31436000 (0.012000 seconds ago)\n    timestamp_sample: 31436000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.182877\n    altitude_ellipsoid: 488.182877\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01187\n    vel_north: 0.00705\n    vel_east: -0.00955\n    vel_down: 0.03037\n    course: -0.93501\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                        "message": "Sensor data available."
+                                    },
+                                    "message": "Sensor updates verified."
+                                }
+                            },
+                            "message": "Required sensor updates verified."
+                        },
+                        "final_processes": {
+                            "success": true
+                        }
+                    },
+                    "failed_checks": [],
+                    "message": "Simulation verification passed.",
+                    "stage": "verification"
+                },
+                "repair": {
+                    "status": "success",
+                    "message": "No repair needed."
+                }
+            }
+        ],
+        "planning_history": [
+            {
+                "attempt": 1,
+                "response": "{\"actions\": [{\"tool\": \"create_uav_simulation\", \"inputs\": {\"world_name\": \"test_world\", \"headless\": false}}]}",
+                "success": true,
+                "error": null
+            }
+        ]
+    },
+    "simulation_state": {
+        "world_name": "test_world",
+        "vehicles": [
+            "x500_0"
+        ],
+        "running": true
+    },
+    "simulation_status": {
+        "world_name": "test_world",
+        "world_file": "simulation/worlds/test_world.sdf",
+        "partition": "uav_agent_e04d61026abd4728a62d9d326b008dc1",
+        "running": true,
+        "gazebo": {
+            "status": "running",
+            "running": true,
+            "pid": 4940,
+            "exit_code": null
+        },
+        "px4": {
+            "status": "running",
+            "running": true,
+            "pid": 5025,
+            "exit_code": null
+        },
+        "unexpected_termination": false
+    },
+    "execution_seconds": 35.724065302999975,
+    "error": null,
+    "cleanup_success": true,
+    "cleanup_error": null,
+    "final_status": {
+        "world_name": null,
+        "world_file": null,
+        "partition": "uav_agent_e04d61026abd4728a62d9d326b008dc1",
+        "running": false,
+        "gazebo": {
+            "status": "not_started",
+            "running": false,
+            "pid": null,
+            "exit_code": null
+        },
+        "px4": {
+            "status": "not_started",
+            "running": false,
+            "pid": null,
+            "exit_code": null
+        },
+        "unexpected_termination": false
+    },
+    "final_state": {
+        "world_name": "test_world",
+        "vehicles": [
+            "x500_0"
+        ],
+        "running": false
+    },
+    "duration_seconds": 60.49584816899994
+}
