@@ -1,0 +1,126 @@
+{
+    "experiment": "single_uav_preflight",
+    "success": true,
+    "configuration": {
+        "target_altitude_m": 5.0,
+        "altitude_tolerance_m": 0.5,
+        "position_tolerance_m": 0.5,
+        "hover_duration_seconds": 5.0
+    },
+    "stages": {
+        "connection": {
+            "success": true,
+            "vehicle_name": "x500_0",
+            "instance_id": 0,
+            "udp_port": 14540,
+            "grpc_port": 50051,
+            "message": "PX4 connection established."
+        },
+        "preflight": {
+            "success": true,
+            "timed_out": false,
+            "last_result": {
+                "success": true,
+                "stage": "preflight",
+                "checks": {
+                    "local_position_ok": true,
+                    "global_position_ok": true,
+                    "home_position_ok": true,
+                    "armable": true,
+                    "disarmed": true,
+                    "on_ground": true
+                },
+                "failed_checks": [],
+                "message": "Preflight verification passed.",
+                "snapshot": {
+                    "vehicle_name": "x500_0",
+                    "instance_id": 0,
+                    "timestamp": 1798320329.426612,
+                    "collection_seconds": 0.7171177620000435,
+                    "health": {
+                        "local_position_ok": true,
+                        "global_position_ok": true,
+                        "home_position_ok": true,
+                        "armable": true
+                    },
+                    "global_position": {
+                        "latitude_deg": 47.3979709,
+                        "longitude_deg": 8.5461634,
+                        "absolute_altitude_m": 488.239013671875,
+                        "relative_altitude_m": -0.02200000174343586
+                    },
+                    "local_position": {
+                        "north_m": -0.002281328896060586,
+                        "east_m": -0.03837433457374573,
+                        "down_m": 0.045562744140625
+                    },
+                    "velocity": {
+                        "north_m_s": -0.0025862054899334908,
+                        "east_m_s": -0.008594666607677937,
+                        "down_m_s": -0.008371999487280846
+                    },
+                    "flight_state": {
+                        "armed": false,
+                        "in_air": false,
+                        "flight_mode": "HOLD"
+                    }
+                }
+            },
+            "observations": [
+                {
+                    "timestamp": 1798320329.4266205,
+                    "result": {
+                        "success": true,
+                        "stage": "preflight",
+                        "checks": {
+                            "local_position_ok": true,
+                            "global_position_ok": true,
+                            "home_position_ok": true,
+                            "armable": true,
+                            "disarmed": true,
+                            "on_ground": true
+                        },
+                        "failed_checks": [],
+                        "message": "Preflight verification passed.",
+                        "snapshot": {
+                            "vehicle_name": "x500_0",
+                            "instance_id": 0,
+                            "timestamp": 1798320329.426612,
+                            "collection_seconds": 0.7171177620000435,
+                            "health": {
+                                "local_position_ok": true,
+                                "global_position_ok": true,
+                                "home_position_ok": true,
+                                "armable": true
+                            },
+                            "global_position": {
+                                "latitude_deg": 47.3979709,
+                                "longitude_deg": 8.5461634,
+                                "absolute_altitude_m": 488.239013671875,
+                                "relative_altitude_m": -0.02200000174343586
+                            },
+                            "local_position": {
+                                "north_m": -0.002281328896060586,
+                                "east_m": -0.03837433457374573,
+                                "down_m": 0.045562744140625
+                            },
+                            "velocity": {
+                                "north_m_s": -0.0025862054899334908,
+                                "east_m_s": -0.008594666607677937,
+                                "down_m_s": -0.008371999487280846
+                            },
+                            "flight_state": {
+                                "armed": false,
+                                "in_air": false,
+                                "flight_mode": "HOLD"
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "error": null,
+    "cleanup_success": true,
+    "execution_seconds": 1.878994427000066
+}

@@ -1,0 +1,14 @@
+{
+    "experiment": "single_uav_preflight",
+    "success": false,
+    "configuration": {
+        "target_altitude_m": 5.0,
+        "altitude_tolerance_m": 0.5,
+        "position_tolerance_m": 0.5,
+        "hover_duration_seconds": 5.0
+    },
+    "stages": {},
+    "error": "TimeoutError()",
+    "cleanup_success": true,
+    "execution_seconds": 30.00941318799994
+}

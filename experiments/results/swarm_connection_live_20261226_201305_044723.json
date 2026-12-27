@@ -1,0 +1,143 @@
+{
+    "experiment": "swarm_connection_live",
+    "success": true,
+    "connections": [
+        {
+            "success": true,
+            "vehicle_name": "x500_0",
+            "instance_id": 0,
+            "udp_port": 14540,
+            "grpc_port": 50051,
+            "message": "PX4 connection established."
+        },
+        {
+            "success": true,
+            "vehicle_name": "x500_1",
+            "instance_id": 1,
+            "udp_port": 14541,
+            "grpc_port": 50052,
+            "message": "PX4 connection established."
+        },
+        {
+            "success": true,
+            "vehicle_name": "x500_2",
+            "instance_id": 2,
+            "udp_port": 14542,
+            "grpc_port": 50053,
+            "message": "PX4 connection established."
+        }
+    ],
+    "telemetry": [
+        {
+            "vehicle_name": "x500_0",
+            "instance_id": 0,
+            "timestamp": 1798315984.9836683,
+            "collection_seconds": 0.9498810439999943,
+            "health": {
+                "local_position_ok": true,
+                "global_position_ok": true,
+                "home_position_ok": true,
+                "armable": true
+            },
+            "global_position": {
+                "latitude_deg": 47.397971,
+                "longitude_deg": 8.5461636,
+                "absolute_altitude_m": 488.17901611328125,
+                "relative_altitude_m": -0.15000000596046448
+            },
+            "local_position": {
+                "north_m": 0.006156862713396549,
+                "east_m": -0.02880978398025036,
+                "down_m": 0.090484619140625
+            },
+            "velocity": {
+                "north_m_s": 0.0005269270041026175,
+                "east_m_s": -0.01621313765645027,
+                "down_m_s": 0.021633736789226532
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            }
+        },
+        {
+            "vehicle_name": "x500_1",
+            "instance_id": 1,
+            "timestamp": 1798315984.7666833,
+            "collection_seconds": 0.7328701199999159,
+            "health": {
+                "local_position_ok": true,
+                "global_position_ok": true,
+                "home_position_ok": true,
+                "armable": true
+            },
+            "global_position": {
+                "latitude_deg": 47.3979711,
+                "longitude_deg": 8.5462296,
+                "absolute_altitude_m": 488.1800231933594,
+                "relative_altitude_m": -0.05100000277161598
+            },
+            "local_position": {
+                "north_m": -0.001618519308976829,
+                "east_m": -0.025303171947598457,
+                "down_m": 0.037933349609375
+            },
+            "velocity": {
+                "north_m_s": -0.0012185759842395782,
+                "east_m_s": -0.008738088421523571,
+                "down_m_s": 0.027445748448371887
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            }
+        },
+        {
+            "vehicle_name": "x500_2",
+            "instance_id": 2,
+            "timestamp": 1798315985.0339303,
+            "collection_seconds": 1.000109762999955,
+            "health": {
+                "local_position_ok": true,
+                "global_position_ok": true,
+                "home_position_ok": true,
+                "armable": true
+            },
+            "global_position": {
+                "latitude_deg": 47.397971,
+                "longitude_deg": 8.5462962,
+                "absolute_altitude_m": 488.3030090332031,
+                "relative_altitude_m": 0.08500000089406967
+            },
+            "local_position": {
+                "north_m": 0.016178635880351067,
+                "east_m": -0.025247178971767426,
+                "down_m": -0.073944091796875
+            },
+            "velocity": {
+                "north_m_s": 0.0005359003553166986,
+                "east_m_s": -0.0006131897680461407,
+                "down_m_s": -0.008281772956252098
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            }
+        }
+    ],
+    "error": null,
+    "cleanup_success": true,
+    "checks": {
+        "three_connections": true,
+        "all_connected": true,
+        "unique_udp_ports": true,
+        "unique_grpc_ports": true,
+        "three_telemetry_records": true,
+        "all_healthy": true,
+        "all_disarmed": true,
+        "all_on_ground": true
+    }
+}

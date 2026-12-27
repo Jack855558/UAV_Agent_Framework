@@ -1,0 +1,640 @@
+{
+    "experiment": "single_uav_mission_lifecycle",
+    "configuration": {
+        "world_name": "single_uav_mission_lab",
+        "vehicle_name": "x500_0",
+        "vehicle_count": 1,
+        "headless": false,
+        "readiness_timeout": 60.0,
+        "observation_duration_seconds": 5.0,
+        "position_tolerance_m": 0.5
+    },
+    "success": true,
+    "stages": {
+        "startup": {
+            "success": true,
+            "message": "Simulator processes launched.",
+            "world_name": "single_uav_mission_lab",
+            "world_file": "simulation/worlds/single_uav_mission_lab.sdf",
+            "partition": "uav_agent_8dfec5b45fa84143972a7693b231d3e0",
+            "gazebo_pid": 5968,
+            "px4_pid": 6053,
+            "readiness": {
+                "success": true,
+                "world_name": "single_uav_mission_lab",
+                "required_services": [
+                    "/world/single_uav_mission_lab/control",
+                    "/world/single_uav_mission_lab/create",
+                    "/world/single_uav_mission_lab/scene/info"
+                ],
+                "available_services": [
+                    "/gazebo/resource_paths/add",
+                    "/gazebo/resource_paths/get",
+                    "/gazebo/resource_paths/resolve",
+                    "/gazebo/worlds",
+                    "/gui/camera/view_control",
+                    "/gui/camera/view_control/reference_visual",
+                    "/gui/camera/view_control/sensitivity",
+                    "/gui/copy",
+                    "/gui/follow",
+                    "/gui/follow/offset",
+                    "/gui/move_to",
+                    "/gui/move_to/pose",
+                    "/gui/paste",
+                    "/gui/screenshot",
+                    "/gui/view/collisions",
+                    "/gui/view/com",
+                    "/gui/view/frames",
+                    "/gui/view/inertia",
+                    "/gui/view/joints",
+                    "/gui/view/transparent",
+                    "/gui/view/wireframes",
+                    "/marker",
+                    "/marker/list",
+                    "/marker_array",
+                    "/server_control",
+                    "/world/single_uav_mission_lab/control",
+                    "/world/single_uav_mission_lab/control/state",
+                    "/world/single_uav_mission_lab/create",
+                    "/world/single_uav_mission_lab/create/blocking",
+                    "/world/single_uav_mission_lab/create_multiple",
+                    "/world/single_uav_mission_lab/create_multiple/blocking",
+                    "/world/single_uav_mission_lab/declare_parameter",
+                    "/world/single_uav_mission_lab/disable_collision",
+                    "/world/single_uav_mission_lab/disable_collision/blocking",
+                    "/world/single_uav_mission_lab/enable_collision",
+                    "/world/single_uav_mission_lab/enable_collision/blocking",
+                    "/world/single_uav_mission_lab/entity/system/add",
+                    "/world/single_uav_mission_lab/generate_world_sdf",
+                    "/world/single_uav_mission_lab/get_parameter",
+                    "/world/single_uav_mission_lab/gui/info",
+                    "/world/single_uav_mission_lab/level/set_performer",
+                    "/world/single_uav_mission_lab/light_config",
+                    "/world/single_uav_mission_lab/light_config/blocking",
+                    "/world/single_uav_mission_lab/list_parameters",
+                    "/world/single_uav_mission_lab/playback/control",
+                    "/world/single_uav_mission_lab/remove",
+                    "/world/single_uav_mission_lab/remove/blocking",
+                    "/world/single_uav_mission_lab/scene/graph",
+                    "/world/single_uav_mission_lab/scene/info",
+                    "/world/single_uav_mission_lab/set_parameter",
+                    "/world/single_uav_mission_lab/set_physics",
+                    "/world/single_uav_mission_lab/set_physics/blocking",
+                    "/world/single_uav_mission_lab/set_pose",
+                    "/world/single_uav_mission_lab/set_pose/blocking",
+                    "/world/single_uav_mission_lab/set_pose_vector",
+                    "/world/single_uav_mission_lab/set_pose_vector/blocking",
+                    "/world/single_uav_mission_lab/set_spherical_coordinates",
+                    "/world/single_uav_mission_lab/set_spherical_coordinates/blocking",
+                    "/world/single_uav_mission_lab/state",
+                    "/world/single_uav_mission_lab/state_async",
+                    "/world/single_uav_mission_lab/system/info",
+                    "/world/single_uav_mission_lab/visual_config",
+                    "/world/single_uav_mission_lab/visual_config/blocking",
+                    "/world/single_uav_mission_lab/wheel_slip",
+                    "/world/single_uav_mission_lab/wheel_slip/blocking",
+                    "/world/single_uav_mission_lab/wind_info"
+                ],
+                "missing_services": [],
+                "message": "Required PX4 world services verified."
+            }
+        },
+        "connection": {
+            "success": true,
+            "vehicle_name": "x500_0",
+            "instance_id": 0,
+            "udp_port": 14540,
+            "grpc_port": 50051,
+            "message": "PX4 connection established."
+        },
+        "infrastructure": {
+            "success": true,
+            "checks": {
+                "initial_processes": {
+                    "success": true
+                },
+                "world": {
+                    "success": true,
+                    "expected": "single_uav_mission_lab",
+                    "actual": "single_uav_mission_lab",
+                    "message": "Gazebo world control service verified."
+                },
+                "vehicle_identity": {
+                    "success": true,
+                    "expected": "x500_0",
+                    "actual": "x500_0",
+                    "available_models": [
+                        "ground_plane",
+                        "x500_0"
+                    ],
+                    "message": "Vehicle identity verified."
+                },
+                "vehicle_count": {
+                    "success": true,
+                    "expected": 1,
+                    "actual": 1,
+                    "model_type": "x500",
+                    "vehicles": [
+                        "x500_0"
+                    ],
+                    "message": "Vehicle count verified."
+                },
+                "px4_sensors": {
+                    "success": true,
+                    "required_sensors": [
+                        "sensor_combined",
+                        "sensor_accel",
+                        "sensor_gyro",
+                        "sensor_mag",
+                        "sensor_baro",
+                        "sensor_gnss"
+                    ],
+                    "successful_count": 6,
+                    "failed_count": 0,
+                    "failed_sensors": [],
+                    "results": {
+                        "sensor_combined": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "first_timestamp": 16872000,
+                            "second_timestamp": 17908000,
+                            "timestamp_delta": 1036000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_combined",
+                                "data_available": true,
+                                "timestamp": 16872000,
+                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 16872000 (0.028000 seconds ago)\n    gyro_rad: [-0.00094, 0.00010, -0.00036]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.01023, 0.00520, -9.79911]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_combined",
+                                "data_available": true,
+                                "timestamp": 17908000,
+                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 17908000 (0.000000 seconds ago)\n    gyro_rad: [-0.00026, 0.00053, -0.00025]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00220, 0.00390, -9.80022]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_accel": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "first_timestamp": 17916000,
+                            "second_timestamp": 18916000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_accel",
+                                "data_available": true,
+                                "timestamp": 17916000,
+                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 17916000 (0.000000 seconds ago)\n    timestamp_sample: 17916000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00794\n    y: -0.00625\n    z: -9.79524\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_accel",
+                                "data_available": true,
+                                "timestamp": 18916000,
+                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 18916000 (0.004000 seconds ago)\n    timestamp_sample: 18916000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00238\n    y: 0.00692\n    z: -9.79430\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_gyro": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "first_timestamp": 18924000,
+                            "second_timestamp": 19928000,
+                            "timestamp_delta": 1004000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_gyro",
+                                "data_available": true,
+                                "timestamp": 18924000,
+                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 18924000 (0.000000 seconds ago)\n    timestamp_sample: 18924000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00130\n    y: 0.00060\n    z: -0.00051\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_gyro",
+                                "data_available": true,
+                                "timestamp": 19928000,
+                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 19928000 (0.000000 seconds ago)\n    timestamp_sample: 19928000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00085\n    y: -0.00020\n    z: -0.00039\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_mag": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "first_timestamp": 19940000,
+                            "second_timestamp": 20940000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_mag",
+                                "data_available": true,
+                                "timestamp": 19940000,
+                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 19940000 (0.000000 seconds ago)\n    timestamp_sample: 19940000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01049\n    y: -0.22148\n    z: 0.43002\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_mag",
+                                "data_available": true,
+                                "timestamp": 20940000,
+                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 20940000 (0.004000 seconds ago)\n    timestamp_sample: 20940000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01266\n    y: -0.21660\n    z: 0.42885\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_baro": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "first_timestamp": 20940000,
+                            "second_timestamp": 21940000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_baro",
+                                "data_available": true,
+                                "timestamp": 20940000,
+                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 20940000 (0.008000 seconds ago)\n    timestamp_sample: 20940000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101326.31250\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_baro",
+                                "data_available": true,
+                                "timestamp": 21940000,
+                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 21940000 (0.008000 seconds ago)\n    timestamp_sample: 21940000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101320.34375\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_gnss": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "first_timestamp": 21936000,
+                            "second_timestamp": 22936000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_gnss",
+                                "data_available": true,
+                                "timestamp": 21936000,
+                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 21936000 (0.028000 seconds ago)\n    timestamp_sample: 21936000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.200217\n    altitude_ellipsoid: 488.200217\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.00983\n    vel_north: 0.00023\n    vel_east: -0.00983\n    vel_down: 0.00464\n    course: -1.54744\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_gnss",
+                                "data_available": true,
+                                "timestamp": 22936000,
+                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 22936000 (0.024000 seconds ago)\n    timestamp_sample: 22936000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.218343\n    altitude_ellipsoid: 488.218343\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01202\n    vel_north: -0.00039\n    vel_east: -0.01202\n    vel_down: 0.01990\n    course: -1.60352\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        }
+                    },
+                    "message": "Required sensor updates verified."
+                },
+                "final_processes": {
+                    "success": true
+                }
+            },
+            "failed_checks": [],
+            "message": "Simulation verification passed."
+        },
+        "preflight": {
+            "success": true,
+            "timed_out": false,
+            "last_result": {
+                "success": true,
+                "stage": "preflight",
+                "checks": {
+                    "local_position_ok": true,
+                    "global_position_ok": true,
+                    "home_position_ok": true,
+                    "armable": true,
+                    "disarmed": true,
+                    "on_ground": true
+                },
+                "failed_checks": [],
+                "message": "Preflight verification passed.",
+                "snapshot": {
+                    "vehicle_name": "x500_0",
+                    "instance_id": 0,
+                    "timestamp": 1798321086.1165407,
+                    "collection_seconds": 0.2739321060000748,
+                    "health": {
+                        "local_position_ok": true,
+                        "global_position_ok": true,
+                        "home_position_ok": true,
+                        "armable": true
+                    },
+                    "global_position": {
+                        "latitude_deg": 47.397971,
+                        "longitude_deg": 8.546163199999999,
+                        "absolute_altitude_m": 488.25701904296875,
+                        "relative_altitude_m": 0.030000001192092896
+                    },
+                    "local_position": {
+                        "north_m": 0.019473319873213768,
+                        "east_m": -0.04040878266096115,
+                        "down_m": -0.0262451171875
+                    },
+                    "velocity": {
+                        "north_m_s": -0.0023654568940401077,
+                        "east_m_s": -0.014797868207097054,
+                        "down_m_s": 0.00769842229783535
+                    },
+                    "flight_state": {
+                        "armed": false,
+                        "in_air": false,
+                        "flight_mode": "HOLD"
+                    }
+                }
+            },
+            "observations": [
+                {
+                    "timestamp": 1798321086.116571,
+                    "result": {
+                        "success": true,
+                        "stage": "preflight",
+                        "checks": {
+                            "local_position_ok": true,
+                            "global_position_ok": true,
+                            "home_position_ok": true,
+                            "armable": true,
+                            "disarmed": true,
+                            "on_ground": true
+                        },
+                        "failed_checks": [],
+                        "message": "Preflight verification passed.",
+                        "snapshot": {
+                            "vehicle_name": "x500_0",
+                            "instance_id": 0,
+                            "timestamp": 1798321086.1165407,
+                            "collection_seconds": 0.2739321060000748,
+                            "health": {
+                                "local_position_ok": true,
+                                "global_position_ok": true,
+                                "home_position_ok": true,
+                                "armable": true
+                            },
+                            "global_position": {
+                                "latitude_deg": 47.397971,
+                                "longitude_deg": 8.546163199999999,
+                                "absolute_altitude_m": 488.25701904296875,
+                                "relative_altitude_m": 0.030000001192092896
+                            },
+                            "local_position": {
+                                "north_m": 0.019473319873213768,
+                                "east_m": -0.04040878266096115,
+                                "down_m": -0.0262451171875
+                            },
+                            "velocity": {
+                                "north_m_s": -0.0023654568940401077,
+                                "east_m_s": -0.014797868207097054,
+                                "down_m_s": 0.00769842229783535
+                            },
+                            "flight_state": {
+                                "armed": false,
+                                "in_air": false,
+                                "flight_mode": "HOLD"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "stationary_position": {
+            "success": true,
+            "sample_count": 5,
+            "mean_error_m": 0.064279608478811,
+            "maximum_error_m": 0.10093940676233874,
+            "rmse_m": 0.06842398661916213,
+            "tolerance_m": 0.5,
+            "errors_m": [
+                0.029929897891407736,
+                0.06047299662293843,
+                0.0547707783873799,
+                0.0752849627299902,
+                0.10093940676233874
+            ],
+            "message": "Hover stability verified."
+        },
+        "ground_truth": {
+            "success": true,
+            "maximum_altitude_discrepancy_m": 0.09307861328125,
+            "all_on_ground_and_disarmed": true,
+            "sample_count": 5
+        }
+    },
+    "observations": [
+        {
+            "timestamp": 1798321088.3336399,
+            "collection_seconds": 1.1180945889998384,
+            "px4_position": {
+                "north_m": 0.040604762732982635,
+                "east_m": -0.028688820078969002,
+                "down_m": 0.0068359375
+            },
+            "px4_velocity": {
+                "north_m_s": 0.004775260109454393,
+                "east_m_s": -0.004833599552512169,
+                "down_m_s": 0.023037126287817955
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.025970458984375,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.025970458984375
+            }
+        },
+        {
+            "timestamp": 1798321089.438294,
+            "collection_seconds": 0.6031181079999897,
+            "px4_position": {
+                "north_m": 0.04835314303636551,
+                "east_m": 0.0028585996478796005,
+                "down_m": 0.021820068359375
+            },
+            "px4_velocity": {
+                "north_m_s": 0.01237883884459734,
+                "east_m_s": 0.01632910780608654,
+                "down_m_s": 0.023520443588495255
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.04095458984375,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.04095458984375
+            }
+        },
+        {
+            "timestamp": 1798321090.5384965,
+            "collection_seconds": 0.5995812230000865,
+            "px4_position": {
+                "north_m": 0.04927321895956993,
+                "east_m": -0.009616443887352943,
+                "down_m": 0.023468017578125
+            },
+            "px4_velocity": {
+                "north_m_s": 0.007645884063094854,
+                "east_m_s": 0.002277599647641182,
+                "down_m_s": 0.021884365007281303
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.0426025390625,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.0426025390625
+            }
+        },
+        {
+            "timestamp": 1798321091.6309152,
+            "collection_seconds": 0.5918189799999709,
+            "px4_position": {
+                "north_m": 0.05170610174536705,
+                "east_m": -0.010282597504556179,
+                "down_m": 0.047271728515625
+            },
+            "px4_velocity": {
+                "north_m_s": 0.005005572456866503,
+                "east_m_s": 0.002148871310055256,
+                "down_m_s": 0.028467850759625435
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.06640625,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.06640625
+            }
+        },
+        {
+            "timestamp": 1798321092.7392528,
+            "collection_seconds": 0.6079747010001029,
+            "px4_position": {
+                "north_m": 0.04711473360657692,
+                "east_m": -0.002646856941282749,
+                "down_m": 0.073944091796875
+            },
+            "px4_velocity": {
+                "north_m_s": 0.002307770075276494,
+                "east_m_s": 0.005001814570277929,
+                "down_m_s": 0.03481338545680046
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.09307861328125,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.09307861328125
+            }
+        }
+    ],
+    "error": null,
+    "cleanup": {
+        "connection_closed": true,
+        "simulation_stopped": true,
+        "remaining_mavsdk_pids": [],
+        "mavsdk_released": true
+    },
+    "simulation_status": {
+        "world_name": "single_uav_mission_lab",
+        "world_file": "simulation/worlds/single_uav_mission_lab.sdf",
+        "partition": "uav_agent_8dfec5b45fa84143972a7693b231d3e0",
+        "running": true,
+        "gazebo": {
+            "status": "running",
+            "running": true,
+            "pid": 5968,
+            "exit_code": null
+        },
+        "px4": {
+            "status": "running",
+            "running": true,
+            "pid": 6053,
+            "exit_code": null
+        }
+    },
+    "baseline": {
+        "timestamp": 1798321087.2155306,
+        "collection_seconds": 1.0989206490000925,
+        "px4_position": {
+            "north_m": 0.028109246864914894,
+            "east_m": -0.036763232201337814,
+            "down_m": -0.019134521484375
+        },
+        "px4_velocity": {
+            "north_m_s": 0.0025491470005363226,
+            "east_m_s": -0.011266919784247875,
+            "down_m_s": 0.011332934722304344
+        },
+        "gazebo_position": {
+            "x": -0.0,
+            "y": 0.0,
+            "z": -0.013
+        },
+        "flight_state": {
+            "armed": false,
+            "in_air": false,
+            "flight_mode": "HOLD"
+        }
+    },
+    "cleanup_success": true,
+    "execution_seconds": 33.75372181400007
+}

@@ -1,0 +1,15 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+grpcio==1.86.1
+idna==3.22
+iniconfig==2.3.1
+kconfiglib==14.1.0
+mavsdk-grpc==4.6.0
+packaging==26.4
+pluggy==1.7.0
+protobuf==7.37.1
+Pygments==2.21.0
+pytest==9.2.0
+requests==2.34.2
+typing_extensions==4.16.0
+urllib3==2.8.1
