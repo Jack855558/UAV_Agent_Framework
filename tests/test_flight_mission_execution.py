@@ -140,7 +140,12 @@ def test_successful_mission(mission_context):
         patch(
             f"{MODULE}.asyncio.sleep",
             side_effect=short_sleep
-        )
+        ), 
+        patch(
+            f"{MODULE}.execute_horizontal_movement",
+            new_callable=AsyncMock,
+            return_value={"success": True}
+        ),
     ):
 
         result = asyncio.run(

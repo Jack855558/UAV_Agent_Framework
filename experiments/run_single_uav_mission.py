@@ -32,6 +32,10 @@ CONFIGURATION = {
     "takeoff_timeout": 45.0,
     "landing_timeout": 60.0,
     "ground_truth_tolerance_m": 0.5,
+    "north_offset_m": 5.0,
+    "east_offset_m": 0.0,
+    "movement_timeout": 45.0,
+    "destination_hover_seconds": 5.0,
 }
 
 
@@ -223,6 +227,230 @@ async def collect_observation(
         "flight_state": flight_state
     }
 
+
+async def execute_horizontal_movement(
+    controller,
+    connection,
+    gazebo_verifier,
+    configuration,
+    baseline,
+    results
+):
+
+    verifier = FlightVerifier()
+
+    stages = results["stages"]
+
+    observations = results.setdefault(
+        "movement_observations",
+        []
+    )
+
+    north = configuration["north_offset_m"]
+
+    east = configuration["east_offset_m"]
+
+    altitude = configuration["target_altitude_m"]
+
+    for name, value in (
+        ("north_offset_m", north),
+        ("east_offset_m", east)
+    ):
+
+        verifier.validate_number(value, name)
+
+    distance = math.hypot(north, east)
+
+    if not 0 < distance <= 10:
+
+        raise ValueError(
+            "Horizontal displacement must be "
+            "greater than zero and at most 10 metres."
+        )
+
+    target = verifier.calculate_target_position(
+        baseline["px4_position"],
+        north_offset_m=north,
+        east_offset_m=east,
+        altitude_offset_m=altitude
+    )
+
+    expected_displacement = {
+        "north_m": north,
+        "east_m": east,
+        "down_m": -altitude
+    }
+
+    async def check_destination():
+
+        observation = await collect_observation(
+            connection,
+            gazebo_verifier,
+            configuration["vehicle_name"]
+        )
+
+        verification = verifier.verify_displacement(
+            baseline,
+            observation,
+            expected_displacement,
+            tolerance_m=configuration[
+                "position_tolerance_m"
+            ],
+            agreement_tolerance_m=configuration[
+                "ground_truth_tolerance_m"
+            ]
+        )
+
+        flight_state = observation["flight_state"]
+
+        airborne = (
+            flight_state["armed"] is True
+            and flight_state["in_air"] is True
+        )
+
+        verification["airborne"] = airborne
+
+        verification["success"] = (
+            verification["success"]
+            and airborne
+        )
+
+        observations.append({
+            "observation": observation,
+            "verification": verification
+        })
+
+        return verification
+
+    control_attempted = False
+
+    try:
+
+        print("\nStarting offboard position control...")
+
+        control_attempted = True
+
+        stages["position_control_start"] = (
+            await controller.start_position_control()
+        )
+
+        require_success(
+            stages["position_control_start"],
+            "Position control startup"
+        )
+
+        print("PASS: Offboard position control")
+
+        print("\nSending destination target...")
+
+        stages["movement_command"] = (
+            await controller.set_position_target(
+                **target
+            )
+        )
+
+        require_success(
+            stages["movement_command"],
+            "Movement command"
+        )
+
+        stages["destination_verification"] = (
+            await wait_for_verification(
+                check_destination,
+                timeout=configuration[
+                    "movement_timeout"
+                ]
+            )
+        )
+
+        require_success(
+            stages["destination_verification"],
+            "Destination verification"
+        )
+
+        print("PASS: Destination reached")
+
+        print("\nVerifying destination hold...")
+
+        started = time.monotonic()
+
+        deadline = (
+            started
+            + configuration[
+                "destination_hover_seconds"
+            ]
+        )
+
+        checks = []
+
+        while True:
+
+            verification = await check_destination()
+
+            checks.append(verification)
+
+            if time.monotonic() >= deadline:
+
+                break
+
+            await asyncio.sleep(0.5)
+
+        stages["destination_hold"] = {
+            "success": (
+                len(checks) >= 2
+                and all(
+                    check["success"]
+                    for check in checks
+                )
+            ),
+            "duration_seconds": (
+                time.monotonic() - started
+            ),
+            "sample_count": len(checks),
+            "maximum_discrepancy_m": max(
+                check["measurements"]["discrepancy_m"]
+                for check in checks
+            ),
+            "checks": checks
+        }
+
+        require_success(
+            stages["destination_hold"],
+            "Destination hold"
+        )
+
+        print("PASS: Destination hold verified")
+
+    finally:
+
+        if control_attempted:
+
+            try:
+
+                stages["position_control_stop"] = (
+                    await controller.stop_position_control()
+                )
+
+            except Exception as error:
+
+                stages["position_control_stop"] = {
+                    "success": False,
+                    "error": repr(error)
+                }
+
+    require_success(
+        stages["position_control_stop"],
+        "Position control shutdown"
+    )
+
+    print("PASS: Offboard position control stopped")
+
+    return {
+        "success": True,
+        "target": target,
+        "expected_displacement": expected_displacement,
+        "sample_count": len(observations)
+    }
 
 async def execute_flight_mission(
     connection,
@@ -485,6 +713,24 @@ async def execute_flight_mission(
         )
 
         print("PASS: Hover verified")
+
+        stages["horizontal_movement"] = (
+            await execute_horizontal_movement(
+                controller,
+                connection,
+                gazebo_verifier,
+                configuration,
+                baseline,
+                results
+            )
+        )
+
+        require_success(
+            stages["horizontal_movement"],
+            "Horizontal movement"
+        )
+
+        print("PASS: Horizontal movement verified")
 
         print("\nLanding UAV...")
 

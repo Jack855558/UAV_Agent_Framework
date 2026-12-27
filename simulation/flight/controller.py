@@ -1,7 +1,6 @@
-
 import asyncio
 import math
-
+from mavsdk_grpc.offboard import PositionNedYaw
 
 class FlightController:
 
@@ -149,4 +148,129 @@ class FlightController:
             "success": True,
             "action": "land",
             "message": "Landing command accepted."
+        }
+
+
+    async def start_position_control(self):
+
+        self.require_connection()
+
+        state = await self.connection.get_flight_state()
+
+        if (
+            state["armed"] is not True
+            or state["in_air"] is not True
+        ):
+
+            raise RuntimeError(
+                "Position control requires an airborne UAV."
+            )
+
+        local = await self.connection.get_local_position()
+
+        position = local["position"]
+
+        system = self.connection.system
+
+        # Provide an initial setpoint before entering
+        # offboard mode.
+
+        await self.execute_command(
+            system.offboard.set_position_ned,
+            PositionNedYaw(
+                position["north_m"],
+                position["east_m"],
+                position["down_m"],
+                0.0
+            )
+        )
+
+        await self.execute_command(
+            system.offboard.start
+        )
+
+        return {
+            "success": True,
+            "action": "start_position_control",
+            "initial_position": position
+        }
+
+
+    async def set_position_target(
+        self,
+        north_m,
+        east_m,
+        down_m,
+        yaw_deg=0.0
+    ):
+
+        self.require_connection()
+
+        values = {
+            "north_m": north_m,
+            "east_m": east_m,
+            "down_m": down_m,
+            "yaw_deg": yaw_deg
+        }
+
+        for name, value in values.items():
+
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+            ):
+
+                raise ValueError(
+                    f"{name} must be a finite number."
+                )
+
+        system = self.connection.system
+
+        active = await self.execute_command(
+            system.offboard.is_active
+        )
+
+        if not active:
+
+            raise RuntimeError(
+                "Offboard position control is not active."
+            )
+
+        await self.execute_command(
+            system.offboard.set_position_ned,
+            PositionNedYaw(
+                float(north_m),
+                float(east_m),
+                float(down_m),
+                float(yaw_deg)
+            )
+        )
+
+        return {
+            "success": True,
+            "action": "set_position_target",
+            "target": values
+        }
+
+
+    async def stop_position_control(self):
+
+        self.require_connection()
+
+        system = self.connection.system
+
+        active = await self.execute_command(
+            system.offboard.is_active
+        )
+
+        if active:
+
+            await self.execute_command(
+                system.offboard.stop
+            )
+
+        return {
+            "success": True,
+            "action": "stop_position_control"
         }

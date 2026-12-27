@@ -277,3 +277,177 @@ class FlightVerifier:
                 else "Landing verification failed."
             )
         }
+
+    
+    @classmethod
+    def calculate_target_position(
+        cls,
+        initial_position,
+        north_offset_m=0.0,
+        east_offset_m=0.0,
+        altitude_offset_m=0.0
+    ):
+
+        cls.validate_position(initial_position)
+
+        offsets = {
+            "north_offset_m": north_offset_m,
+            "east_offset_m": east_offset_m,
+            "altitude_offset_m": altitude_offset_m
+        }
+
+        for name, value in offsets.items():
+
+            cls.validate_number(value, name)
+
+        target = {
+            "north_m": (
+                initial_position["north_m"]
+                + north_offset_m
+            ),
+            "east_m": (
+                initial_position["east_m"]
+                + east_offset_m
+            ),
+            "down_m": (
+                initial_position["down_m"]
+                - altitude_offset_m
+            )
+        }
+
+        cls.validate_position(target)
+
+        return target
+
+
+    @classmethod
+    def calculate_relative_displacements(
+        cls,
+        baseline,
+        observation
+    ):
+
+        initial_px4 = baseline["px4_position"]
+
+        current_px4 = observation["px4_position"]
+
+        initial_gazebo = baseline["gazebo_position"]
+
+        current_gazebo = observation["gazebo_position"]
+
+        cls.validate_position(initial_px4)
+        cls.validate_position(current_px4)
+
+        for position in (
+            initial_gazebo,
+            current_gazebo
+        ):
+
+            for axis in ("x", "y", "z"):
+
+                cls.validate_number(
+                    position[axis],
+                    axis
+                )
+
+        px4_displacement = {
+            "north_m": (
+                current_px4["north_m"]
+                - initial_px4["north_m"]
+            ),
+            "east_m": (
+                current_px4["east_m"]
+                - initial_px4["east_m"]
+            ),
+            "down_m": (
+                current_px4["down_m"]
+                - initial_px4["down_m"]
+            )
+        }
+
+        gazebo_displacement = {
+            "north_m": (
+                current_gazebo["y"]
+                - initial_gazebo["y"]
+            ),
+            "east_m": (
+                current_gazebo["x"]
+                - initial_gazebo["x"]
+            ),
+            "down_m": (
+                initial_gazebo["z"]
+                - current_gazebo["z"]
+            )
+        }
+
+        return {
+            "px4": px4_displacement,
+            "gazebo": gazebo_displacement,
+            "discrepancy_m": (
+                cls.calculate_position_error(
+                    px4_displacement,
+                    gazebo_displacement
+                )
+            )
+        }
+
+
+    def verify_displacement(
+        self,
+        baseline,
+        observation,
+        expected_displacement,
+        tolerance_m=0.5,
+        agreement_tolerance_m=0.5
+    ):
+
+        self.validate_position(
+            expected_displacement
+        )
+
+        self.validate_tolerance(tolerance_m)
+
+        self.validate_tolerance(
+            agreement_tolerance_m
+        )
+
+        measurements = (
+            self.calculate_relative_displacements(
+                baseline,
+                observation
+            )
+        )
+
+        px4 = self.verify_position(
+            expected_displacement,
+            measurements["px4"],
+            tolerance_m
+        )
+
+        gazebo = self.verify_position(
+            expected_displacement,
+            measurements["gazebo"],
+            tolerance_m
+        )
+
+        checks = {
+            "px4_position": px4["success"],
+            "gazebo_position": gazebo["success"],
+            "measurement_agreement": (
+                measurements["discrepancy_m"]
+                <= agreement_tolerance_m
+            )
+        }
+
+        return {
+            "success": all(checks.values()),
+            "checks": checks,
+            "failed_checks": [
+                name
+                for name, passed in checks.items()
+                if not passed
+            ],
+            "measurements": measurements,
+            "px4_verification": px4,
+            "gazebo_verification": gazebo
+        }

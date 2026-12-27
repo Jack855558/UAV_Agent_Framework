@@ -1,0 +1,3195 @@
+{
+    "experiment": "single_uav_mission_lifecycle",
+    "configuration": {
+        "world_name": "single_uav_mission_lab",
+        "vehicle_name": "x500_0",
+        "vehicle_count": 1,
+        "headless": false,
+        "readiness_timeout": 60.0,
+        "observation_duration_seconds": 5.0,
+        "position_tolerance_m": 0.5,
+        "target_altitude_m": 5.0,
+        "altitude_tolerance_m": 0.5,
+        "hover_duration_seconds": 5.0,
+        "takeoff_timeout": 45.0,
+        "landing_timeout": 60.0,
+        "ground_truth_tolerance_m": 0.5,
+        "north_offset_m": 5.0,
+        "east_offset_m": 0.0,
+        "movement_timeout": 45.0,
+        "destination_hover_seconds": 5.0
+    },
+    "success": true,
+    "stages": {
+        "startup": {
+            "success": true,
+            "message": "Simulator processes launched.",
+            "world_name": "single_uav_mission_lab",
+            "world_file": "simulation/worlds/single_uav_mission_lab.sdf",
+            "partition": "uav_agent_881c954dd69b4480b9ff172aa0bcd2b6",
+            "gazebo_pid": 5006,
+            "px4_pid": 5091,
+            "readiness": {
+                "success": true,
+                "world_name": "single_uav_mission_lab",
+                "required_services": [
+                    "/world/single_uav_mission_lab/control",
+                    "/world/single_uav_mission_lab/create",
+                    "/world/single_uav_mission_lab/scene/info"
+                ],
+                "available_services": [
+                    "/gazebo/resource_paths/add",
+                    "/gazebo/resource_paths/get",
+                    "/gazebo/resource_paths/resolve",
+                    "/gazebo/worlds",
+                    "/gui/camera/view_control",
+                    "/gui/camera/view_control/reference_visual",
+                    "/gui/camera/view_control/sensitivity",
+                    "/gui/copy",
+                    "/gui/follow",
+                    "/gui/follow/offset",
+                    "/gui/move_to",
+                    "/gui/move_to/pose",
+                    "/gui/paste",
+                    "/gui/screenshot",
+                    "/gui/view/collisions",
+                    "/gui/view/com",
+                    "/gui/view/frames",
+                    "/gui/view/inertia",
+                    "/gui/view/joints",
+                    "/gui/view/transparent",
+                    "/gui/view/wireframes",
+                    "/marker",
+                    "/marker/list",
+                    "/marker_array",
+                    "/server_control",
+                    "/world/single_uav_mission_lab/control",
+                    "/world/single_uav_mission_lab/control/state",
+                    "/world/single_uav_mission_lab/create",
+                    "/world/single_uav_mission_lab/create/blocking",
+                    "/world/single_uav_mission_lab/create_multiple",
+                    "/world/single_uav_mission_lab/create_multiple/blocking",
+                    "/world/single_uav_mission_lab/declare_parameter",
+                    "/world/single_uav_mission_lab/disable_collision",
+                    "/world/single_uav_mission_lab/disable_collision/blocking",
+                    "/world/single_uav_mission_lab/enable_collision",
+                    "/world/single_uav_mission_lab/enable_collision/blocking",
+                    "/world/single_uav_mission_lab/entity/system/add",
+                    "/world/single_uav_mission_lab/generate_world_sdf",
+                    "/world/single_uav_mission_lab/get_parameter",
+                    "/world/single_uav_mission_lab/gui/info",
+                    "/world/single_uav_mission_lab/level/set_performer",
+                    "/world/single_uav_mission_lab/light_config",
+                    "/world/single_uav_mission_lab/light_config/blocking",
+                    "/world/single_uav_mission_lab/list_parameters",
+                    "/world/single_uav_mission_lab/playback/control",
+                    "/world/single_uav_mission_lab/remove",
+                    "/world/single_uav_mission_lab/remove/blocking",
+                    "/world/single_uav_mission_lab/scene/graph",
+                    "/world/single_uav_mission_lab/scene/info",
+                    "/world/single_uav_mission_lab/set_parameter",
+                    "/world/single_uav_mission_lab/set_physics",
+                    "/world/single_uav_mission_lab/set_physics/blocking",
+                    "/world/single_uav_mission_lab/set_pose",
+                    "/world/single_uav_mission_lab/set_pose/blocking",
+                    "/world/single_uav_mission_lab/set_pose_vector",
+                    "/world/single_uav_mission_lab/set_pose_vector/blocking",
+                    "/world/single_uav_mission_lab/set_spherical_coordinates",
+                    "/world/single_uav_mission_lab/set_spherical_coordinates/blocking",
+                    "/world/single_uav_mission_lab/state",
+                    "/world/single_uav_mission_lab/state_async",
+                    "/world/single_uav_mission_lab/system/info",
+                    "/world/single_uav_mission_lab/visual_config",
+                    "/world/single_uav_mission_lab/visual_config/blocking",
+                    "/world/single_uav_mission_lab/wheel_slip",
+                    "/world/single_uav_mission_lab/wheel_slip/blocking",
+                    "/world/single_uav_mission_lab/wind_info"
+                ],
+                "missing_services": [],
+                "message": "Required PX4 world services verified."
+            }
+        },
+        "connection": {
+            "success": true,
+            "vehicle_name": "x500_0",
+            "instance_id": 0,
+            "udp_port": 14540,
+            "grpc_port": 50051,
+            "message": "PX4 connection established."
+        },
+        "infrastructure": {
+            "success": true,
+            "checks": {
+                "initial_processes": {
+                    "success": true
+                },
+                "world": {
+                    "success": true,
+                    "expected": "single_uav_mission_lab",
+                    "actual": "single_uav_mission_lab",
+                    "message": "Gazebo world control service verified."
+                },
+                "vehicle_identity": {
+                    "success": true,
+                    "expected": "x500_0",
+                    "actual": "x500_0",
+                    "available_models": [
+                        "ground_plane",
+                        "x500_0"
+                    ],
+                    "message": "Vehicle identity verified."
+                },
+                "vehicle_count": {
+                    "success": true,
+                    "expected": 1,
+                    "actual": 1,
+                    "model_type": "x500",
+                    "vehicles": [
+                        "x500_0"
+                    ],
+                    "message": "Vehicle count verified."
+                },
+                "px4_sensors": {
+                    "success": true,
+                    "required_sensors": [
+                        "sensor_combined",
+                        "sensor_accel",
+                        "sensor_gyro",
+                        "sensor_mag",
+                        "sensor_baro",
+                        "sensor_gnss"
+                    ],
+                    "successful_count": 6,
+                    "failed_count": 0,
+                    "failed_sensors": [],
+                    "results": {
+                        "sensor_combined": {
+                            "success": true,
+                            "sensor": "sensor_combined",
+                            "first_timestamp": 16740000,
+                            "second_timestamp": 17736000,
+                            "timestamp_delta": 996000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_combined",
+                                "data_available": true,
+                                "timestamp": 16740000,
+                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 16740000 (0.000000 seconds ago)\n    gyro_rad: [0.00040, -0.00016, -0.00068]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [-0.00518, 0.00015, -9.79892]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_combined",
+                                "data_available": true,
+                                "timestamp": 17736000,
+                                "output": "\nTOPIC: sensor_combined\n sensor_combined\n    timestamp: 17736000 (0.000000 seconds ago)\n    gyro_rad: [-0.00139, -0.00040, -0.00001]\n    gyro_integral_dt: 4000\n    accelerometer_timestamp_relative: 0\n    accelerometer_m_s2: [0.00621, -0.00445, -9.79616]\n    accelerometer_integral_dt: 4000\n    accelerometer_clipping: 0\n    gyro_clipping: 0\n    accel_calibration_count: 0\n    gyro_calibration_count: 1\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_accel": {
+                            "success": true,
+                            "sensor": "sensor_accel",
+                            "first_timestamp": 17740000,
+                            "second_timestamp": 18748000,
+                            "timestamp_delta": 1008000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_accel",
+                                "data_available": true,
+                                "timestamp": 17740000,
+                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 17740000 (0.000000 seconds ago)\n    timestamp_sample: 17740000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00510\n    y: 0.00277\n    z: -9.79826\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_accel",
+                                "data_available": true,
+                                "timestamp": 18748000,
+                                "output": "\nTOPIC: sensor_accel 3 instances\n\nInstance 0:\n sensor_accel\n    timestamp: 18748000 (0.000000 seconds ago)\n    timestamp_sample: 18748000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00108\n    y: 0.00990\n    z: -9.79435\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_gyro": {
+                            "success": true,
+                            "sensor": "sensor_gyro",
+                            "first_timestamp": 18752000,
+                            "second_timestamp": 19756000,
+                            "timestamp_delta": 1004000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_gyro",
+                                "data_available": true,
+                                "timestamp": 18752000,
+                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 18752000 (0.000000 seconds ago)\n    timestamp_sample: 18752000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: 0.00051\n    y: -0.00048\n    z: 0.00095\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_gyro",
+                                "data_available": true,
+                                "timestamp": 19756000,
+                                "output": "\nTOPIC: sensor_gyro 3 instances\n\nInstance 0:\n sensor_gyro\n    timestamp: 19756000 (0.000000 seconds ago)\n    timestamp_sample: 19756000 (0 us before timestamp)\n    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))\n    x: -0.00101\n    y: -0.00087\n    z: 0.00235\n    temperature: nan\n    error_count: 0\n    is_external: False\n    clip_counter: [0, 0, 0]\n    samples: 1\n\n\nInstance 1:\n\nInstance 2:\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_mag": {
+                            "success": true,
+                            "sensor": "sensor_mag",
+                            "first_timestamp": 19752000,
+                            "second_timestamp": 20760000,
+                            "timestamp_delta": 1008000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_mag",
+                                "data_available": true,
+                                "timestamp": 19752000,
+                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 19752000 (0.008000 seconds ago)\n    timestamp_sample: 19752000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.01115\n    y: -0.21841\n    z: 0.42931\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_mag",
+                                "data_available": true,
+                                "timestamp": 20760000,
+                                "output": "\nTOPIC: sensor_mag\n sensor_mag\n    timestamp: 20760000 (0.000000 seconds ago)\n    timestamp_sample: 20760000 (0 us before timestamp)\n    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))\n    x: 0.00249\n    y: -0.21489\n    z: 0.43107\n    temperature: 15.00000\n    range: 0.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_baro": {
+                            "success": true,
+                            "sensor": "sensor_baro",
+                            "first_timestamp": 20760000,
+                            "second_timestamp": 21760000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_baro",
+                                "data_available": true,
+                                "timestamp": 20760000,
+                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 20760000 (0.004000 seconds ago)\n    timestamp_sample: 20760000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101325.94531\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_baro",
+                                "data_available": true,
+                                "timestamp": 21760000,
+                                "output": "\nTOPIC: sensor_baro\n sensor_baro\n    timestamp: 21760000 (0.004000 seconds ago)\n    timestamp_sample: 21760000 (0 us before timestamp)\n    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))\n    pressure: 101317.45312\n    temperature: 15.00000\n    error_count: 0\n    is_external: False\n\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        },
+                        "sensor_gnss": {
+                            "success": true,
+                            "sensor": "sensor_gnss",
+                            "first_timestamp": 21768000,
+                            "second_timestamp": 22768000,
+                            "timestamp_delta": 1000000,
+                            "timestamp_increasing": true,
+                            "first_sample": {
+                                "success": true,
+                                "sensor": "sensor_gnss",
+                                "data_available": true,
+                                "timestamp": 21768000,
+                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 21768000 (0.004000 seconds ago)\n    timestamp_sample: 21768000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.268998\n    altitude_ellipsoid: 488.268998\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.01513\n    vel_north: 0.01282\n    vel_east: 0.00804\n    vel_down: -0.01563\n    course: 0.55998\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                "message": "Sensor data available."
+                            },
+                            "second_sample": {
+                                "success": true,
+                                "sensor": "sensor_gnss",
+                                "data_available": true,
+                                "timestamp": 22768000,
+                                "output": "\nTOPIC: sensor_gnss\n sensor_gnss\n    timestamp: 22768000 (0.000000 seconds ago)\n    timestamp_sample: 22768000 (0 us before timestamp)\n    latitude: 47.397971\n    longitude: 8.546164\n    altitude_msl: 488.217926\n    altitude_ellipsoid: 488.217926\n    time_utc_usec: 0\n    device_id: 11469068 (Type: 0xAF, SIMULATION:1 (0x01))\n    speed_accuracy: 0.40000\n    course_accuracy: 0.10000\n    eph: 0.90000\n    epv: 1.78000\n    hdop: 0.70000\n    vdop: 1.10000\n    noise: 0\n    jamming_indicator: 0\n    ground_speed: 0.03751\n    vel_north: -0.01888\n    vel_east: -0.03241\n    vel_down: 0.00137\n    course: -2.09836\n    timestamp_time_relative: 0\n    system_error: 0\n    rtcm_injection_rate: 0.00000\n    automatic_gain_control: 0\n    fix_type: 3\n    jamming_state: 0\n    spoofing_state: 0\n    authentication_state: 0\n    vel_ned_valid: True\n    satellites_used: 10\n    selected_rtcm_instance: 0\n    corrections_protocol: 0\n    corrections_crc_failed: False\n    corrections_msg_used: 0\n",
+                                "message": "Sensor data available."
+                            },
+                            "message": "Sensor updates verified."
+                        }
+                    },
+                    "message": "Required sensor updates verified."
+                },
+                "final_processes": {
+                    "success": true
+                }
+            },
+            "failed_checks": [],
+            "message": "Simulation verification passed."
+        },
+        "preflight": {
+            "success": true,
+            "timed_out": false,
+            "last_result": {
+                "success": true,
+                "stage": "preflight",
+                "checks": {
+                    "local_position_ok": true,
+                    "global_position_ok": true,
+                    "home_position_ok": true,
+                    "armable": true,
+                    "disarmed": true,
+                    "on_ground": true
+                },
+                "failed_checks": [],
+                "message": "Preflight verification passed.",
+                "snapshot": {
+                    "vehicle_name": "x500_0",
+                    "instance_id": 0,
+                    "timestamp": 1798393137.1494682,
+                    "collection_seconds": 0.40209641000001284,
+                    "health": {
+                        "local_position_ok": true,
+                        "global_position_ok": true,
+                        "home_position_ok": true,
+                        "armable": true
+                    },
+                    "global_position": {
+                        "latitude_deg": 47.3979712,
+                        "longitude_deg": 8.5461637,
+                        "absolute_altitude_m": 488.2080383300781,
+                        "relative_altitude_m": -0.036000002175569534
+                    },
+                    "local_position": {
+                        "north_m": 0.007476393133401871,
+                        "east_m": 0.02135949581861496,
+                        "down_m": -0.023712158203125
+                    },
+                    "velocity": {
+                        "north_m_s": 0.008999506011605263,
+                        "east_m_s": -0.005045273341238499,
+                        "down_m_s": 0.003175128251314163
+                    },
+                    "flight_state": {
+                        "armed": false,
+                        "in_air": false,
+                        "flight_mode": "HOLD"
+                    }
+                }
+            },
+            "observations": [
+                {
+                    "timestamp": 1798393137.1494813,
+                    "result": {
+                        "success": true,
+                        "stage": "preflight",
+                        "checks": {
+                            "local_position_ok": true,
+                            "global_position_ok": true,
+                            "home_position_ok": true,
+                            "armable": true,
+                            "disarmed": true,
+                            "on_ground": true
+                        },
+                        "failed_checks": [],
+                        "message": "Preflight verification passed.",
+                        "snapshot": {
+                            "vehicle_name": "x500_0",
+                            "instance_id": 0,
+                            "timestamp": 1798393137.1494682,
+                            "collection_seconds": 0.40209641000001284,
+                            "health": {
+                                "local_position_ok": true,
+                                "global_position_ok": true,
+                                "home_position_ok": true,
+                                "armable": true
+                            },
+                            "global_position": {
+                                "latitude_deg": 47.3979712,
+                                "longitude_deg": 8.5461637,
+                                "absolute_altitude_m": 488.2080383300781,
+                                "relative_altitude_m": -0.036000002175569534
+                            },
+                            "local_position": {
+                                "north_m": 0.007476393133401871,
+                                "east_m": 0.02135949581861496,
+                                "down_m": -0.023712158203125
+                            },
+                            "velocity": {
+                                "north_m_s": 0.008999506011605263,
+                                "east_m_s": -0.005045273341238499,
+                                "down_m_s": 0.003175128251314163
+                            },
+                            "flight_state": {
+                                "armed": false,
+                                "in_air": false,
+                                "flight_mode": "HOLD"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "stationary_position": {
+            "success": true,
+            "sample_count": 5,
+            "mean_error_m": 0.03256201271632927,
+            "maximum_error_m": 0.04666999366569836,
+            "rmse_m": 0.0351125016892779,
+            "tolerance_m": 0.5,
+            "errors_m": [
+                0.0102324875581777,
+                0.030151522050550505,
+                0.04666999366569836,
+                0.045055848255677454,
+                0.030700212051542344
+            ],
+            "message": "Hover stability verified."
+        },
+        "ground_truth": {
+            "success": true,
+            "maximum_altitude_discrepancy_m": 0.01678466796875,
+            "all_on_ground_and_disarmed": true,
+            "sample_count": 5
+        },
+        "configure_takeoff": {
+            "success": true,
+            "action": "configure_takeoff",
+            "altitude_m": 5.0
+        },
+        "arm_command": {
+            "success": true,
+            "action": "arm",
+            "message": "Arm command accepted."
+        },
+        "arm_verification": {
+            "success": true,
+            "timed_out": false,
+            "last_result": {
+                "success": true,
+                "flight_state": {
+                    "armed": true,
+                    "in_air": false,
+                    "flight_mode": "HOLD"
+                }
+            },
+            "observations": [
+                {
+                    "timestamp": 1798393146.7835782,
+                    "result": {
+                        "success": true,
+                        "flight_state": {
+                            "armed": true,
+                            "in_air": false,
+                            "flight_mode": "HOLD"
+                        }
+                    }
+                }
+            ]
+        },
+        "takeoff_command": {
+            "success": true,
+            "action": "takeoff",
+            "message": "Takeoff command accepted."
+        },
+        "takeoff_verification": {
+            "success": true,
+            "timed_out": false,
+            "last_result": {
+                "success": true,
+                "checks": {
+                    "px4_altitude": true,
+                    "gazebo_altitude": true,
+                    "altitude_agreement": true,
+                    "armed": true,
+                    "airborne": true
+                },
+                "failed_checks": [],
+                "altitudes": {
+                    "px4_relative_altitude_m": 4.631317138671875,
+                    "gazebo_relative_altitude_m": 4.6108199999999995,
+                    "altitude_discrepancy_m": 0.020497138671875526
+                },
+                "px4_verification": {
+                    "success": true,
+                    "expected_altitude_m": 5.0,
+                    "actual_altitude_m": 4.631317138671875,
+                    "error_m": 0.368682861328125,
+                    "tolerance_m": 0.5,
+                    "message": "Altitude verified."
+                },
+                "gazebo_verification": {
+                    "success": true,
+                    "expected_altitude_m": 5.0,
+                    "actual_altitude_m": 4.6108199999999995,
+                    "error_m": 0.3891800000000005,
+                    "tolerance_m": 0.5,
+                    "message": "Altitude verified."
+                }
+            },
+            "observations": [
+                {
+                    "timestamp": 1798393148.8893492,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_altitude": false,
+                            "gazebo_altitude": false,
+                            "altitude_agreement": true,
+                            "armed": true,
+                            "airborne": false
+                        },
+                        "failed_checks": [
+                            "px4_altitude",
+                            "gazebo_altitude",
+                            "airborne"
+                        ],
+                        "altitudes": {
+                            "px4_relative_altitude_m": 0.056884765625,
+                            "gazebo_relative_altitude_m": 0.0,
+                            "altitude_discrepancy_m": 0.056884765625
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.056884765625,
+                            "error_m": 4.943115234375,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.0,
+                            "error_m": 5.0,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393150.4013662,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_altitude": false,
+                            "gazebo_altitude": false,
+                            "altitude_agreement": true,
+                            "armed": true,
+                            "airborne": true
+                        },
+                        "failed_checks": [
+                            "px4_altitude",
+                            "gazebo_altitude"
+                        ],
+                        "altitudes": {
+                            "px4_relative_altitude_m": 0.028961181640625,
+                            "gazebo_relative_altitude_m": 0.0,
+                            "altitude_discrepancy_m": 0.028961181640625
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.028961181640625,
+                            "error_m": 4.971038818359375,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.0,
+                            "error_m": 5.0,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393152.103059,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_altitude": false,
+                            "gazebo_altitude": false,
+                            "altitude_agreement": true,
+                            "armed": true,
+                            "airborne": true
+                        },
+                        "failed_checks": [
+                            "px4_altitude",
+                            "gazebo_altitude"
+                        ],
+                        "altitudes": {
+                            "px4_relative_altitude_m": 0.031951904296875,
+                            "gazebo_relative_altitude_m": 0.0,
+                            "altitude_discrepancy_m": 0.031951904296875
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.031951904296875,
+                            "error_m": 4.968048095703125,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.0,
+                            "error_m": 5.0,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393153.5972173,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_altitude": false,
+                            "gazebo_altitude": false,
+                            "altitude_agreement": true,
+                            "armed": true,
+                            "airborne": true
+                        },
+                        "failed_checks": [
+                            "px4_altitude",
+                            "gazebo_altitude"
+                        ],
+                        "altitudes": {
+                            "px4_relative_altitude_m": 0.735107421875,
+                            "gazebo_relative_altitude_m": 0.819945,
+                            "altitude_discrepancy_m": 0.08483757812500003
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.735107421875,
+                            "error_m": 4.264892578125,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 0.819945,
+                            "error_m": 4.180055,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393155.293889,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_altitude": false,
+                            "gazebo_altitude": false,
+                            "altitude_agreement": true,
+                            "armed": true,
+                            "airborne": true
+                        },
+                        "failed_checks": [
+                            "px4_altitude",
+                            "gazebo_altitude"
+                        ],
+                        "altitudes": {
+                            "px4_relative_altitude_m": 2.3463134765625,
+                            "gazebo_relative_altitude_m": 2.54037,
+                            "altitude_discrepancy_m": 0.1940565234374998
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 2.3463134765625,
+                            "error_m": 2.6536865234375,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 2.54037,
+                            "error_m": 2.45963,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393156.789373,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_altitude": false,
+                            "gazebo_altitude": false,
+                            "altitude_agreement": true,
+                            "armed": true,
+                            "airborne": true
+                        },
+                        "failed_checks": [
+                            "px4_altitude",
+                            "gazebo_altitude"
+                        ],
+                        "altitudes": {
+                            "px4_relative_altitude_m": 4.04510498046875,
+                            "gazebo_relative_altitude_m": 4.07603,
+                            "altitude_discrepancy_m": 0.030925019531250264
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 4.04510498046875,
+                            "error_m": 0.95489501953125,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 4.07603,
+                            "error_m": 0.9239699999999997,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude outside tolerance."
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393158.4914682,
+                    "result": {
+                        "success": true,
+                        "checks": {
+                            "px4_altitude": true,
+                            "gazebo_altitude": true,
+                            "altitude_agreement": true,
+                            "armed": true,
+                            "airborne": true
+                        },
+                        "failed_checks": [],
+                        "altitudes": {
+                            "px4_relative_altitude_m": 4.631317138671875,
+                            "gazebo_relative_altitude_m": 4.6108199999999995,
+                            "altitude_discrepancy_m": 0.020497138671875526
+                        },
+                        "px4_verification": {
+                            "success": true,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 4.631317138671875,
+                            "error_m": 0.368682861328125,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude verified."
+                        },
+                        "gazebo_verification": {
+                            "success": true,
+                            "expected_altitude_m": 5.0,
+                            "actual_altitude_m": 4.6108199999999995,
+                            "error_m": 0.3891800000000005,
+                            "tolerance_m": 0.5,
+                            "message": "Altitude verified."
+                        }
+                    }
+                }
+            ]
+        },
+        "hover_verification": {
+            "success": true,
+            "duration_seconds": 6.3079378569998426,
+            "position_verification": {
+                "success": true,
+                "sample_count": 4,
+                "mean_error_m": 0.07126853860211459,
+                "maximum_error_m": 0.16608403182380108,
+                "rmse_m": 0.0900816272932862,
+                "tolerance_m": 0.5,
+                "errors_m": [
+                    0.16608403182380108,
+                    0.04259728580064665,
+                    0.029757485910923604,
+                    0.04663535087308703
+                ],
+                "message": "Hover stability verified."
+            },
+            "altitude_checks": [
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_altitude": true,
+                        "gazebo_altitude": true,
+                        "altitude_agreement": true,
+                        "armed": true,
+                        "airborne": true
+                    },
+                    "failed_checks": [],
+                    "altitudes": {
+                        "px4_relative_altitude_m": 4.836090087890625,
+                        "gazebo_relative_altitude_m": 4.80306,
+                        "altitude_discrepancy_m": 0.03303008789062467
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 4.836090087890625,
+                        "error_m": 0.163909912109375,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 4.80306,
+                        "error_m": 0.19693999999999967,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    }
+                },
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_altitude": true,
+                        "gazebo_altitude": true,
+                        "altitude_agreement": true,
+                        "armed": true,
+                        "airborne": true
+                    },
+                    "failed_checks": [],
+                    "altitudes": {
+                        "px4_relative_altitude_m": 4.9620361328125,
+                        "gazebo_relative_altitude_m": 4.9442699999999995,
+                        "altitude_discrepancy_m": 0.0177661328125005
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 4.9620361328125,
+                        "error_m": 0.0379638671875,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 4.9442699999999995,
+                        "error_m": 0.0557300000000005,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    }
+                },
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_altitude": true,
+                        "gazebo_altitude": true,
+                        "altitude_agreement": true,
+                        "armed": true,
+                        "airborne": true
+                    },
+                    "failed_checks": [],
+                    "altitudes": {
+                        "px4_relative_altitude_m": 5.0216064453125,
+                        "gazebo_relative_altitude_m": 4.99916,
+                        "altitude_discrepancy_m": 0.022446445312500174
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 5.0216064453125,
+                        "error_m": 0.0216064453125,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 4.99916,
+                        "error_m": 0.0008400000000001739,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    }
+                },
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_altitude": true,
+                        "gazebo_altitude": true,
+                        "altitude_agreement": true,
+                        "armed": true,
+                        "airborne": true
+                    },
+                    "failed_checks": [],
+                    "altitudes": {
+                        "px4_relative_altitude_m": 5.03826904296875,
+                        "gazebo_relative_altitude_m": 5.05391,
+                        "altitude_discrepancy_m": 0.015640957031250124
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 5.03826904296875,
+                        "error_m": 0.03826904296875,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected_altitude_m": 5.0,
+                        "actual_altitude_m": 5.05391,
+                        "error_m": 0.053910000000000124,
+                        "tolerance_m": 0.5,
+                        "message": "Altitude verified."
+                    }
+                }
+            ]
+        },
+        "position_control_start": {
+            "success": true,
+            "action": "start_position_control",
+            "initial_position": {
+                "north_m": -0.038221828639507294,
+                "east_m": -0.0023454390466213226,
+                "down_m": -5.106689453125
+            }
+        },
+        "movement_command": {
+            "success": true,
+            "action": "set_position_target",
+            "target": {
+                "north_m": 5.00309141818434,
+                "east_m": 0.019619561731815338,
+                "down_m": -5.02764892578125,
+                "yaw_deg": 0.0
+            }
+        },
+        "destination_verification": {
+            "success": true,
+            "timed_out": false,
+            "last_result": {
+                "success": true,
+                "checks": {
+                    "px4_position": true,
+                    "gazebo_position": true,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [],
+                "measurements": {
+                    "px4": {
+                        "north_m": 5.267696297727525,
+                        "east_m": -0.026684122625738382,
+                        "down_m": -4.98175048828125
+                    },
+                    "gazebo": {
+                        "north_m": 5.32428,
+                        "east_m": -0.013712,
+                        "down_m": -4.91476
+                    },
+                    "discrepancy_m": 0.08864376373122652
+                },
+                "px4_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.267696297727525,
+                        "east_m": -0.026684122625738382,
+                        "down_m": -4.98175048828125
+                    },
+                    "error_m": 0.26964123367041265,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "gazebo_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.32428,
+                        "east_m": -0.013712,
+                        "down_m": -4.91476
+                    },
+                    "error_m": 0.3355762133167366,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "airborne": true
+            },
+            "observations": [
+                {
+                    "timestamp": 1798393166.4172156,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_position": false,
+                            "gazebo_position": false,
+                            "measurement_agreement": true
+                        },
+                        "failed_checks": [
+                            "px4_position",
+                            "gazebo_position"
+                        ],
+                        "measurements": {
+                            "px4": {
+                                "north_m": -0.04093123693019152,
+                                "east_m": -0.02164462790824473,
+                                "down_m": -5.0791015625
+                            },
+                            "gazebo": {
+                                "north_m": -0.085158,
+                                "east_m": -0.03151,
+                                "down_m": -5.09387
+                            },
+                            "discrepancy_m": 0.04765961481519928
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected": {
+                                "north_m": 5.0,
+                                "east_m": 0.0,
+                                "down_m": -5.0
+                            },
+                            "actual": {
+                                "north_m": -0.04093123693019152,
+                                "east_m": -0.02164462790824473,
+                                "down_m": -5.0791015625
+                            },
+                            "error_m": 5.0415982865125,
+                            "tolerance_m": 0.5,
+                            "message": "Position outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected": {
+                                "north_m": 5.0,
+                                "east_m": 0.0,
+                                "down_m": -5.0
+                            },
+                            "actual": {
+                                "north_m": -0.085158,
+                                "east_m": -0.03151,
+                                "down_m": -5.09387
+                            },
+                            "error_m": 5.086121935420345,
+                            "tolerance_m": 0.5,
+                            "message": "Position outside tolerance."
+                        },
+                        "airborne": true
+                    }
+                },
+                {
+                    "timestamp": 1798393168.1232748,
+                    "result": {
+                        "success": false,
+                        "checks": {
+                            "px4_position": false,
+                            "gazebo_position": false,
+                            "measurement_agreement": true
+                        },
+                        "failed_checks": [
+                            "px4_position",
+                            "gazebo_position"
+                        ],
+                        "measurements": {
+                            "px4": {
+                                "north_m": 3.58957592304796,
+                                "east_m": 0.1449555680155754,
+                                "down_m": -5.063751220703125
+                            },
+                            "gazebo": {
+                                "north_m": 3.75152,
+                                "east_m": 0.189051,
+                                "down_m": -5.07777
+                            },
+                            "discrepancy_m": 0.1684245153020067
+                        },
+                        "px4_verification": {
+                            "success": false,
+                            "expected": {
+                                "north_m": 5.0,
+                                "east_m": 0.0,
+                                "down_m": -5.0
+                            },
+                            "actual": {
+                                "north_m": 3.58957592304796,
+                                "east_m": 0.1449555680155754,
+                                "down_m": -5.063751220703125
+                            },
+                            "error_m": 1.4192858808872408,
+                            "tolerance_m": 0.5,
+                            "message": "Position outside tolerance."
+                        },
+                        "gazebo_verification": {
+                            "success": false,
+                            "expected": {
+                                "north_m": 5.0,
+                                "east_m": 0.0,
+                                "down_m": -5.0
+                            },
+                            "actual": {
+                                "north_m": 3.75152,
+                                "east_m": 0.189051,
+                                "down_m": -5.07777
+                            },
+                            "error_m": 1.265105040659075,
+                            "tolerance_m": 0.5,
+                            "message": "Position outside tolerance."
+                        },
+                        "airborne": true
+                    }
+                },
+                {
+                    "timestamp": 1798393169.6285985,
+                    "result": {
+                        "success": true,
+                        "checks": {
+                            "px4_position": true,
+                            "gazebo_position": true,
+                            "measurement_agreement": true
+                        },
+                        "failed_checks": [],
+                        "measurements": {
+                            "px4": {
+                                "north_m": 5.267696297727525,
+                                "east_m": -0.026684122625738382,
+                                "down_m": -4.98175048828125
+                            },
+                            "gazebo": {
+                                "north_m": 5.32428,
+                                "east_m": -0.013712,
+                                "down_m": -4.91476
+                            },
+                            "discrepancy_m": 0.08864376373122652
+                        },
+                        "px4_verification": {
+                            "success": true,
+                            "expected": {
+                                "north_m": 5.0,
+                                "east_m": 0.0,
+                                "down_m": -5.0
+                            },
+                            "actual": {
+                                "north_m": 5.267696297727525,
+                                "east_m": -0.026684122625738382,
+                                "down_m": -4.98175048828125
+                            },
+                            "error_m": 0.26964123367041265,
+                            "tolerance_m": 0.5,
+                            "message": "Position verified."
+                        },
+                        "gazebo_verification": {
+                            "success": true,
+                            "expected": {
+                                "north_m": 5.0,
+                                "east_m": 0.0,
+                                "down_m": -5.0
+                            },
+                            "actual": {
+                                "north_m": 5.32428,
+                                "east_m": -0.013712,
+                                "down_m": -4.91476
+                            },
+                            "error_m": 0.3355762133167366,
+                            "tolerance_m": 0.5,
+                            "message": "Position verified."
+                        },
+                        "airborne": true
+                    }
+                }
+            ]
+        },
+        "destination_hold": {
+            "success": true,
+            "duration_seconds": 6.0072846079999636,
+            "sample_count": 4,
+            "maximum_discrepancy_m": 0.1453595769599481,
+            "checks": [
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_position": true,
+                        "gazebo_position": true,
+                        "measurement_agreement": true
+                    },
+                    "failed_checks": [],
+                    "measurements": {
+                        "px4": {
+                            "north_m": 5.215039170347154,
+                            "east_m": -0.03688406944274902,
+                            "down_m": -4.978302001953125
+                        },
+                        "gazebo": {
+                            "north_m": 5.33924,
+                            "east_m": -0.041312,
+                            "down_m": -4.90291
+                        },
+                        "discrepancy_m": 0.1453595769599481
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 5.215039170347154,
+                            "east_m": -0.03688406944274902,
+                            "down_m": -4.978302001953125
+                        },
+                        "error_m": 0.21925574674678905,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 5.33924,
+                            "east_m": -0.041312,
+                            "down_m": -4.90291
+                        },
+                        "error_m": 0.3552702169391632,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "airborne": true
+                },
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_position": true,
+                        "gazebo_position": true,
+                        "measurement_agreement": true
+                    },
+                    "failed_checks": [],
+                    "measurements": {
+                        "px4": {
+                            "north_m": 5.178369916044176,
+                            "east_m": -0.027148162946105003,
+                            "down_m": -4.980499267578125
+                        },
+                        "gazebo": {
+                            "north_m": 5.23295,
+                            "east_m": -0.046805,
+                            "down_m": -4.89585
+                        },
+                        "discrepancy_m": 0.10262005315288603
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 5.178369916044176,
+                            "east_m": -0.027148162946105003,
+                            "down_m": -4.980499267578125
+                        },
+                        "error_m": 0.18147486951626138,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 5.23295,
+                            "east_m": -0.046805,
+                            "down_m": -4.89585
+                        },
+                        "error_m": 0.2594294374680711,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "airborne": true
+                },
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_position": true,
+                        "gazebo_position": true,
+                        "measurement_agreement": true
+                    },
+                    "failed_checks": [],
+                    "measurements": {
+                        "px4": {
+                            "north_m": 5.024066842161119,
+                            "east_m": -0.020060438255313784,
+                            "down_m": -4.97027587890625
+                        },
+                        "gazebo": {
+                            "north_m": 5.0359,
+                            "east_m": -0.016584,
+                            "down_m": -4.86872
+                        },
+                        "discrepancy_m": 0.10230203217827027
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 5.024066842161119,
+                            "east_m": -0.020060438255313784,
+                            "down_m": -4.97027587890625
+                        },
+                        "error_m": 0.04318746866163129,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 5.0359,
+                            "east_m": -0.016584,
+                            "down_m": -4.86872
+                        },
+                        "error_m": 0.13710681039248218,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "airborne": true
+                },
+                {
+                    "success": true,
+                    "checks": {
+                        "px4_position": true,
+                        "gazebo_position": true,
+                        "measurement_agreement": true
+                    },
+                    "failed_checks": [],
+                    "measurements": {
+                        "px4": {
+                            "north_m": 4.95274821575731,
+                            "east_m": -5.85801899433136e-06,
+                            "down_m": -4.969329833984375
+                        },
+                        "gazebo": {
+                            "north_m": 4.96971,
+                            "east_m": -0.002695,
+                            "down_m": -4.8799399999999995
+                        },
+                        "discrepancy_m": 0.09102459024375653
+                    },
+                    "px4_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 4.95274821575731,
+                            "east_m": -5.85801899433136e-06,
+                            "down_m": -4.969329833984375
+                        },
+                        "error_m": 0.05633285215449396,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "gazebo_verification": {
+                        "success": true,
+                        "expected": {
+                            "north_m": 5.0,
+                            "east_m": 0.0,
+                            "down_m": -5.0
+                        },
+                        "actual": {
+                            "north_m": 4.96971,
+                            "east_m": -0.002695,
+                            "down_m": -4.8799399999999995
+                        },
+                        "error_m": 0.12385132508374755,
+                        "tolerance_m": 0.5,
+                        "message": "Position verified."
+                    },
+                    "airborne": true
+                }
+            ]
+        },
+        "position_control_stop": {
+            "success": true,
+            "action": "stop_position_control"
+        },
+        "horizontal_movement": {
+            "success": true,
+            "target": {
+                "north_m": 5.00309141818434,
+                "east_m": 0.019619561731815338,
+                "down_m": -5.02764892578125
+            },
+            "expected_displacement": {
+                "north_m": 5.0,
+                "east_m": 0.0,
+                "down_m": -5.0
+            },
+            "sample_count": 7
+        },
+        "land_command": {
+            "success": true,
+            "action": "land",
+            "message": "Landing command accepted."
+        },
+        "landing_verification": {
+            "success": true,
+            "timed_out": false,
+            "last_result": {
+                "success": true,
+                "stage": "landing",
+                "checks": {
+                    "on_ground": true,
+                    "disarmed": true
+                },
+                "failed_checks": [],
+                "message": "Landing verified.",
+                "gazebo_grounded": true,
+                "observation": {
+                    "timestamp": 1798393187.8467555,
+                    "collection_seconds": 1.0065773810001701,
+                    "px4_position": {
+                        "north_m": 4.920610427856445,
+                        "east_m": -0.004988788161426783,
+                        "down_m": -0.027496337890625
+                    },
+                    "px4_velocity": {
+                        "north_m_s": -0.0021836552768945694,
+                        "east_m_s": -0.010662649758160114,
+                        "down_m_s": -0.0029993478674441576
+                    },
+                    "gazebo_position": {
+                        "x": -0.009308,
+                        "y": 4.94682,
+                        "z": -0.013
+                    },
+                    "flight_state": {
+                        "armed": false,
+                        "in_air": false,
+                        "flight_mode": "HOLD"
+                    },
+                    "relative_altitudes": {
+                        "px4_relative_altitude_m": -0.000152587890625,
+                        "gazebo_relative_altitude_m": 0.0,
+                        "altitude_discrepancy_m": 0.000152587890625
+                    }
+                }
+            },
+            "observations": [
+                {
+                    "timestamp": 1798393176.7284365,
+                    "result": {
+                        "success": false,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": false,
+                            "disarmed": false
+                        },
+                        "failed_checks": [
+                            "on_ground",
+                            "disarmed"
+                        ],
+                        "message": "Landing verification failed.",
+                        "gazebo_grounded": false,
+                        "observation": {
+                            "timestamp": 1798393176.7284045,
+                            "collection_seconds": 1.0674823910001123,
+                            "px4_position": {
+                                "north_m": 4.959483623504639,
+                                "east_m": 0.02289360575377941,
+                                "down_m": -4.9945068359375
+                            },
+                            "px4_velocity": {
+                                "north_m_s": 0.019075926393270493,
+                                "east_m_s": -0.0018741593230515718,
+                                "down_m_s": -0.0332658514380455
+                            },
+                            "gazebo_position": {
+                                "x": -0.004167,
+                                "y": 4.96645,
+                                "z": 4.89751
+                            },
+                            "flight_state": {
+                                "armed": true,
+                                "in_air": true,
+                                "flight_mode": "LAND"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": 4.96685791015625,
+                                "gazebo_relative_altitude_m": 4.9105099999999995,
+                                "altitude_discrepancy_m": 0.056347910156250514
+                            }
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393178.2355216,
+                    "result": {
+                        "success": false,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": false,
+                            "disarmed": false
+                        },
+                        "failed_checks": [
+                            "on_ground",
+                            "disarmed"
+                        ],
+                        "message": "Landing verification failed.",
+                        "gazebo_grounded": false,
+                        "observation": {
+                            "timestamp": 1798393178.2354798,
+                            "collection_seconds": 1.006461427999966,
+                            "px4_position": {
+                                "north_m": 4.939009666442871,
+                                "east_m": 0.020516442134976387,
+                                "down_m": -4.2474365234375
+                            },
+                            "px4_velocity": {
+                                "north_m_s": 0.0029500729870051146,
+                                "east_m_s": -0.005458767991513014,
+                                "down_m_s": 0.6096574664115906
+                            },
+                            "gazebo_position": {
+                                "x": -0.013349,
+                                "y": 4.93015,
+                                "z": 4.13277
+                            },
+                            "flight_state": {
+                                "armed": true,
+                                "in_air": true,
+                                "flight_mode": "LAND"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": 4.21978759765625,
+                                "gazebo_relative_altitude_m": 4.14577,
+                                "altitude_discrepancy_m": 0.07401759765625027
+                            }
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393179.938439,
+                    "result": {
+                        "success": false,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": false,
+                            "disarmed": false
+                        },
+                        "failed_checks": [
+                            "on_ground",
+                            "disarmed"
+                        ],
+                        "message": "Landing verification failed.",
+                        "gazebo_grounded": false,
+                        "observation": {
+                            "timestamp": 1798393179.9384215,
+                            "collection_seconds": 1.2006405309998627,
+                            "px4_position": {
+                                "north_m": 4.905246734619141,
+                                "east_m": -0.003275906201452017,
+                                "down_m": -3.320587158203125
+                            },
+                            "px4_velocity": {
+                                "north_m_s": 0.02516915649175644,
+                                "east_m_s": -0.0012400727719068527,
+                                "down_m_s": 0.7022095918655396
+                            },
+                            "gazebo_position": {
+                                "x": -0.007267,
+                                "y": 4.92276,
+                                "z": 3.22259
+                            },
+                            "flight_state": {
+                                "armed": true,
+                                "in_air": true,
+                                "flight_mode": "LAND"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": 3.292938232421875,
+                                "gazebo_relative_altitude_m": 3.2355899999999997,
+                                "altitude_discrepancy_m": 0.057348232421875256
+                            }
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393181.4325547,
+                    "result": {
+                        "success": false,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": false,
+                            "disarmed": false
+                        },
+                        "failed_checks": [
+                            "on_ground",
+                            "disarmed"
+                        ],
+                        "message": "Landing verification failed.",
+                        "gazebo_grounded": false,
+                        "observation": {
+                            "timestamp": 1798393181.4325438,
+                            "collection_seconds": 0.9935787009999331,
+                            "px4_position": {
+                                "north_m": 4.956735134124756,
+                                "east_m": 0.04438444972038269,
+                                "down_m": -2.20404052734375
+                            },
+                            "px4_velocity": {
+                                "north_m_s": 0.024702144786715508,
+                                "east_m_s": 3.79652192350477e-06,
+                                "down_m_s": 0.7199227213859558
+                            },
+                            "gazebo_position": {
+                                "x": 0.036227,
+                                "y": 4.974,
+                                "z": 2.08368
+                            },
+                            "flight_state": {
+                                "armed": true,
+                                "in_air": true,
+                                "flight_mode": "LAND"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": 2.1763916015625,
+                                "gazebo_relative_altitude_m": 2.09668,
+                                "altitude_discrepancy_m": 0.0797116015624999
+                            }
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393183.1345897,
+                    "result": {
+                        "success": false,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": false,
+                            "disarmed": false
+                        },
+                        "failed_checks": [
+                            "on_ground",
+                            "disarmed"
+                        ],
+                        "message": "Landing verification failed.",
+                        "gazebo_grounded": false,
+                        "observation": {
+                            "timestamp": 1798393183.1345792,
+                            "collection_seconds": 1.2017340520001198,
+                            "px4_position": {
+                                "north_m": 4.975098133087158,
+                                "east_m": 0.034396879374980927,
+                                "down_m": -1.22088623046875
+                            },
+                            "px4_velocity": {
+                                "north_m_s": -0.0006915766862221062,
+                                "east_m_s": -0.023982707411050797,
+                                "down_m_s": 0.714065432548523
+                            },
+                            "gazebo_position": {
+                                "x": 0.013744,
+                                "y": 4.97023,
+                                "z": 1.13386
+                            },
+                            "flight_state": {
+                                "armed": true,
+                                "in_air": true,
+                                "flight_mode": "LAND"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": 1.1932373046875,
+                                "gazebo_relative_altitude_m": 1.14686,
+                                "altitude_discrepancy_m": 0.04637730468750001
+                            }
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393184.6378338,
+                    "result": {
+                        "success": false,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": false,
+                            "disarmed": false
+                        },
+                        "failed_checks": [
+                            "on_ground",
+                            "disarmed"
+                        ],
+                        "message": "Landing verification failed.",
+                        "gazebo_grounded": true,
+                        "observation": {
+                            "timestamp": 1798393184.637817,
+                            "collection_seconds": 1.0027053899998464,
+                            "px4_position": {
+                                "north_m": 4.940792560577393,
+                                "east_m": 0.017432212829589844,
+                                "down_m": -0.11383056640625
+                            },
+                            "px4_velocity": {
+                                "north_m_s": 0.014636548236012459,
+                                "east_m_s": -0.007091199047863483,
+                                "down_m_s": 0.7116339206695557
+                            },
+                            "gazebo_position": {
+                                "x": -0.004929,
+                                "y": 4.95109,
+                                "z": 0.009384
+                            },
+                            "flight_state": {
+                                "armed": true,
+                                "in_air": true,
+                                "flight_mode": "LAND"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": 0.086181640625,
+                                "gazebo_relative_altitude_m": 0.022384,
+                                "altitude_discrepancy_m": 0.063797640625
+                            }
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393186.3399312,
+                    "result": {
+                        "success": false,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": true,
+                            "disarmed": false
+                        },
+                        "failed_checks": [
+                            "disarmed"
+                        ],
+                        "message": "Landing verification failed.",
+                        "gazebo_grounded": true,
+                        "observation": {
+                            "timestamp": 1798393186.3399029,
+                            "collection_seconds": 1.201379063999866,
+                            "px4_position": {
+                                "north_m": 4.939589023590088,
+                                "east_m": -0.012128573842346668,
+                                "down_m": -0.015838623046875
+                            },
+                            "px4_velocity": {
+                                "north_m_s": 0.010621213354170322,
+                                "east_m_s": -0.0175189059227705,
+                                "down_m_s": -0.012487467378377914
+                            },
+                            "gazebo_position": {
+                                "x": -0.009308,
+                                "y": 4.94682,
+                                "z": -0.013003
+                            },
+                            "flight_state": {
+                                "armed": true,
+                                "in_air": false,
+                                "flight_mode": "LAND"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": -0.011810302734375,
+                                "gazebo_relative_altitude_m": -3.0000000000012655e-06,
+                                "altitude_discrepancy_m": 0.011807302734374999
+                            }
+                        }
+                    }
+                },
+                {
+                    "timestamp": 1798393187.8467698,
+                    "result": {
+                        "success": true,
+                        "stage": "landing",
+                        "checks": {
+                            "on_ground": true,
+                            "disarmed": true
+                        },
+                        "failed_checks": [],
+                        "message": "Landing verified.",
+                        "gazebo_grounded": true,
+                        "observation": {
+                            "timestamp": 1798393187.8467555,
+                            "collection_seconds": 1.0065773810001701,
+                            "px4_position": {
+                                "north_m": 4.920610427856445,
+                                "east_m": -0.004988788161426783,
+                                "down_m": -0.027496337890625
+                            },
+                            "px4_velocity": {
+                                "north_m_s": -0.0021836552768945694,
+                                "east_m_s": -0.010662649758160114,
+                                "down_m_s": -0.0029993478674441576
+                            },
+                            "gazebo_position": {
+                                "x": -0.009308,
+                                "y": 4.94682,
+                                "z": -0.013
+                            },
+                            "flight_state": {
+                                "armed": false,
+                                "in_air": false,
+                                "flight_mode": "HOLD"
+                            },
+                            "relative_altitudes": {
+                                "px4_relative_altitude_m": -0.000152587890625,
+                                "gazebo_relative_altitude_m": 0.0,
+                                "altitude_discrepancy_m": 0.000152587890625
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "flight_mission": {
+            "success": true,
+            "message": "Flight mission completed and verified.",
+            "sample_count": 19
+        }
+    },
+    "observations": [
+        {
+            "timestamp": 1798393139.3447788,
+            "collection_seconds": 1.0989329829999406,
+            "px4_position": {
+                "north_m": 0.007167038507759571,
+                "east_m": 0.026115238666534424,
+                "down_m": -0.034423828125
+            },
+            "px4_velocity": {
+                "north_m_s": 0.009538122452795506,
+                "east_m_s": 0.001842295634560287,
+                "down_m_s": 0.0005279798060655594
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.00677490234375,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.00677490234375
+            }
+        },
+        {
+            "timestamp": 1798393140.4535062,
+            "collection_seconds": 0.6079566700000214,
+            "px4_position": {
+                "north_m": -0.02134702354669571,
+                "east_m": 0.028817420825362206,
+                "down_m": -0.042724609375
+            },
+            "px4_velocity": {
+                "north_m_s": -0.010994031094014645,
+                "east_m_s": -0.0004543954855762422,
+                "down_m_s": -0.004747395403683186
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.01507568359375,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.01507568359375
+            }
+        },
+        {
+            "timestamp": 1798393141.5611367,
+            "collection_seconds": 0.607250878000059,
+            "px4_position": {
+                "north_m": -0.03911290317773819,
+                "east_m": 0.030350754037499428,
+                "down_m": -0.04443359375
+            },
+            "px4_velocity": {
+                "north_m_s": -0.015510998666286469,
+                "east_m_s": -0.001366369309835136,
+                "down_m_s": -0.0021897200495004654
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.01678466796875,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.01678466796875
+            }
+        },
+        {
+            "timestamp": 1798393142.658658,
+            "collection_seconds": 0.5967198649998409,
+            "px4_position": {
+                "north_m": -0.04008592665195465,
+                "east_m": 0.03039221465587616,
+                "down_m": -0.034698486328125
+            },
+            "px4_velocity": {
+                "north_m_s": -0.015206105075776577,
+                "east_m_s": -0.003183887107297778,
+                "down_m_s": 0.003219740465283394
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.007049560546875,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.007049560546875
+            }
+        },
+        {
+            "timestamp": 1798393143.7594347,
+            "collection_seconds": 0.6001671779999924,
+            "px4_position": {
+                "north_m": -0.024059327319264412,
+                "east_m": 0.01620129495859146,
+                "down_m": -0.01373291015625
+            },
+            "px4_velocity": {
+                "north_m_s": -0.005766944959759712,
+                "east_m_s": -0.007545690983533859,
+                "down_m_s": 0.008419210091233253
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.013916015625,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.013916015625
+            }
+        }
+    ],
+    "error": null,
+    "cleanup": {
+        "connection_closed": true,
+        "simulation_stopped": true,
+        "remaining_mavsdk_pids": [],
+        "mavsdk_released": true
+    },
+    "simulation_status": {
+        "world_name": "single_uav_mission_lab",
+        "world_file": "simulation/worlds/single_uav_mission_lab.sdf",
+        "partition": "uav_agent_881c954dd69b4480b9ff172aa0bcd2b6",
+        "running": true,
+        "gazebo": {
+            "status": "running",
+            "running": true,
+            "pid": 5006,
+            "exit_code": null
+        },
+        "px4": {
+            "status": "running",
+            "running": true,
+            "pid": 5091,
+            "exit_code": null
+        }
+    },
+    "baseline": {
+        "timestamp": 1798393138.2458315,
+        "collection_seconds": 1.096321171999989,
+        "px4_position": {
+            "north_m": 0.00309141818434,
+            "east_m": 0.019619561731815338,
+            "down_m": -0.02764892578125
+        },
+        "px4_velocity": {
+            "north_m_s": 0.0027597835287451744,
+            "east_m_s": -0.005323601886630058,
+            "down_m_s": 0.0011947023449465632
+        },
+        "gazebo_position": {
+            "x": -0.0,
+            "y": 0.0,
+            "z": -0.013
+        },
+        "flight_state": {
+            "armed": false,
+            "in_air": false,
+            "flight_mode": "HOLD"
+        }
+    },
+    "flight_observations": [
+        {
+            "timestamp": 1798393148.8893275,
+            "collection_seconds": 1.0973099360001015,
+            "px4_position": {
+                "north_m": -0.01585347391664982,
+                "east_m": 0.026763642206788063,
+                "down_m": -0.08453369140625
+            },
+            "px4_velocity": {
+                "north_m_s": -0.004466888960450888,
+                "east_m_s": -0.002682657213881612,
+                "down_m_s": -0.02218778245151043
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": false,
+                "flight_mode": "TAKEOFF"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.056884765625,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.056884765625
+            }
+        },
+        {
+            "timestamp": 1798393150.4013312,
+            "collection_seconds": 1.011566177999839,
+            "px4_position": {
+                "north_m": -0.0015340886311605573,
+                "east_m": 0.02548328787088394,
+                "down_m": -0.056610107421875
+            },
+            "px4_velocity": {
+                "north_m_s": 0.0006695554475300014,
+                "east_m_s": -0.0007561605889350176,
+                "down_m_s": -0.0010385769419372082
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "TAKEOFF"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.028961181640625,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.028961181640625
+            }
+        },
+        {
+            "timestamp": 1798393152.1030402,
+            "collection_seconds": 1.2012325260000125,
+            "px4_position": {
+                "north_m": -0.019131962209939957,
+                "east_m": 0.02060362510383129,
+                "down_m": -0.059600830078125
+            },
+            "px4_velocity": {
+                "north_m_s": -0.00917776022106409,
+                "east_m_s": -0.00014471291797235608,
+                "down_m_s": 0.004537333268672228
+            },
+            "gazebo_position": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "TAKEOFF"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.031951904296875,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.031951904296875
+            }
+        },
+        {
+            "timestamp": 1798393153.5972028,
+            "collection_seconds": 0.9934861330000331,
+            "px4_position": {
+                "north_m": -0.0023413526359945536,
+                "east_m": 0.02156624011695385,
+                "down_m": -0.76275634765625
+            },
+            "px4_velocity": {
+                "north_m_s": 0.0004334772238507867,
+                "east_m_s": 0.005706452298909426,
+                "down_m_s": -1.0247381925582886
+            },
+            "gazebo_position": {
+                "x": 0.010021,
+                "y": 0.009499,
+                "z": 0.806945
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "TAKEOFF"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.735107421875,
+                "gazebo_relative_altitude_m": 0.819945,
+                "altitude_discrepancy_m": 0.08483757812500003
+            }
+        },
+        {
+            "timestamp": 1798393155.2938454,
+            "collection_seconds": 1.196134640000082,
+            "px4_position": {
+                "north_m": -0.009532100521028042,
+                "east_m": 0.01582644134759903,
+                "down_m": -2.37396240234375
+            },
+            "px4_velocity": {
+                "north_m_s": -0.029033195227384567,
+                "east_m_s": -0.0008545983000658453,
+                "down_m_s": -1.2684096097946167
+            },
+            "gazebo_position": {
+                "x": 0.001889,
+                "y": -0.017348,
+                "z": 2.52737
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "TAKEOFF"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 2.3463134765625,
+                "gazebo_relative_altitude_m": 2.54037,
+                "altitude_discrepancy_m": 0.1940565234374998
+            }
+        },
+        {
+            "timestamp": 1798393156.789357,
+            "collection_seconds": 0.9946427360000598,
+            "px4_position": {
+                "north_m": -0.04301759600639343,
+                "east_m": 0.035638272762298584,
+                "down_m": -4.07275390625
+            },
+            "px4_velocity": {
+                "north_m_s": 0.030204564332962036,
+                "east_m_s": 0.006751823704689741,
+                "down_m_s": -0.8122543096542358
+            },
+            "gazebo_position": {
+                "x": 0.0142,
+                "y": 0.001816,
+                "z": 4.06303
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 4.04510498046875,
+                "gazebo_relative_altitude_m": 4.07603,
+                "altitude_discrepancy_m": 0.030925019531250264
+            }
+        },
+        {
+            "timestamp": 1798393158.491453,
+            "collection_seconds": 1.2013733510000293,
+            "px4_position": {
+                "north_m": 0.00864384789019823,
+                "east_m": 0.020635567605495453,
+                "down_m": -4.658966064453125
+            },
+            "px4_velocity": {
+                "north_m_s": -0.010631639510393143,
+                "east_m_s": -0.01621818169951439,
+                "down_m_s": -0.2428484857082367
+            },
+            "gazebo_position": {
+                "x": -0.011676,
+                "y": 0.023621,
+                "z": 4.59782
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 4.631317138671875,
+                "gazebo_relative_altitude_m": 4.6108199999999995,
+                "altitude_discrepancy_m": 0.020497138671875526
+            }
+        },
+        {
+            "timestamp": 1798393159.5926368,
+            "collection_seconds": 1.1011170899998888,
+            "px4_position": {
+                "north_m": -0.02201337181031704,
+                "east_m": 0.010281689465045929,
+                "down_m": -4.863739013671875
+            },
+            "px4_velocity": {
+                "north_m_s": -0.02889508754014969,
+                "east_m_s": 0.012034757994115353,
+                "down_m_s": -0.11420180648565292
+            },
+            "gazebo_position": {
+                "x": -0.01178,
+                "y": -0.004214,
+                "z": 4.79006
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 4.836090087890625,
+                "gazebo_relative_altitude_m": 4.80306,
+                "altitude_discrepancy_m": 0.03303008789062467
+            }
+        },
+        {
+            "timestamp": 1798393161.1022096,
+            "collection_seconds": 1.0094535440000527,
+            "px4_position": {
+                "north_m": -0.015986548736691475,
+                "east_m": 0.016569197177886963,
+                "down_m": -4.98968505859375
+            },
+            "px4_velocity": {
+                "north_m_s": 0.013428733684122562,
+                "east_m_s": 0.005769392475485802,
+                "down_m_s": -0.05055442079901695
+            },
+            "gazebo_position": {
+                "x": -0.000173,
+                "y": 0.005726,
+                "z": 4.93127
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 4.9620361328125,
+                "gazebo_relative_altitude_m": 4.9442699999999995,
+                "altitude_discrepancy_m": 0.0177661328125005
+            }
+        },
+        {
+            "timestamp": 1798393162.8006546,
+            "collection_seconds": 1.1968694709999,
+            "px4_position": {
+                "north_m": -0.008735460229218006,
+                "east_m": 0.03631670027971268,
+                "down_m": -5.04925537109375
+            },
+            "px4_velocity": {
+                "north_m_s": -0.01803934946656227,
+                "east_m_s": 0.003701284294947982,
+                "down_m_s": -0.007553699892014265
+            },
+            "gazebo_position": {
+                "x": 0.010829,
+                "y": -0.018021,
+                "z": 4.98616
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 5.0216064453125,
+                "gazebo_relative_altitude_m": 4.99916,
+                "altitude_discrepancy_m": 0.022446445312500174
+            }
+        },
+        {
+            "timestamp": 1798393164.298794,
+            "collection_seconds": 0.997959617999868,
+            "px4_position": {
+                "north_m": -0.018151525408029556,
+                "east_m": 0.03571532666683197,
+                "down_m": -5.06591796875
+            },
+            "px4_velocity": {
+                "north_m_s": 0.01738012582063675,
+                "east_m_s": -0.007313885726034641,
+                "down_m_s": -0.009045143611729145
+            },
+            "gazebo_position": {
+                "x": -0.009265,
+                "y": -0.033156,
+                "z": 5.04091
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 5.03826904296875,
+                "gazebo_relative_altitude_m": 5.05391,
+                "altitude_discrepancy_m": 0.015640957031250124
+            }
+        },
+        {
+            "timestamp": 1798393176.7284045,
+            "collection_seconds": 1.0674823910001123,
+            "px4_position": {
+                "north_m": 4.959483623504639,
+                "east_m": 0.02289360575377941,
+                "down_m": -4.9945068359375
+            },
+            "px4_velocity": {
+                "north_m_s": 0.019075926393270493,
+                "east_m_s": -0.0018741593230515718,
+                "down_m_s": -0.0332658514380455
+            },
+            "gazebo_position": {
+                "x": -0.004167,
+                "y": 4.96645,
+                "z": 4.89751
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "LAND"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 4.96685791015625,
+                "gazebo_relative_altitude_m": 4.9105099999999995,
+                "altitude_discrepancy_m": 0.056347910156250514
+            }
+        },
+        {
+            "timestamp": 1798393178.2354798,
+            "collection_seconds": 1.006461427999966,
+            "px4_position": {
+                "north_m": 4.939009666442871,
+                "east_m": 0.020516442134976387,
+                "down_m": -4.2474365234375
+            },
+            "px4_velocity": {
+                "north_m_s": 0.0029500729870051146,
+                "east_m_s": -0.005458767991513014,
+                "down_m_s": 0.6096574664115906
+            },
+            "gazebo_position": {
+                "x": -0.013349,
+                "y": 4.93015,
+                "z": 4.13277
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "LAND"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 4.21978759765625,
+                "gazebo_relative_altitude_m": 4.14577,
+                "altitude_discrepancy_m": 0.07401759765625027
+            }
+        },
+        {
+            "timestamp": 1798393179.9384215,
+            "collection_seconds": 1.2006405309998627,
+            "px4_position": {
+                "north_m": 4.905246734619141,
+                "east_m": -0.003275906201452017,
+                "down_m": -3.320587158203125
+            },
+            "px4_velocity": {
+                "north_m_s": 0.02516915649175644,
+                "east_m_s": -0.0012400727719068527,
+                "down_m_s": 0.7022095918655396
+            },
+            "gazebo_position": {
+                "x": -0.007267,
+                "y": 4.92276,
+                "z": 3.22259
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "LAND"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 3.292938232421875,
+                "gazebo_relative_altitude_m": 3.2355899999999997,
+                "altitude_discrepancy_m": 0.057348232421875256
+            }
+        },
+        {
+            "timestamp": 1798393181.4325438,
+            "collection_seconds": 0.9935787009999331,
+            "px4_position": {
+                "north_m": 4.956735134124756,
+                "east_m": 0.04438444972038269,
+                "down_m": -2.20404052734375
+            },
+            "px4_velocity": {
+                "north_m_s": 0.024702144786715508,
+                "east_m_s": 3.79652192350477e-06,
+                "down_m_s": 0.7199227213859558
+            },
+            "gazebo_position": {
+                "x": 0.036227,
+                "y": 4.974,
+                "z": 2.08368
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "LAND"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 2.1763916015625,
+                "gazebo_relative_altitude_m": 2.09668,
+                "altitude_discrepancy_m": 0.0797116015624999
+            }
+        },
+        {
+            "timestamp": 1798393183.1345792,
+            "collection_seconds": 1.2017340520001198,
+            "px4_position": {
+                "north_m": 4.975098133087158,
+                "east_m": 0.034396879374980927,
+                "down_m": -1.22088623046875
+            },
+            "px4_velocity": {
+                "north_m_s": -0.0006915766862221062,
+                "east_m_s": -0.023982707411050797,
+                "down_m_s": 0.714065432548523
+            },
+            "gazebo_position": {
+                "x": 0.013744,
+                "y": 4.97023,
+                "z": 1.13386
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "LAND"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 1.1932373046875,
+                "gazebo_relative_altitude_m": 1.14686,
+                "altitude_discrepancy_m": 0.04637730468750001
+            }
+        },
+        {
+            "timestamp": 1798393184.637817,
+            "collection_seconds": 1.0027053899998464,
+            "px4_position": {
+                "north_m": 4.940792560577393,
+                "east_m": 0.017432212829589844,
+                "down_m": -0.11383056640625
+            },
+            "px4_velocity": {
+                "north_m_s": 0.014636548236012459,
+                "east_m_s": -0.007091199047863483,
+                "down_m_s": 0.7116339206695557
+            },
+            "gazebo_position": {
+                "x": -0.004929,
+                "y": 4.95109,
+                "z": 0.009384
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": true,
+                "flight_mode": "LAND"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": 0.086181640625,
+                "gazebo_relative_altitude_m": 0.022384,
+                "altitude_discrepancy_m": 0.063797640625
+            }
+        },
+        {
+            "timestamp": 1798393186.3399029,
+            "collection_seconds": 1.201379063999866,
+            "px4_position": {
+                "north_m": 4.939589023590088,
+                "east_m": -0.012128573842346668,
+                "down_m": -0.015838623046875
+            },
+            "px4_velocity": {
+                "north_m_s": 0.010621213354170322,
+                "east_m_s": -0.0175189059227705,
+                "down_m_s": -0.012487467378377914
+            },
+            "gazebo_position": {
+                "x": -0.009308,
+                "y": 4.94682,
+                "z": -0.013003
+            },
+            "flight_state": {
+                "armed": true,
+                "in_air": false,
+                "flight_mode": "LAND"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.011810302734375,
+                "gazebo_relative_altitude_m": -3.0000000000012655e-06,
+                "altitude_discrepancy_m": 0.011807302734374999
+            }
+        },
+        {
+            "timestamp": 1798393187.8467555,
+            "collection_seconds": 1.0065773810001701,
+            "px4_position": {
+                "north_m": 4.920610427856445,
+                "east_m": -0.004988788161426783,
+                "down_m": -0.027496337890625
+            },
+            "px4_velocity": {
+                "north_m_s": -0.0021836552768945694,
+                "east_m_s": -0.010662649758160114,
+                "down_m_s": -0.0029993478674441576
+            },
+            "gazebo_position": {
+                "x": -0.009308,
+                "y": 4.94682,
+                "z": -0.013
+            },
+            "flight_state": {
+                "armed": false,
+                "in_air": false,
+                "flight_mode": "HOLD"
+            },
+            "relative_altitudes": {
+                "px4_relative_altitude_m": -0.000152587890625,
+                "gazebo_relative_altitude_m": 0.0,
+                "altitude_discrepancy_m": 0.000152587890625
+            }
+        }
+    ],
+    "movement_observations": [
+        {
+            "observation": {
+                "timestamp": 1798393166.4171696,
+                "collection_seconds": 1.0630966149999495,
+                "px4_position": {
+                    "north_m": -0.03783981874585152,
+                    "east_m": -0.002025066176429391,
+                    "down_m": -5.10675048828125
+                },
+                "px4_velocity": {
+                    "north_m_s": 0.014872871339321136,
+                    "east_m_s": 0.015972519293427467,
+                    "down_m_s": 0.02737131156027317
+                },
+                "gazebo_position": {
+                    "x": -0.03151,
+                    "y": -0.085158,
+                    "z": 5.08087
+                },
+                "flight_state": {
+                    "armed": true,
+                    "in_air": true,
+                    "flight_mode": "OFFBOARD"
+                }
+            },
+            "verification": {
+                "success": false,
+                "checks": {
+                    "px4_position": false,
+                    "gazebo_position": false,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [
+                    "px4_position",
+                    "gazebo_position"
+                ],
+                "measurements": {
+                    "px4": {
+                        "north_m": -0.04093123693019152,
+                        "east_m": -0.02164462790824473,
+                        "down_m": -5.0791015625
+                    },
+                    "gazebo": {
+                        "north_m": -0.085158,
+                        "east_m": -0.03151,
+                        "down_m": -5.09387
+                    },
+                    "discrepancy_m": 0.04765961481519928
+                },
+                "px4_verification": {
+                    "success": false,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": -0.04093123693019152,
+                        "east_m": -0.02164462790824473,
+                        "down_m": -5.0791015625
+                    },
+                    "error_m": 5.0415982865125,
+                    "tolerance_m": 0.5,
+                    "message": "Position outside tolerance."
+                },
+                "gazebo_verification": {
+                    "success": false,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": -0.085158,
+                        "east_m": -0.03151,
+                        "down_m": -5.09387
+                    },
+                    "error_m": 5.086121935420345,
+                    "tolerance_m": 0.5,
+                    "message": "Position outside tolerance."
+                },
+                "airborne": true
+            }
+        },
+        {
+            "observation": {
+                "timestamp": 1798393168.1232502,
+                "collection_seconds": 1.205307251999784,
+                "px4_position": {
+                    "north_m": 3.5926673412323,
+                    "east_m": 0.16457512974739075,
+                    "down_m": -5.091400146484375
+                },
+                "px4_velocity": {
+                    "north_m_s": 3.5436184406280518,
+                    "east_m_s": -0.00479969521984458,
+                    "down_m_s": -0.10240557789802551
+                },
+                "gazebo_position": {
+                    "x": 0.189051,
+                    "y": 3.75152,
+                    "z": 5.06477
+                },
+                "flight_state": {
+                    "armed": true,
+                    "in_air": true,
+                    "flight_mode": "OFFBOARD"
+                }
+            },
+            "verification": {
+                "success": false,
+                "checks": {
+                    "px4_position": false,
+                    "gazebo_position": false,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [
+                    "px4_position",
+                    "gazebo_position"
+                ],
+                "measurements": {
+                    "px4": {
+                        "north_m": 3.58957592304796,
+                        "east_m": 0.1449555680155754,
+                        "down_m": -5.063751220703125
+                    },
+                    "gazebo": {
+                        "north_m": 3.75152,
+                        "east_m": 0.189051,
+                        "down_m": -5.07777
+                    },
+                    "discrepancy_m": 0.1684245153020067
+                },
+                "px4_verification": {
+                    "success": false,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 3.58957592304796,
+                        "east_m": 0.1449555680155754,
+                        "down_m": -5.063751220703125
+                    },
+                    "error_m": 1.4192858808872408,
+                    "tolerance_m": 0.5,
+                    "message": "Position outside tolerance."
+                },
+                "gazebo_verification": {
+                    "success": false,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 3.75152,
+                        "east_m": 0.189051,
+                        "down_m": -5.07777
+                    },
+                    "error_m": 1.265105040659075,
+                    "tolerance_m": 0.5,
+                    "message": "Position outside tolerance."
+                },
+                "airborne": true
+            }
+        },
+        {
+            "observation": {
+                "timestamp": 1798393169.628576,
+                "collection_seconds": 1.0038617560001057,
+                "px4_position": {
+                    "north_m": 5.270787715911865,
+                    "east_m": -0.007064560893923044,
+                    "down_m": -5.0093994140625
+                },
+                "px4_velocity": {
+                    "north_m_s": -0.15343700349330902,
+                    "east_m_s": -0.13227316737174988,
+                    "down_m_s": 0.0242740698158741
+                },
+                "gazebo_position": {
+                    "x": -0.013712,
+                    "y": 5.32428,
+                    "z": 4.90176
+                },
+                "flight_state": {
+                    "armed": true,
+                    "in_air": true,
+                    "flight_mode": "OFFBOARD"
+                }
+            },
+            "verification": {
+                "success": true,
+                "checks": {
+                    "px4_position": true,
+                    "gazebo_position": true,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [],
+                "measurements": {
+                    "px4": {
+                        "north_m": 5.267696297727525,
+                        "east_m": -0.026684122625738382,
+                        "down_m": -4.98175048828125
+                    },
+                    "gazebo": {
+                        "north_m": 5.32428,
+                        "east_m": -0.013712,
+                        "down_m": -4.91476
+                    },
+                    "discrepancy_m": 0.08864376373122652
+                },
+                "px4_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.267696297727525,
+                        "east_m": -0.026684122625738382,
+                        "down_m": -4.98175048828125
+                    },
+                    "error_m": 0.26964123367041265,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "gazebo_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.32428,
+                        "east_m": -0.013712,
+                        "down_m": -4.91476
+                    },
+                    "error_m": 0.3355762133167366,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "airborne": true
+            }
+        },
+        {
+            "observation": {
+                "timestamp": 1798393170.7331092,
+                "collection_seconds": 1.1044810739999775,
+                "px4_position": {
+                    "north_m": 5.218130588531494,
+                    "east_m": -0.017264507710933685,
+                    "down_m": -5.005950927734375
+                },
+                "px4_velocity": {
+                    "north_m_s": -0.2105432003736496,
+                    "east_m_s": -0.003323302371427417,
+                    "down_m_s": -0.006351780146360397
+                },
+                "gazebo_position": {
+                    "x": -0.041312,
+                    "y": 5.33924,
+                    "z": 4.88991
+                },
+                "flight_state": {
+                    "armed": true,
+                    "in_air": true,
+                    "flight_mode": "OFFBOARD"
+                }
+            },
+            "verification": {
+                "success": true,
+                "checks": {
+                    "px4_position": true,
+                    "gazebo_position": true,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [],
+                "measurements": {
+                    "px4": {
+                        "north_m": 5.215039170347154,
+                        "east_m": -0.03688406944274902,
+                        "down_m": -4.978302001953125
+                    },
+                    "gazebo": {
+                        "north_m": 5.33924,
+                        "east_m": -0.041312,
+                        "down_m": -4.90291
+                    },
+                    "discrepancy_m": 0.1453595769599481
+                },
+                "px4_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.215039170347154,
+                        "east_m": -0.03688406944274902,
+                        "down_m": -4.978302001953125
+                    },
+                    "error_m": 0.21925574674678905,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "gazebo_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.33924,
+                        "east_m": -0.041312,
+                        "down_m": -4.90291
+                    },
+                    "error_m": 0.3552702169391632,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "airborne": true
+            }
+        },
+        {
+            "observation": {
+                "timestamp": 1798393172.4357188,
+                "collection_seconds": 1.2018280449999565,
+                "px4_position": {
+                    "north_m": 5.181461334228516,
+                    "east_m": -0.007528601214289665,
+                    "down_m": -5.008148193359375
+                },
+                "px4_velocity": {
+                    "north_m_s": -0.2141726166009903,
+                    "east_m_s": 0.011624343693256378,
+                    "down_m_s": -0.025334235280752182
+                },
+                "gazebo_position": {
+                    "x": -0.046805,
+                    "y": 5.23295,
+                    "z": 4.88285
+                },
+                "flight_state": {
+                    "armed": true,
+                    "in_air": true,
+                    "flight_mode": "OFFBOARD"
+                }
+            },
+            "verification": {
+                "success": true,
+                "checks": {
+                    "px4_position": true,
+                    "gazebo_position": true,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [],
+                "measurements": {
+                    "px4": {
+                        "north_m": 5.178369916044176,
+                        "east_m": -0.027148162946105003,
+                        "down_m": -4.980499267578125
+                    },
+                    "gazebo": {
+                        "north_m": 5.23295,
+                        "east_m": -0.046805,
+                        "down_m": -4.89585
+                    },
+                    "discrepancy_m": 0.10262005315288603
+                },
+                "px4_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.178369916044176,
+                        "east_m": -0.027148162946105003,
+                        "down_m": -4.980499267578125
+                    },
+                    "error_m": 0.18147486951626138,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "gazebo_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.23295,
+                        "east_m": -0.046805,
+                        "down_m": -4.89585
+                    },
+                    "error_m": 0.2594294374680711,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "airborne": true
+            }
+        },
+        {
+            "observation": {
+                "timestamp": 1798393173.935039,
+                "collection_seconds": 0.9986728680000851,
+                "px4_position": {
+                    "north_m": 5.027158260345459,
+                    "east_m": -0.00044087652349844575,
+                    "down_m": -4.9979248046875
+                },
+                "px4_velocity": {
+                    "north_m_s": -0.1170976534485817,
+                    "east_m_s": 0.02261052094399929,
+                    "down_m_s": -0.025046750903129578
+                },
+                "gazebo_position": {
+                    "x": -0.016584,
+                    "y": 5.0359,
+                    "z": 4.85572
+                },
+                "flight_state": {
+                    "armed": true,
+                    "in_air": true,
+                    "flight_mode": "OFFBOARD"
+                }
+            },
+            "verification": {
+                "success": true,
+                "checks": {
+                    "px4_position": true,
+                    "gazebo_position": true,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [],
+                "measurements": {
+                    "px4": {
+                        "north_m": 5.024066842161119,
+                        "east_m": -0.020060438255313784,
+                        "down_m": -4.97027587890625
+                    },
+                    "gazebo": {
+                        "north_m": 5.0359,
+                        "east_m": -0.016584,
+                        "down_m": -4.86872
+                    },
+                    "discrepancy_m": 0.10230203217827027
+                },
+                "px4_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.024066842161119,
+                        "east_m": -0.020060438255313784,
+                        "down_m": -4.97027587890625
+                    },
+                    "error_m": 0.04318746866163129,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "gazebo_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 5.0359,
+                        "east_m": -0.016584,
+                        "down_m": -4.86872
+                    },
+                    "error_m": 0.13710681039248218,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "airborne": true
+            }
+        },
+        {
+            "observation": {
+                "timestamp": 1798393175.6358747,
+                "collection_seconds": 1.200191883999878,
+                "px4_position": {
+                    "north_m": 4.95583963394165,
+                    "east_m": 0.019613703712821007,
+                    "down_m": -4.996978759765625
+                },
+                "px4_velocity": {
+                    "north_m_s": -0.006859431508928537,
+                    "east_m_s": -0.009397536516189575,
+                    "down_m_s": -0.027039572596549988
+                },
+                "gazebo_position": {
+                    "x": -0.002695,
+                    "y": 4.96971,
+                    "z": 4.86694
+                },
+                "flight_state": {
+                    "armed": true,
+                    "in_air": true,
+                    "flight_mode": "OFFBOARD"
+                }
+            },
+            "verification": {
+                "success": true,
+                "checks": {
+                    "px4_position": true,
+                    "gazebo_position": true,
+                    "measurement_agreement": true
+                },
+                "failed_checks": [],
+                "measurements": {
+                    "px4": {
+                        "north_m": 4.95274821575731,
+                        "east_m": -5.85801899433136e-06,
+                        "down_m": -4.969329833984375
+                    },
+                    "gazebo": {
+                        "north_m": 4.96971,
+                        "east_m": -0.002695,
+                        "down_m": -4.8799399999999995
+                    },
+                    "discrepancy_m": 0.09102459024375653
+                },
+                "px4_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 4.95274821575731,
+                        "east_m": -5.85801899433136e-06,
+                        "down_m": -4.969329833984375
+                    },
+                    "error_m": 0.05633285215449396,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "gazebo_verification": {
+                    "success": true,
+                    "expected": {
+                        "north_m": 5.0,
+                        "east_m": 0.0,
+                        "down_m": -5.0
+                    },
+                    "actual": {
+                        "north_m": 4.96971,
+                        "east_m": -0.002695,
+                        "down_m": -4.8799399999999995
+                    },
+                    "error_m": 0.12385132508374755,
+                    "tolerance_m": 0.5,
+                    "message": "Position verified."
+                },
+                "airborne": true
+            }
+        }
+    ],
+    "cleanup_success": true,
+    "execution_seconds": 77.25924600999997
+}
