@@ -105,6 +105,7 @@ def mission():
     )
 
     sample = {
+        "elapsed_seconds": 1.0,
         "collection_seconds": 0.1,
         "formation": {
             "success": True,
@@ -135,12 +136,33 @@ def mission():
             "sample_count": 2,
             "samples": [sample, sample],
             "communication": {
-                "delivery_rate": 1.0
+                "delivery_rate": 1.0,
+                "published_messages": 2,
+                "attempted_deliveries": 4,
+                "successful_deliveries": 4,
+                "failed_deliveries": 0
             }
         }
     )
 
+    channel = mission.cooperative.channel
+
+    for _ in range(2):
+
+        message = channel.publish_position(
+            "x500_1",
+            position()
+        )
+
+        for recipient in ("x500_0", "x500_2"):
+
+            channel.deliver(
+                message,
+                recipient
+            )
+
     return mission
+
 
 
 def test_leader_identity(mission):

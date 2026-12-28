@@ -20,6 +20,13 @@ from experiments.test_single_uav_flight_live import (
     wait_for_verification
 )
 
+from verification.experiment_verifier import (
+    ExperimentVerifier
+)
+
+from verification.recovery_metrics import (
+    RecoveryMetrics
+)
 
 class CooperativeMission:
 
@@ -344,6 +351,13 @@ class CooperativeMission:
 
         stages = results.setdefault("stages", {})
 
+        results["experiment_valid"] = False
+
+        results["mission_performance"] = {
+            "success": None,
+            "checks": {}
+        }
+
         flight_attempted = False
 
         offboard_attempted = False
@@ -457,50 +471,149 @@ class CooperativeMission:
 
             communication = control["communication"]
 
+            
             command_failures = sum(
-                update.get("success") is not True
+                (
+                    update.get("command_success") is False
+                    or "error" in update
+                    or update.get("status") == "command_failed"
+                    or (
+                        update.get("success") is not True
+                        and update.get("status")
+                        != "message_unavailable"
+                    )
+                )
                 for sample in control["samples"]
                 for update in sample[
                     "follower_updates"
                 ].values()
             )
 
-            stages["healthy_baseline"] = {
-                "checks": {
-                    "destinations": (
-                        stages["destinations"]["success"]
+            channel = self.cooperative.channel
+
+            disturbance_configuration = (
+                channel.get_configuration()
+            )
+
+            results["disturbance_configuration"] = (
+                disturbance_configuration
+            )
+
+            results["recipient_statistics"] = (
+                channel.get_recipient_statistics()
+            )
+
+            stages["communication_verification"] = (
+                ExperimentVerifier.verify_communication(
+                    configuration=disturbance_configuration,
+                    history=channel.history,
+                    expected_recipients=(
+                        self.cooperative.followers
                     ),
-                    "final_formation": (
-                        final_formation["success"]
-                    ),
-                    "minimum_separation": (
-                        metrics["separation_violations"]
-                        == 0
-                    ),
-                    "communication": (
-                        communication["delivery_rate"]
-                        == 1.0
-                    ),
-                    "follower_commands": (
-                        command_failures == 0
+                    published_messages=(
+                        communication[
+                            "published_messages"
+                        ]
                     )
-                },
-                "follower_command_failures": (
+                )
+            )
+
+            stages["experiment_verification"] = (
+                ExperimentVerifier.verify_execution(
+                    control,
+                    stages[
+                        "communication_verification"
+                    ],
                     command_failures
+                )
+            )
+
+            mission_checks = {
+                "destinations": (
+                    stages["destinations"]["success"]
+                ),
+                "final_formation": (
+                    final_formation["success"]
+                ),
+                "minimum_separation": (
+                    metrics["separation_violations"]
+                    == 0
+                ),
+                "follower_commands": (
+                    command_failures == 0
                 )
             }
 
-            baseline_checks = stages[
-                "healthy_baseline"
-            ]["checks"]
+            results["mission_performance"] = {
+                "success": all(
+                    mission_checks.values()
+                ),
+                "checks": mission_checks
+            }
 
-            mission_success = all(
-                baseline_checks.values()
+            reference_time = 0.0
+
+            if (
+                disturbance_configuration["mode"]
+                == "interruption"
+            ):
+
+                reference_time = (
+                    disturbance_configuration[
+                        "end_seconds"
+                    ]
+                )
+
+            results["recovery_metrics"] = (
+                RecoveryMetrics.calculate(
+                    control["samples"],
+                    disturbance_end_seconds=(
+                        reference_time
+                    )
+                )
             )
 
-            stages["healthy_baseline"]["success"] = (
-                mission_success
+            results["experiment_valid"] = (
+                stages[
+                    "experiment_verification"
+                ]["success"]
             )
+
+            if (
+                disturbance_configuration["mode"]
+                == "healthy"
+            ):
+
+                baseline_checks = {
+                    **mission_checks,
+                    "communication": (
+                        communication["delivery_rate"]
+                        == 1.0
+                    )
+                }
+
+                stages["healthy_baseline"] = {
+                    "success": all(
+                        baseline_checks.values()
+                    ),
+                    "checks": baseline_checks,
+                    "follower_command_failures": (
+                        command_failures
+                    )
+                }
+
+                mission_success = (
+                    results["experiment_valid"]
+                    and stages[
+                        "healthy_baseline"
+                    ]["success"]
+                )
+
+            else:
+
+                mission_success = (
+                    results["experiment_valid"]
+                )
 
         except Exception as error:
 
@@ -563,6 +676,38 @@ class CooperativeMission:
                     mission_success
                     and stages["landing"]["success"]
                 )
+
+                lifecycle_success = (
+            stages.get(
+                "offboard_stop", {}
+            ).get("success") is True
+            and stages.get(
+                "landing", {}
+            ).get("success") is True
+        )
+
+        results["experiment_valid"] = (
+            results["experiment_valid"]
+            and lifecycle_success
+        )
+
+        results["mission_performance"][
+            "landing_success"
+        ] = stages.get(
+            "landing", {}
+        ).get("success")
+
+        if (
+            results["mission_performance"]["success"]
+            is not None
+        ):
+
+            results["mission_performance"]["success"] = (
+                results["mission_performance"]["success"]
+                and stages.get(
+                    "landing", {}
+                ).get("success") is True
+            )
 
         return {
             "success": mission_success

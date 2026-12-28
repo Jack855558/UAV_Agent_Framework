@@ -100,6 +100,7 @@ class CooperativeController:
         )
 
 
+    
     async def update_follower(
         self,
         follower_name,
@@ -117,6 +118,9 @@ class CooperativeController:
                 "success": False,
                 "vehicle_name": follower_name,
                 "message_received": False,
+                "command_attempted": False,
+                "command_success": None,
+                "status": "message_unavailable",
                 "target": None
             }
 
@@ -133,10 +137,21 @@ class CooperativeController:
             **target
         )
 
+        command_success = (
+            command.get("success") is True
+        )
+
         return {
-            "success": command.get("success") is True,
+            "success": command_success,
             "vehicle_name": follower_name,
             "message_received": True,
+            "command_attempted": True,
+            "command_success": command_success,
+            "status": (
+                "target_updated"
+                if command_success
+                else "command_failed"
+            ),
             "sequence": received["sequence"],
             "target": target,
             "command": command

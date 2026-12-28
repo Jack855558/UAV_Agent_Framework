@@ -602,6 +602,23 @@ async def main(
             and cleanup_success
         )
 
+        if "cooperative_mission" in results:
+
+            cooperative = results[
+                "cooperative_mission"
+            ]
+
+            cooperative["experiment_valid"] = (
+                cooperative.get(
+                    "experiment_valid", False
+                )
+                and cleanup_success
+            )
+
+            results["experiment_valid"] = (
+                cooperative["experiment_valid"]
+            )
+
         results["summary"] = summarize_missions(
             results["vehicles"]
         )

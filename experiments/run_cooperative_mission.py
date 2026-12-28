@@ -1,4 +1,5 @@
 
+import argparse
 import asyncio
 import json
 
@@ -14,18 +15,43 @@ from simulation.flight.cooperative_mission import (
     CooperativeMission
 )
 
+from simulation.communication.channel import (
+    CommunicationChannel
+)
+
+from simulation.communication.disturbance import (
+    CommunicationDisturbance
+)
+
 
 CONFIGURATION = {
     **SWARM_CONFIGURATION,
+
     "world_name": "cooperative_swarm_lab",
+
     "leader_name": "x500_1",
+
     "cooperative_duration_seconds": 30.0,
+
     "update_interval_seconds": 0.5,
+
     "formation_tolerance_m": 1.0,
+
     "minimum_separation_m": 2.0,
+
     "destination_tolerance_m": 1.0,
+
     "communication_condition": "healthy",
-    "defense": "none"
+
+    "defense": "none",
+
+    "disturbance": {
+        "mode": "healthy",
+        "loss_probability": 0.0,
+        "start_seconds": 0.0,
+        "end_seconds": 5.0,
+        "seed": 42
+    }
 }
 
 
@@ -71,16 +97,24 @@ async def execute_cooperative_mission(
 
     baselines = {
         name: vehicle["baseline"]
-        for name, vehicle in results[
-            "vehicles"
-        ].items()
+        for name, vehicle
+        in results["vehicles"].items()
     }
+
+    disturbance = CommunicationDisturbance(
+        **configuration["disturbance"]
+    )
+
+    channel = CommunicationChannel(
+        disturbance
+    )
 
     mission = CooperativeMission(
         swarm,
         gazebo_verifier,
         baselines,
-        configuration
+        configuration,
+        channel=channel
     )
 
     cooperative_results = {
@@ -106,7 +140,9 @@ async def execute_cooperative_mission(
             "stages"
         ].get(
             "destinations", {}
-        ).get("vehicles", [])
+        ).get(
+            "vehicles", []
+        )
     }
 
     landing_results = {
@@ -115,12 +151,12 @@ async def execute_cooperative_mission(
             "stages"
         ].get(
             "landing", {}
-        ).get("vehicles", [])
+        ).get(
+            "vehicles", []
+        )
     }
 
-    for name, vehicle in results[
-        "vehicles"
-    ].items():
+    for name, vehicle in results["vehicles"].items():
 
         destination = destination_results.get(
             name, {}
@@ -139,15 +175,112 @@ async def execute_cooperative_mission(
             destination
         )
 
-        vehicle["stages"]["landing"] = landing
+        vehicle["stages"]["landing"] = (
+            landing
+        )
 
     return outcome
 
 
-async def main():
+def build_configuration(
+    mode="healthy",
+    loss_probability=0.3,
+    start_seconds=0.0,
+    end_seconds=5.0,
+    seed=42
+):
+
+    disturbance = CommunicationDisturbance(
+        mode=mode,
+        loss_probability=(
+            loss_probability
+            if mode == "random_loss"
+            else 0.0
+        ),
+        start_seconds=start_seconds,
+        end_seconds=end_seconds,
+        seed=seed
+    )
+
+    configuration = {
+        **CONFIGURATION,
+
+        "communication_condition": mode,
+
+        "disturbance": (
+            disturbance.get_configuration()
+        )
+    }
+
+    if (
+        mode == "interruption"
+        and end_seconds >= configuration[
+            "cooperative_duration_seconds"
+        ]
+    ):
+
+        raise ValueError(
+            "Interruption must end before "
+            "the cooperative mission ends."
+        )
+
+    return configuration
+
+
+def parse_arguments():
+
+    parser = argparse.ArgumentParser(
+        description=(
+            "Run a cooperative UAV swarm "
+            "communication experiment."
+        )
+    )
+
+    parser.add_argument(
+        "--condition",
+        choices=[
+            "healthy",
+            "random_loss",
+            "interruption"
+        ],
+        default="healthy"
+    )
+
+    parser.add_argument(
+        "--loss-probability",
+        type=float,
+        default=0.3
+    )
+
+    parser.add_argument(
+        "--start",
+        type=float,
+        default=0.0
+    )
+
+    parser.add_argument(
+        "--end",
+        type=float,
+        default=5.0
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42
+    )
+
+    return parser.parse_args()
+
+
+async def main(configuration=None):
+
+    if configuration is None:
+
+        configuration = build_configuration()
 
     return await run_swarm(
-        configuration=CONFIGURATION,
+        configuration=configuration,
         mission_executor=execute_cooperative_mission,
         result_writer=save_results
     )
@@ -155,7 +288,19 @@ async def main():
 
 if __name__ == "__main__":
 
-    success = asyncio.run(main())
+    arguments = parse_arguments()
+
+    configuration = build_configuration(
+        mode=arguments.condition,
+        loss_probability=arguments.loss_probability,
+        start_seconds=arguments.start,
+        end_seconds=arguments.end,
+        seed=arguments.seed
+    )
+
+    success = asyncio.run(
+        main(configuration)
+    )
 
     raise SystemExit(
         0 if success else 1
