@@ -2,10 +2,10 @@
 import argparse
 import asyncio
 import json
-
 from datetime import datetime, timezone
 from pathlib import Path
 
+from simulation.defenses.registry import DefenseRegistry
 from experiments.run_swarm_mission import (
     CONFIGURATION as SWARM_CONFIGURATION,
     main as run_swarm
@@ -44,6 +44,10 @@ CONFIGURATION = {
     "communication_condition": "healthy",
 
     "defense": "none",
+
+    "defense_configuration": {
+        "name": "none"
+    },
 
     "disturbance": {
         "mode": "healthy",
@@ -109,12 +113,37 @@ async def execute_cooperative_mission(
         disturbance
     )
 
+    defense_configuration = configuration.get(
+        "defense_configuration",
+        {
+            "name": configuration.get(
+                "defense",
+                "none"
+            )
+        }
+    )
+
+    defense = DefenseRegistry().create(
+        defense_configuration
+    )
+
+    if configuration.get(
+        "defense",
+        defense.name
+    ) != defense.name:
+
+        raise ValueError(
+            "Defense configuration does not match "
+            "the requested defense."
+        )
+
     mission = CooperativeMission(
         swarm,
         gazebo_verifier,
         baselines,
         configuration,
-        channel=channel
+        channel=channel,
+        defense=defense
     )
 
     cooperative_results = {
@@ -187,7 +216,11 @@ def build_configuration(
     loss_probability=0.3,
     start_seconds=0.0,
     end_seconds=5.0,
-    seed=42
+    seed=42,
+    defense="none",
+    max_prediction_seconds=3.0,
+    max_speed_m_s=3.0,
+    max_observation_gap_seconds=3.0
 ):
 
     disturbance = CommunicationDisturbance(
@@ -202,6 +235,28 @@ def build_configuration(
         seed=seed
     )
 
+    defense_configuration = {
+        "name": defense
+    }
+
+    if defense == "predictive":
+
+        defense_configuration.update({
+            "max_prediction_seconds": (
+                max_prediction_seconds
+            ),
+            "max_speed_m_s": (
+                max_speed_m_s
+            ),
+            "max_observation_gap_seconds": (
+                max_observation_gap_seconds
+            )
+        })
+
+    defense_instance = DefenseRegistry().create(
+        defense_configuration
+    )
+
     configuration = {
         **CONFIGURATION,
 
@@ -209,11 +264,18 @@ def build_configuration(
 
         "disturbance": (
             disturbance.get_configuration()
+        ),
+
+        "defense": defense,
+
+        "defense_configuration": (
+            defense_instance.get_configuration()
         )
     }
 
     if (
         mode == "interruption"
+
         and end_seconds >= configuration[
             "cooperative_duration_seconds"
         ]
@@ -270,6 +332,30 @@ def parse_arguments():
         default=42
     )
 
+    parser.add_argument(
+        "--defense",
+        choices=DefenseRegistry().list_defenses(),
+        default="none"
+    )
+
+    parser.add_argument(
+        "--max-prediction-seconds",
+        type=float,
+        default=3.0
+    )
+
+    parser.add_argument(
+        "--max-speed",
+        type=float,
+        default=3.0
+    )
+
+    parser.add_argument(
+        "--max-observation-gap",
+        type=float,
+        default=3.0
+    )
+
     return parser.parse_args()
 
 
@@ -285,7 +371,6 @@ async def main(configuration=None):
         result_writer=save_results
     )
 
-
 if __name__ == "__main__":
 
     arguments = parse_arguments()
@@ -295,7 +380,15 @@ if __name__ == "__main__":
         loss_probability=arguments.loss_probability,
         start_seconds=arguments.start,
         end_seconds=arguments.end,
-        seed=arguments.seed
+        seed=arguments.seed,
+        defense=arguments.defense,
+        max_prediction_seconds=(
+            arguments.max_prediction_seconds
+        ),
+        max_speed_m_s=arguments.max_speed,
+        max_observation_gap_seconds=(
+            arguments.max_observation_gap
+        )
     )
 
     success = asyncio.run(

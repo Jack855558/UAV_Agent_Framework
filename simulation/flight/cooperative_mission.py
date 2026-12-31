@@ -2,6 +2,7 @@
 import asyncio
 
 from simulation.flight.controller import FlightController
+from verification.defense_metrics import DefenseMetrics
 
 from simulation.flight.cooperative_controller import (
     CooperativeController
@@ -36,7 +37,8 @@ class CooperativeMission:
         gazebo_verifier,
         baselines,
         configuration,
-        channel=None
+        channel=None, 
+        defense=None
     ):
 
         self.swarm = swarm
@@ -50,6 +52,8 @@ class CooperativeMission:
         self.verifier = FlightVerifier()
 
         self.leader_name = configuration["leader_name"]
+
+        defense=defense
 
         self.controllers = {
             connection.vehicle_name:
@@ -471,19 +475,26 @@ class CooperativeMission:
 
             communication = control["communication"]
 
-            
             command_failures = sum(
                 (
                     update.get("command_success") is False
+
                     or "error" in update
+
                     or update.get("status") == "command_failed"
+
                     or (
                         update.get("success") is not True
-                        and update.get("status")
-                        != "message_unavailable"
+
+                        and update.get("status") not in {
+                            "message_unavailable",
+                            "defense_hold"
+                        }
                     )
                 )
+
                 for sample in control["samples"]
+
                 for update in sample[
                     "follower_updates"
                 ].values()
@@ -631,6 +642,20 @@ class CooperativeMission:
 
             results["communication_history"] = list(
                 self.cooperative.channel.history
+            )
+
+            results["defense_configuration"] = (
+                self.cooperative.defense.get_configuration()
+            )
+
+            results["defense_history"] = list(
+                self.cooperative.defense_history
+            )
+
+            results["defense_metrics"] = (
+                DefenseMetrics.summarize(
+                    results["defense_history"]
+                )
             )
 
             if offboard_attempted:
