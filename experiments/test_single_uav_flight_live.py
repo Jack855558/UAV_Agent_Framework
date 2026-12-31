@@ -2,7 +2,7 @@
 import asyncio
 import json
 import time
-
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,13 +19,45 @@ HOVER_DURATION_SECONDS = 5.0
 async def wait_for_verification(
     check,
     timeout=30.0,
-    poll_interval=0.5
+    poll_interval=0.5,
+    max_observation_errors=3
 ):
+
+    if (
+        type(max_observation_errors) is not int
+        or max_observation_errors < 0
+    ):
+
+        raise ValueError(
+            "max_observation_errors must be "
+            "a non-negative integer."
+        )
 
     deadline = time.monotonic() + timeout
 
     last_result = None
+
     observations = []
+
+    observation_errors = []
+
+    def build_result(
+        success,
+        timed_out,
+        stop_reason
+    ):
+
+        return {
+            "success": success,
+            "timed_out": timed_out,
+            "last_result": last_result,
+            "observations": observations,
+            "observation_errors": observation_errors,
+            "observation_error_count": len(
+                observation_errors
+            ),
+            "stop_reason": stop_reason
+        }
 
     while True:
 
@@ -33,12 +65,11 @@ async def wait_for_verification(
 
         if remaining <= 0:
 
-            return {
-                "success": False,
-                "timed_out": True,
-                "last_result": last_result,
-                "observations": observations
-            }
+            return build_result(
+                False,
+                True,
+                "verification_timeout"
+            )
 
         try:
 
@@ -47,14 +78,43 @@ async def wait_for_verification(
                 timeout=remaining
             )
 
+        except subprocess.TimeoutExpired as error:
+
+            observation_errors.append({
+                "timestamp": time.time(),
+                "error_type": type(error).__name__,
+                "error": str(error)
+            })
+
+            if len(
+                observation_errors
+            ) > max_observation_errors:
+
+                return build_result(
+                    False,
+                    False,
+                    "observation_error_budget_exhausted"
+                )
+
+            await asyncio.sleep(
+                min(
+                    poll_interval,
+                    max(
+                        0,
+                        deadline - time.monotonic()
+                    )
+                )
+            )
+
+            continue
+
         except TimeoutError:
 
-            return {
-                "success": False,
-                "timed_out": True,
-                "last_result": last_result,
-                "observations": observations
-            }
+            return build_result(
+                False,
+                True,
+                "verification_timeout"
+            )
 
         observations.append({
             "timestamp": time.time(),
@@ -63,12 +123,11 @@ async def wait_for_verification(
 
         if last_result["success"]:
 
-            return {
-                "success": True,
-                "timed_out": False,
-                "last_result": last_result,
-                "observations": observations
-            }
+            return build_result(
+                True,
+                False,
+                "verified"
+            )
 
         await asyncio.sleep(
             min(
@@ -79,7 +138,6 @@ async def wait_for_verification(
                 )
             )
         )
-
 
 def save_results(results):
 

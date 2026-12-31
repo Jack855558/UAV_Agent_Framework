@@ -1,0 +1,126 @@
+{
+    "experiment": "concurrent_swarm_mission",
+    "configuration": {
+        "world_name": "cooperative_swarm_lab",
+        "vehicle_name": "x500_0",
+        "vehicle_count": 3,
+        "headless": false,
+        "readiness_timeout": 90.0,
+        "observation_duration_seconds": 5.0,
+        "position_tolerance_m": 0.5,
+        "target_altitude_m": 5.0,
+        "altitude_tolerance_m": 0.5,
+        "hover_duration_seconds": 5.0,
+        "takeoff_timeout": 45.0,
+        "landing_timeout": 60.0,
+        "ground_truth_tolerance_m": 0.5,
+        "north_offset_m": 5.0,
+        "east_offset_m": 0.0,
+        "movement_timeout": 45.0,
+        "destination_hover_seconds": 5.0,
+        "spacing_m": 5.0,
+        "leader_name": "x500_1",
+        "cooperative_duration_seconds": 30.0,
+        "update_interval_seconds": 0.5,
+        "formation_tolerance_m": 1.0,
+        "minimum_separation_m": 2.0,
+        "destination_tolerance_m": 1.0,
+        "communication_condition": "random_loss",
+        "defense": "predictive",
+        "defense_configuration": {
+            "name": "predictive",
+            "max_prediction_seconds": 3.0,
+            "max_speed_m_s": 3.0,
+            "max_observation_gap_seconds": 3.0
+        },
+        "disturbance": {
+            "mode": "random_loss",
+            "loss_probability": 0.3,
+            "start_seconds": 0.0,
+            "end_seconds": 5.0,
+            "seed": 42
+        }
+    },
+    "success": false,
+    "error": "RuntimeError('Simulator terminated during deployment.')",
+    "stages": {},
+    "vehicles": {
+        "x500_0": {
+            "vehicle_name": "x500_0",
+            "instance_id": 0,
+            "success": false,
+            "error": null,
+            "stages": {},
+            "observations": []
+        },
+        "x500_1": {
+            "vehicle_name": "x500_1",
+            "instance_id": 1,
+            "success": false,
+            "error": null,
+            "stages": {},
+            "observations": []
+        },
+        "x500_2": {
+            "vehicle_name": "x500_2",
+            "instance_id": 2,
+            "success": false,
+            "error": null,
+            "stages": {},
+            "observations": []
+        }
+    },
+    "cleanup": {
+        "connections": {
+            "success": true,
+            "vehicle_count": 3,
+            "successful_vehicles": 3,
+            "failed_vehicles": 0,
+            "vehicles": [
+                {
+                    "vehicle_name": "x500_0",
+                    "instance_id": 0,
+                    "success": true,
+                    "result": {
+                        "success": true
+                    },
+                    "error": null,
+                    "execution_seconds": 2.4875999997675535e-05
+                },
+                {
+                    "vehicle_name": "x500_1",
+                    "instance_id": 1,
+                    "success": true,
+                    "result": {
+                        "success": true
+                    },
+                    "error": null,
+                    "execution_seconds": 4.958000090482528e-06
+                },
+                {
+                    "vehicle_name": "x500_2",
+                    "instance_id": 2,
+                    "success": true,
+                    "result": {
+                        "success": true
+                    },
+                    "error": null,
+                    "execution_seconds": 6.669999947916949e-07
+                }
+            ],
+            "execution_seconds": 0.001978550999865547
+        },
+        "simulation_stopped": true,
+        "remaining_mavsdk_pids": [],
+        "mavsdk_released": true
+    },
+    "cleanup_success": true,
+    "summary": {
+        "success": false,
+        "vehicle_count": 3,
+        "successful_vehicles": 0,
+        "failed_vehicles": 3,
+        "completion_rate": 0.0
+    },
+    "execution_seconds": 15.054673726999908
+}

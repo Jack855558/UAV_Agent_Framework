@@ -31,13 +31,14 @@ from verification.recovery_metrics import (
 
 class CooperativeMission:
 
+    
     def __init__(
         self,
         swarm,
         gazebo_verifier,
         baselines,
         configuration,
-        channel=None, 
+        channel=None,
         defense=None
     ):
 
@@ -53,8 +54,6 @@ class CooperativeMission:
 
         self.leader_name = configuration["leader_name"]
 
-        defense=defense
-
         self.controllers = {
             connection.vehicle_name:
                 FlightController(connection)
@@ -67,7 +66,8 @@ class CooperativeMission:
             baselines,
             gazebo_verifier,
             channel=channel,
-            leader_name=self.leader_name
+            leader_name=self.leader_name,
+            defense=defense
         )
 
 

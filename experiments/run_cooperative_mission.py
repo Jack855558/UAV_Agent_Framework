@@ -5,6 +5,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from verification.defense_verifier import DefenseVerifier
 from simulation.defenses.registry import DefenseRegistry
 from experiments.run_swarm_mission import (
     CONFIGURATION as SWARM_CONFIGURATION,
@@ -159,9 +160,77 @@ async def execute_cooperative_mission(
         cooperative_results
     )
 
+    actual_configuration = (
+        mission.cooperative.defense.get_configuration()
+    )
+
+    defense_verification = (
+        DefenseVerifier.verify_configuration(
+            expected_configuration=defense_configuration,
+            actual_configuration=actual_configuration
+        )
+    )
+
+    cooperative_results["stages"][
+        "defense_configuration_verification"
+    ] = defense_verification
+
+    cooperative_results["defense_configuration"] = (
+        actual_configuration
+    )
+
+    if not defense_verification["success"]:
+
+        cooperative_results["experiment_valid"] = False
+
+        cooperative_results["mission_error"] = (
+            "Runtime defense configuration mismatch."
+        )
+
+        return {
+            "success": False,
+            "message": "Runtime defense configuration mismatch."
+        }
+
     outcome = await mission.execute(
         cooperative_results
     )
+
+    defense_verification = (
+        DefenseVerifier.verify_configuration(
+            expected_configuration=(
+                defense.get_configuration()
+            ),
+            actual_configuration=(
+                mission.cooperative.defense
+                .get_configuration()
+            )
+        )
+    )
+
+    cooperative_results["stages"][
+        "defense_configuration_verification"
+    ] = defense_verification
+
+    if not defense_verification["success"]:
+
+        cooperative_results["experiment_valid"] = False
+
+        cooperative_results["mission_error"] = (
+            "Runtime defense configuration mismatch."
+        )
+
+        cooperative_results["defense_configuration"] = (
+            mission.cooperative.defense
+            .get_configuration()
+        )
+
+        return {
+            "success": False,
+            "message": (
+                "Runtime defense configuration mismatch."
+            )
+        }
 
     destination_results = {
         vehicle["vehicle_name"]: vehicle
