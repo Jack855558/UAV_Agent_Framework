@@ -632,32 +632,6 @@ class CooperativeMission:
 
         finally:
 
-            # Preserve partial measurements if the
-            # cooperative loop was interrupted.
-
-            results.setdefault(
-                "partial_samples",
-                list(self.cooperative.samples)
-            )
-
-            results["communication_history"] = list(
-                self.cooperative.channel.history
-            )
-
-            results["defense_configuration"] = (
-                self.cooperative.defense.get_configuration()
-            )
-
-            results["defense_history"] = list(
-                self.cooperative.defense_history
-            )
-
-            results["defense_metrics"] = (
-                DefenseMetrics.summarize(
-                    results["defense_history"]
-                )
-            )
-
             if offboard_attempted:
 
                 try:
@@ -679,6 +653,49 @@ class CooperativeMission:
                     mission_success
                     and stages["offboard_stop"]["success"]
                 )
+
+            # Preserve experimental evidence after
+            # attempting offboard shutdown and landing.
+
+            try:
+
+                results.setdefault(
+                    "partial_samples",
+                    list(self.cooperative.samples)
+                )
+
+                results["communication_history"] = list(
+                    self.cooperative.channel.history
+                )
+
+                results["defense_history"] = list(
+                    self.cooperative.defense_history
+                )
+
+                results["defense_configuration"] = (
+                    self.cooperative.defense.get_configuration()
+                )
+
+                results["defense_metrics"] = (
+                    DefenseMetrics.summarize(
+                        results["defense_history"]
+                    )
+                )
+
+                stages["evidence_collection"] = {
+                    "success": True
+                }
+
+            except Exception as error:
+
+                stages["evidence_collection"] = {
+                    "success": False,
+                    "error": repr(error)
+                }
+
+                results["experiment_valid"] = False
+
+                mission_success = False
 
             if flight_attempted:
 

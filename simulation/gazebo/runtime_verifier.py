@@ -621,6 +621,67 @@ class GazeboRuntimeVerifier:
             vehicle_name
         )
 
+    def get_model_position_with_retry(
+        self,
+        vehicle_name,
+        attempts=3,
+        retry_delay=0.5,
+        observation_errors=None
+    ):
+
+        if type(attempts) is not int or attempts < 1:
+
+            raise ValueError(
+                "Attempts must be a positive integer."
+            )
+
+        if (
+            isinstance(retry_delay, bool)
+            or not isinstance(retry_delay, (int, float))
+            or not math.isfinite(retry_delay)
+            or retry_delay < 0
+        ):
+
+            raise ValueError("Invalid retry delay.")
+
+        if observation_errors is None:
+
+            observation_errors = []
+
+        for attempt in range(1, attempts + 1):
+
+            try:
+
+                return self.get_model_position(
+                    vehicle_name
+                )
+
+            except (
+                ValueError,
+                subprocess.TimeoutExpired
+            ) as error:
+
+                recoverable = (
+                    isinstance(
+                        error,
+                        subprocess.TimeoutExpired
+                    )
+                    or str(error) == "Model position not found."
+                )
+
+                observation_errors.append({
+                    "vehicle_name": vehicle_name,
+                    "attempt": attempt,
+                    "error_type": type(error).__name__,
+                    "error": str(error),
+                    "recoverable": recoverable
+                })
+
+                if not recoverable or attempt == attempts:
+
+                    raise
+
+                time.sleep(retry_delay)
 
     def verify_vehicle_spacing(
         self,
@@ -655,13 +716,17 @@ class GazeboRuntimeVerifier:
 
         positions = {}
         measurements = []
+        observation_errors = []
 
         try:
 
             for name in vehicle_names:
 
-                positions[name] = self.get_model_position(
-                    name
+                positions[name] = (
+                    self.get_model_position_with_retry(
+                        name,
+                        observation_errors=observation_errors
+                    )
                 )
 
         except (
@@ -674,7 +739,9 @@ class GazeboRuntimeVerifier:
                 "success": False,
                 "positions": positions,
                 "measurements": measurements,
-                "message": str(error)
+                "message": str(error), 
+                "observation_errors": observation_errors,
+                "observation_error_count": len(observation_errors),
             }
 
         for i, first in enumerate(vehicle_names):
@@ -719,5 +786,7 @@ class GazeboRuntimeVerifier:
                 "Vehicle spacing verified."
                 if success
                 else "Vehicle spacing mismatch."
-            )
+            ), 
+            "observation_errors": observation_errors,
+            "observation_error_count": len(observation_errors),
         }

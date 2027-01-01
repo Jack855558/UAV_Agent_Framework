@@ -583,6 +583,8 @@ def test_runner_integration(mission):
             "vehicles": vehicles
         }
 
+        output["experiment_valid"] = True
+
         return {"success": True}
 
     mission.execute = AsyncMock(
@@ -593,7 +595,17 @@ def test_runner_integration(mission):
         "experiments.run_cooperative_mission."
         "CooperativeMission",
         return_value=mission
-    ):
+    ), patch(
+        "experiments.run_cooperative_mission."
+        "ScientificVerificationGate"
+    ) as gate_class:
+
+        gate = gate_class.return_value
+
+        gate.evaluate.return_value = {
+            "success": True,
+            "error": None
+        }
 
         outcome = asyncio.run(
             execute_cooperative_mission(
@@ -604,11 +616,20 @@ def test_runner_integration(mission):
             )
         )
 
-    assert outcome["success"]
+        gate.evaluate.assert_called_once()
 
-    assert all(
-        vehicle["success"]
-        for vehicle in results["vehicles"].values()
-    )
+        mission.execute.assert_awaited_once()
 
-    assert "cooperative_mission" in results
+    assert outcome["success"] is True
+
+    for vehicle in results["vehicles"].values():
+
+        assert vehicle["success"] is True
+
+        assert vehicle["stages"][
+            "destination"
+        ]["success"] is True
+
+        assert vehicle["stages"][
+            "landing"
+        ]["success"] is True

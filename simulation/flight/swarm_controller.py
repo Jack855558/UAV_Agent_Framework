@@ -133,12 +133,11 @@ class SwarmController:
 
         async def connect(connection):
 
-            return await connection.connect()
+            return await connection.connect_with_retry()
 
         return await self.execute_concurrently(
             connect
         )
-
 
     async def wait_until_ready(
         self,

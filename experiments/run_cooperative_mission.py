@@ -4,9 +4,15 @@ import asyncio
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from copy import deepcopy
+
+from verification.scientific_verification_gate import (
+    ScientificVerificationGate
+)
 
 from verification.defense_verifier import DefenseVerifier
 from simulation.defenses.registry import DefenseRegistry
+
 from experiments.run_swarm_mission import (
     CONFIGURATION as SWARM_CONFIGURATION,
     main as run_swarm
@@ -124,6 +130,10 @@ async def execute_cooperative_mission(
         }
     )
 
+    requested_defense_configuration = deepcopy(
+        defense_configuration
+    )
+
     defense = DefenseRegistry().create(
         defense_configuration
     )
@@ -166,7 +176,7 @@ async def execute_cooperative_mission(
 
     defense_verification = (
         DefenseVerifier.verify_configuration(
-            expected_configuration=defense_configuration,
+            expected_configuration=requested_defense_configuration,
             actual_configuration=actual_configuration
         )
     )
@@ -199,7 +209,7 @@ async def execute_cooperative_mission(
     defense_verification = (
         DefenseVerifier.verify_configuration(
             expected_configuration=(
-                defense.get_configuration()
+                requested_defense_configuration
             ),
             actual_configuration=(
                 mission.cooperative.defense
@@ -208,6 +218,30 @@ async def execute_cooperative_mission(
         )
     )
 
+    cooperative_results["stages"][
+        "defense_configuration_post_verification"
+    ] = defense_verification
+
+    cooperative_results["defense_configuration"] = (
+        defense_verification["actual_configuration"]
+    )
+
+    if not defense_verification["success"]:
+
+        cooperative_results["experiment_valid"] = False
+
+        cooperative_results["mission_error"] = (
+            "Post-execution defense configuration mismatch."
+        )
+
+        outcome = {
+            **outcome,
+            "success": False,
+            "message": (
+                "Post-execution defense configuration mismatch."
+            )
+        }
+    
     cooperative_results["stages"][
         "defense_configuration_verification"
     ] = defense_verification
@@ -254,6 +288,7 @@ async def execute_cooperative_mission(
         )
     }
 
+    
     for name, vehicle in results["vehicles"].items():
 
         destination = destination_results.get(
@@ -276,6 +311,37 @@ async def execute_cooperative_mission(
         vehicle["stages"]["landing"] = (
             landing
         )
+
+    scientific_verification = (
+        ScientificVerificationGate().evaluate(
+            results=cooperative_results,
+            defense_configuration=(
+                requested_defense_configuration
+            ),
+            baselines=baselines,
+            leader_name=configuration["leader_name"]
+        )
+    )
+
+    if scientific_verification["success"]:
+
+        print(
+            "PASS: Independent scientific verification"
+        )
+
+    else:
+
+        print(
+            "FAIL: Independent scientific verification"
+        )
+
+        outcome = {
+            **outcome,
+            "success": False,
+            "message": (
+                "Independent scientific verification failed."
+            )
+        }
 
     return outcome
 

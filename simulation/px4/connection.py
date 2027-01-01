@@ -123,6 +123,89 @@ class PX4Connection:
 
             raise
 
+    async def connect_with_retry(
+        self,
+        attempts=3,
+        retry_delay=2.0
+    ):
+
+        if type(attempts) is not int or attempts < 1:
+
+            raise ValueError(
+                "Attempts must be a positive integer."
+            )
+
+        if (
+            isinstance(retry_delay, bool)
+            or not isinstance(retry_delay, (int, float))
+            or not math.isfinite(retry_delay)
+            or retry_delay < 0
+        ):
+
+            raise ValueError("Invalid retry delay.")
+
+        if self.system is not None or self.connected:
+
+            raise RuntimeError(
+                "Close the existing connection first."
+            )
+
+        connection_errors = []
+
+        for attempt in range(1, attempts + 1):
+
+            try:
+
+                result = await self.connect()
+
+                return {
+                    **result,
+                    "connection_attempts": attempt,
+                    "connection_errors": connection_errors,
+                    "recovered": attempt > 1
+                }
+
+            except Exception as error:
+
+                recoverable = (
+                    isinstance(
+                        error,
+                        (TimeoutError, ConnectionError)
+                    )
+                    or type(error).__name__
+                    == "MavsdkServerExitedError"
+                )
+
+                connection_errors.append({
+                    "attempt": attempt,
+                    "error_type": type(error).__name__,
+                    "error": str(error),
+                    "recoverable": recoverable
+                })
+
+                if self.system is not None or self.connected:
+
+                    return {
+                        "success": False,
+                        "vehicle_name": self.vehicle_name,
+                        "connection_attempts": attempt,
+                        "connection_errors": connection_errors,
+                        "recovered": False,
+                        "message": "Connection cleanup incomplete."
+                    }
+
+                if not recoverable or attempt == attempts:
+
+                    return {
+                        "success": False,
+                        "vehicle_name": self.vehicle_name,
+                        "connection_attempts": attempt,
+                        "connection_errors": connection_errors,
+                        "recovered": False,
+                        "message": str(error)
+                    }
+
+                await asyncio.sleep(retry_delay)
 
     def require_connection(self):
 

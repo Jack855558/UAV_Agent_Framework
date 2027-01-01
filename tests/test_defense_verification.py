@@ -333,7 +333,10 @@ def test_executor_accepts_correct_runtime_defense():
     with patch(
         "experiments.run_cooperative_mission."
         "CooperativeMission"
-    ) as mission_class:
+    ) as mission_class, patch(
+        "experiments.run_cooperative_mission."
+        "ScientificVerificationGate"
+    ) as gate_class:
 
         mission = mission_class.return_value
 
@@ -349,6 +352,13 @@ def test_executor_accepts_correct_runtime_defense():
             return_value={"success": True}
         )
 
+        gate = gate_class.return_value
+
+        gate.evaluate.return_value = {
+            "success": True,
+            "error": None
+        }
+
         outcome = asyncio.run(
             execute_cooperative_mission(
                 Mock(),
@@ -360,10 +370,24 @@ def test_executor_accepts_correct_runtime_defense():
 
         mission.execute.assert_awaited_once()
 
+        gate.evaluate.assert_called_once()
+
+        arguments = gate.evaluate.call_args.kwargs
+
+        assert arguments["defense_configuration"] == (
+            configuration["defense_configuration"]
+        )
+
     assert outcome["success"] is True
 
-    assert results["cooperative_mission"]["stages"][
+    stages = results["cooperative_mission"]["stages"]
+
+    assert stages[
         "defense_configuration_verification"
+    ]["success"] is True
+
+    assert stages[
+        "defense_configuration_post_verification"
     ]["success"] is True
 
 
